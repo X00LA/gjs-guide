@@ -14,7 +14,7 @@ GType is the foundation of the GObject system. Internally a GType is an integer,
 
 ## GType Object
 
-Every GObject has a `$gtype` property that gives a GType object for the given type. This is the proper way to find the GType given an object or a class. For a class, `GObject.type_from_name('GtkLabel')` would work too if you know the GType name, but only if you had previously constructed a `Gtk.Label` object.
+Every GObject class has a static `$gtype` property that gives a GType object for the given type. This is the proper way to find the GType given an object or a class. For a class, `GObject.type_from_name('GtkLabel')` would work too if you know the GType name, but only if you had previously constructed a `Gtk.Label` object.
 
 ```js
 const GObject = imports.gi.GObject;

@@ -105,7 +105,7 @@ if (GObject.TYPE_INT === Number.$gtype &&
 | `GObject.TYPE_OBJECT`    | `GObject`        | `GObject.Object`    |
 | `GObject.TYPE_INTERFACE` | `GInterface`     | `GObject.Interface` |
 | `GObject.TYPE_BOXED`     | `GBoxed`         |                     |
-| `GObject.TYPE_POINTER`   | `gpointer`       | `void`              |
+| `GObject.TYPE_POINTER`   | `gpointer`       | nothing             |
 | `GObject.TYPE_PARAM`     | `GParam`         | `GObject.ParamSpec` |
 | `GObject.TYPE_VARIANT`   | `GVariant`       | `GLib.Variant`      |
 | `GObject.TYPE_GTYPE`     | `GType`          | `GObject.Type`      |

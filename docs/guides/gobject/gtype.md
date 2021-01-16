@@ -100,7 +100,7 @@ if (GObject.TYPE_INT === Number.$gtype &&
 | `GObject.TYPE_UINT64`    | `guint64`        | `Number`            |
 | `GObject.TYPE_FLOAT`     | `gfloat`         | `Number`            |
 | `GObject.TYPE_DOUBLE`    | `gdouble`        | `Number`            |
-| `GObject.TYPE_ENUM`      | `GEnum`          |                     |
+| `GObject.TYPE_ENUM`      | `GEnum`          | `Number`            |
 | `GObject.TYPE_FLAGS`     | `GFlags`         |                     |
 | `GObject.TYPE_OBJECT`    | `GObject`        | `GObject.Object`    |
 | `GObject.TYPE_INTERFACE` | `GInterface`     | `GObject.Interface` |

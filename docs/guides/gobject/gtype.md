@@ -4,13 +4,7 @@ title: GType
 
 # GType
 
-GType is the foundation of the GObject system. Internally a GType is an integer, but you can't access that integer in GJS.
-
-## Contents
-
-* [GType Object](#gtype-object)
-* [GTypeName](#gtypename)
-* [Type Constants](#type-constants)
+GType is the foundation of the GObject system. It is rarely necessary to interact with a GType directly in GJS, but
 
 ## GType Object
 
@@ -27,56 +21,69 @@ log(GObject.Object.$gtype);
 log(objectInstance.constructor.$gtype);
 ```
 
-## GTypeName
-
-The `name` property of a GType object gives the GType name as a string ('GObject' in the example above). This is the proper way to find the type name given an object or a class.
-
-By default, the GType name of a subclass in GJS will be the class name prefixed with `Gjs_`. If you want to specify your own name, you can pass it as the value for the `GTypeName` property to `GObject.registerClass()`.
-
-```js
-const GObject = imports.gi.GObject;
-
-const SubclassOne = GObject.registerClass({
-}, class SubclassOne extends GObject.Object {
-});
-
-const SubclassTwo = GObject.registerClass({
-    GTypeName: 'CustomName',
-}, class SubclassTwo extends GObject.Object {
-});
-
-let obj = new GObject.Object();
-let one = new SubclassOne();
-let two = new SubclassTwo();
-
-// expected output: 'GObject'
-log(GObject.Object.$gtype.name);
-log(obj.constructor.$gtype.name);
-
-// expected output: 'Gjs_SubclassOne'
-log(SubclassOne.$gtype.name);
-log(one.constructor.$gtype.name);
-
-// expected output: 'CustomName'
-log(SubclassTwo.$gtype.name);
-log(two.constructor.$gtype.name);
-```
-
 [`instanceof`][mdn-instanceof] can be used to compare an object instance to a **constructor object**.
 
 ```js
-log(typeof labelInstance);
+log(typeof objectInstance);
 // expected output: object
 
-log(labelInstance instanceof Gtk.Label);
+log(objectInstance instanceof Gtk.Label);
 // expected output: true
 ```
 
 [mdn-instanceof]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/instanceof
 
+## GTypeName
+
+The `name` property of a GType object gives the GType name as a string ('GObject' in the example above). This is the proper way to find the type name given an object or a class. By default, the GType name of a subclass in GJS will be the class name prefixed with `Gjs_`:
+
+```js
+const GObject = imports.gi.GObject;
+
+const MySubclass = GObject.registerClass({
+}, class MySubclass extends GObject.Object {
+});
+
+let obj = new GObject.Object();
+let myObject = new Subclass();
+
+// expected output: 'GObject'
+log(GObject.Object.$gtype.name);
+log(obj.constructor.$gtype.name);
+
+// expected output: 'Gjs_MySubclass'
+log(MySubclass.$gtype.name);
+log(myObject.constructor.$gtype.name);
+```
+
+In most cases you will not need to specify your own name, unless you are creating a GtkBuilder template class:
+
+```xml
+<interface>
+  <template class="MyBox" parent="GtkBox">
+    <!-- Template Definition -->
+  </template>
+</interface>
+```
+
+To set the GType name, pass it as the value for the `GTypeName` property to `GObject.registerClass()`:
+
+```js
+const MyBox = GObject.registerClass({
+    GTypeName: 'MyBox',
+}, class MyBox extends Gtk.Box {
+});
+
+let box = new MyBox();
+
+// expected output: 'MyBox'
+log(MyBox.$gtype.name);
+log(box.constructor.$gtype.name);
+```
+
 ## Type Constants
 
-For convenience, GJS has predefined constants for a number of built-in types. These are equivalent to the `$gtype` property of a given object:
+For convenience, GJS has predefined constants for a number of built-in types. Usually these will only be used when defining [properties](subclassing.md#properties) and [signals](subclassing.md#signals). These are equivalent to the `$gtype` property of a given object:
 
 ```js
 if (GObject.Object.$gtype === GObject.TYPE_OBJECT)
@@ -105,7 +112,7 @@ if (GObject.TYPE_INT === Number.$gtype &&
 | `GObject.TYPE_OBJECT`    | `GObject`        | `GObject.Object`    |
 | `GObject.TYPE_INTERFACE` | `GInterface`     | `GObject.Interface` |
 | `GObject.TYPE_BOXED`     | `GBoxed`         |                     |
-| `GObject.TYPE_POINTER`   | `gpointer`       | `void`              |
+| `GObject.TYPE_POINTER`   | `gpointer`       | nothing             |
 | `GObject.TYPE_PARAM`     | `GParam`         | `GObject.ParamSpec` |
 | `GObject.TYPE_VARIANT`   | `GVariant`       | `GLib.Variant`      |
 | `GObject.TYPE_GTYPE`     | `GType`          | `GObject.Type`      |

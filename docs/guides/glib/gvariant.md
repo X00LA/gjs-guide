@@ -188,7 +188,7 @@ const variantBool = GLib.Variant.new_boolean(true);
 print(variantBool.unpack());
 
 
-// Note that unpack() is stripping the string length for us so all we get is
+// Note that unpack() is discarding the string length for us so all we get is
 // the value. Expected output here is: "a string"
 const variantString = GLib.Variant.new_string('a string');
 print(variantString.unpack());
@@ -376,7 +376,7 @@ const settings = new Gio.Settings({schema_id: 'guide.gjs.GVariant'});
 
 // Simple types are easy to work with
 const boolValue = settings.get_boolean('boolean-setting');
-settings.set_boolean('boolean-setting', !booleanValue);
+settings.set_boolean('boolean-setting', !boolValue);
 
 const stringValue = settings.get_string('string-setting');
 settings.set_string('string-setting', 'a different string');

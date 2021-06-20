@@ -35,8 +35,10 @@ const variant = new GLib.Variant('a{sv}', {
 const variantString = variant.print(true);
 ```
 
-GVariant serves as a storage and data exchange format a number of places in the
-GNOME Platform, including GDBus, GSettings, GAction, GMenu and others.
+Compared to JSON, GVariant has the benefit of being strongly typed, with the
+ability to serialize special values like file handles. GVariant serves as a
+reliable and efficient format a number of places in the GNOME Platform
+including GDBus, GSettings, GAction, GMenu and others.
 
 
 ## Basic Usage
@@ -62,16 +64,15 @@ if (variantBool.get_boolean() === true)
     print('Value is true!');
     
     
-// NOTE: all numeric types in GJS are `Number` values, so some 64-bit types may
-// not be fully supported.
-const variantInt64 = GLib.Variant.new_int64(Number.MAX_SAFE_INTEGER + 1);
+// NOTE: As of GJS v1.68 all numeric types are still `Number` values, so some
+// 64-bit values may not be fully supported. `BigInt` support to come.
+const variantInt64 = GLib.Variant.new_int64(-42);
 
 if (variantInt64.get_type_string() === 'x')
     print('Variant is an int64!');
 
-// Gjs-WARNING: Value 9007199254740992 cannot be safely stored in a JS Number
-//              and may be rounded
-const int64Value = variantInt64.get_int64();
+if (variantInt64.get_int64() === -42)
+    print('Value is -42!');
     
 
 // NOTE: GLib.Variant.prototype.get_string() returns the value and the length
@@ -244,6 +245,10 @@ const deepDictUnpacked = deepDict.deepUnpack();
 New in GJS 1.64 (GNOME 3.36) is `GLib.Variant.prototype.recursiveUnpack()`.
 This function will unpack a variant and all its descendants.
 
+Note that `GLib.Variant.prototype.recursiveUnpack()` will unpack all variants to
+native values (ie. `Number`) so type information may be lost. You will have to
+know the original types to repack those values.
+
 ```js
 // Expected result here is:
 //   {
@@ -356,11 +361,6 @@ The [`GLib.VariantType`][gvariant-type] for each GSetting is declared in the
     <key name="complex-setting" type="(sasa{sa{sv}})">
       <default>("", [], {})</default>
     </key>
-    
-    <!-- An alternative in GJS is to use stringified JSON -->
-    <key name="json-setting" type="s">
-      <default>"{\"key\":\"default value\"}"</default>
-    </key>
   </schema>
 </schemalist>
 ```
@@ -394,15 +394,6 @@ const newComplexValue = GLib.Variant('(sasa{sa{sv}})', [
     {},
 ]);
 settings.set_value('complex-setting', newComplexValue);
-
-// Stringified JSON can be used fairly easily
-const jsonString = settings.get_string('json-setting');
-const jsonValue = JSON.parse(jsonString);
-
-jsonValue.key = 'a different value';
-
-const newJsonValue = JSON.stringify(jsonValue);
-settings.set_string('json-setting', newJsonValue);
 ```
 
 

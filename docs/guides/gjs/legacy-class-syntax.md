@@ -22,7 +22,9 @@ var A = new Lang.Class({
 });
 ```
 
-### Comparison between legacy and ES6 implementations
+## Comparison between legacy and ES6
+
+### Implementations
 
 <table> 
 <tr> <td>Legacy</td> <td>ES6</td> </tr>
@@ -54,7 +56,7 @@ var A = new Lang.Class({
  </tr> 
  </table>
  
-### Comparison between legacy and ES6 Binding
+### Binding
 
 <table> 
 <tr> <td>Legacy</td> <td>ES6</td> </tr>

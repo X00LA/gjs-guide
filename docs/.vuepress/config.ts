@@ -97,6 +97,7 @@ export default defineUserConfig<DefaultThemeOptions>({
               text: 'Gio',
               isGroup: true,
               children: [
+                '/guides/gio/dbus.md',
                 '/guides/gio/file-operations.md',
                 '/guides/gio/subprocesses.md',
               ]
@@ -145,6 +146,7 @@ export default defineUserConfig<DefaultThemeOptions>({
         text: 'Gio',
         isGroup: true,
         children: [
+          '/guides/gio/dbus.md',
           '/guides/gio/file-operations.md',
           '/guides/gio/subprocesses.md',
         ]

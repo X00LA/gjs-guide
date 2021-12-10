@@ -5,24 +5,25 @@ title: Extension Updates
 
 It is very common to hear questions and complaints about why extensions break or
 otherwise stop working when GNOME Shell is updated. This page is intended to
-help users understand what actually happens, why it happens and what can be done
-about it.
+help users understand how we try to prevent it, why it still happens sometimes
+and what tools developers can use to avoid it.
 
-At the time of writing this page, the available solutions to this problem are
-not as ideal or complete as one would hope. It is important for the user
-community to understand that all developers are users and that GNOME developers
-are not oblivious or unsympathetic to these problems.
-
-These obstacles affect all of us and many of the most popular third-party
-extensions like AppIndicator, Dash-to-Dock, GSConnect and JustPerfection ar
-developed and maintained by GNOME Foundation members.
+It is important for the user community to understand that all developers are
+users and that GNOME developers are not oblivious or unsympathetic to these
+problems. These obstacles affect all of us and many of the most popular
+third-party extensions like AppIndicator, Dash-to-Dock, GSConnect and
+JustPerfection are developed and maintained by GNOME Foundation members.
 
 
-## Supported Versions
+## How Problems Are Prevented
 
-After an update to GNOME Shell, it is not always clear whether an extension is
-not being loaded because it does not support the new version or if the extension
-has broken functionality because something it relies on has changed.
+After an update to GNOME Shell, it is not always clear why an extension has
+stopped working. In some cases an extension is not loaded because it does not
+support the new version, while in other cases it fails to load or has broken
+functionality because something changed it relies on.
+
+
+### Supported Versions
 
 Every extension includes a `metadata.json` file which includes a list of GNOME
 Shell versions that the developer has tested and officially supports. GNOME
@@ -32,8 +33,31 @@ supported versions or if it will just load the extension unconditionally.
 Starting with GNOME 3.22, this check was disabled because most extensions were
 not breaking and it therefore had little benefit for users while being fairly
 inconvenient. About five years later, it was agreed that this setting should be
-re-enabled due to the significant changes in GNOME 40 and the number of
-extensions that were likely to break as a result.
+re-enabled due to the significant changes in GNOME 40 and the risk that untested
+extensions would compromise desktop stability.
+
+With this check enabled, users that install extensions from extensions.gnome.org
+can be confident that they have been tested by developer for their version of
+GNOME and that it has been carefully reviewed by experienced volunteers.
+
+
+### Extension Review
+
+The first line of defense against broken extensions is our volunteer-driven
+review process. These reviews are conducted by some of the most experienced
+extension developers in our community, with support and advice from the
+maintainers of both GNOME Shell and GJS.
+
+Our first priority when reviewing extensions is to ensure the stability and
+security of the user experience. Over time our review process becomes more
+refined and in some cases quite strict, as we learn to recognize common mistakes
+and the consequences they can have for our users.
+
+GNOME Shell is quite broad in the amount of functionality it provides however,
+so it is not always possible for reviewers to recognize whether an extension
+will work as intended. There is no guarantee that an extension found to be free
+of security or stability issues will provide the features it claims to. This
+kind of testing is something users can do for the developers we all rely on. 
 
 
 ## Why Extensions Break
@@ -64,60 +88,64 @@ breaking between releases.
 ### Extension API
 
 The most common reaction to extensions breaking is to cite the lack of a stable
-Extension API. Assuming the type of API being implied were possible, most
-extension developers find this suggestion to be an unacceptable and restrictive
-way to address the situation. This sentiment is frequently echoed by the authors
-of our community's most beloved extensions.
-
-Requests for a stable Extension API probably stem from the belief that for GNOME
-Shell "extension" is just another name for "plugin" or "add-on", when in fact
+Extension API. Requests for such an API probably stem from the belief that for
+GNOME Shell "extension" is just another name for "plugin" or "add-on". In fact,
 extensions are just patches that are applied when they are enabled and reverted
 when they are disabled.
 
-Extensions that make less invasive changes are much closer to what are usually
-called "add-ons". The reason these extensions rarely break is that they
-generally take advantage of the stable library APIs that GNOME Shell itself is
-built on.
+The fact that extensions are patches means that there is no way to prevent an
+extension from breaking any API we could provide. Assuming for a moment that
+extensions were not patches, most extension developers agree that no Extension
+API could provide them the freedom and power they need. This sentiment is echoed
+by the authors of our community's most beloved extensions.
+
+Of course, GNOME Shell does have support for a number of well-defined APIs like
+those for notifications, media players and the many portals used by Flatpak
+applications. What makes these APIs different from a hypothetical Extension API
+is that each one is specialized for a particular purpose. In contrast, the
+extension system must be extremely generalized to allow developers the ability
+to make simple additions or explore entirely new and complex user experiences.
 
 
-## Third-party APIs
+## What Developers Can Do
 
-GNOME Shell has built-in support for a number of well-defined D-Bus APIs like
-those for notifications, media players, the portals used by Flatpak applications
-and even exposes basic control of the extension system.
-
-Given the flexibility of the extension system, it is possible to create
-extensions which expose other specialized APIs for developers to interface with
-GNOME Shell. In fact, this is how the well known AppIndicator extension allows
-applications to expose their status and a certain amount of interactivity as
-panel buttons.
-
-What makes these APIs different from a hypothetical Extension API is that each
-one is specialized for a particular purpose, with strictly defined scope for
-what they can be used for. In contrast, the GNOME Shell extension system must be
-extremely generalized to allow developers the freedom to make simple additions
-and explore novel and complex user experiences.
+The reason some extensions rarely break is usally because they take advantage of
+the stable library APIs that GNOME Shell itself is built on. Some developers
+also increase their success rate by using tools like ESLint or TypeScript to
+improve their development experience.
 
 
-## GNOME Platform APIs
+### GNOME Platform APIs
 
 GNOME Shell is built on top of a stack of stable libraries, sometimes called the
-GNOME Platform libraries. The relationship between GNOME Shell extensions and
-these libraries is described briefly on the [Architecture](architecture.html)
-page.
+GNOME Platform libraries. An overview of the most important libraries and how
+how they relate to GNOME Shell extensions is available on the
+[Architecture](architecture.html) page.
 
-The most useful of the libraries for extension developers are Clutter and St
-which comprise the GUI toolkit, Mutter which provides window and workspace
-management and Shell which provides utilities for managing applications and
-generally ties the three others together.
+The core platform provided by GLib, GObject and GIO is extremely stable. The
+Clutter, Mutter, St and Shell libraries are quite stable, but not entirely free
+from change. This is simply a reality of technologies like JavaScript, Wayland,
+and application sandboxing progressing at a rapid rate.
 
-The core platform provided by the GLib, GObject and GIO libraries are stable.
-The Clutter, Mutter, St and Shell libraries are quite stable, but not entirely
-free from change. This is simply a reality of Wayland and the modern Linux
-desktop still being a moving target.
+In spite of these rare exceptions, GJS considers backwards compatibility and
+stability a primary goal. By resisting the temptation to subclass widgets and
+override class methods, most changes to internal code become irrelevant to the
+average extension developer. JavaScript also makes it quite easy to look before
+you leap, allowing you to adjust to problems that many compiled languages
+suffer from.
 
 
-## External Tools
+### Development Tools
+
+Although development tools specifically created for GNOME Shell and GJS are
+still lacking, the JavaScript ecosystem is quite well developed. Linters,
+transpiled languages like TypeScript and IDEs already exist that can make
+development far less error-prone.
+
+GJS and GNOME Shell both have well-tested ESLint configurations that you can use
+to statically analyse your code. These can do much more than just keep your code
+pretty like identifying logical errors, races in asychronous code and a large
+number of other mistakes commonly made in JavaScript.
 
 > I'm leaving this section intentionally unwritten for the moment. I see this
 > as a place to reference things like ESLint, our WIP on container/CI based

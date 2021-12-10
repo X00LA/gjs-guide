@@ -88,7 +88,7 @@ and even exposes basic control of the extension system.
 
 Given the flexibility of the extension system, it is possible to create
 extensions which expose other specialized APIs for developers to interface with
-GNOME Shell. In fact, this how the well known AppIndicator extension allows
+GNOME Shell. In fact, this is how the well known AppIndicator extension allows
 applications to expose their status and a certain amount of interactivity as
 panel buttons.
 
@@ -130,4 +130,4 @@ desktop still being a moving target.
 ## References
 
 * [Version validation disabled](https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/5e0e3edc7be44c9e370604f1d3514efc37e68a94)
-* [Version validation re-enabled]()
+* [Version validation re-enabled](https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/9a50240bbc83c4084b0c2577fe8ff712fcaf97c8)

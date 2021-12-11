@@ -23,6 +23,27 @@ support the new version, while in other cases it fails to load or has broken
 functionality because something changed it relies on.
 
 
+### What Can Go Wrong
+
+In the best case, an extension will throw an error while being loaded, before
+it is allowed to make any changes to the desktop. GNOME Shell can then prevent
+it from being enabled, which is when extensions are allowed to start executing
+code that affects the user's experience. If an error occurs while being enabled
+the extension may be stopped from causing further problems, but any damage
+already done can not be undone.
+
+Extensions can cause problems obvious to the user, such as extension features
+that don't work or break built-in features like the ability to open the
+overview. They could also cause more elusive failures, like breaking calendar
+events and alarms. In the worst case, extensions can crash the desktop resulting
+in data loss and other serious side-effects.
+
+It is important to understand that not all problems caused by extensions result
+in errors or symptoms that can be easily traced back to the source. This is why
+there are several preventative steps we take like version locking and a manual
+review process.
+
+
 ### Supported Versions
 
 Every extension includes a `metadata.json` file which includes a list of GNOME

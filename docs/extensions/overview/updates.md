@@ -168,6 +168,9 @@ to statically analyse your code. These can do much more than just keep your code
 pretty like identifying logical errors, races in asychronous code and a large
 number of other mistakes commonly made in JavaScript.
 
+- [GJS ESlint configuration](https://gitlab.gnome.org/GNOME/gjs/-/blob/HEAD/.eslintrc.yml)
+- [GNOME Shell ESlint configurations](https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/HEAD/lint)
+
 > I'm leaving this section intentionally unwritten for the moment. I see this
 > as a place to reference things like ESLint, our WIP on container/CI based
 > tests and Evan's work on TypeScript and auto-documenting GNOME Shell's JS.

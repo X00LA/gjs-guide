@@ -8,19 +8,20 @@ otherwise stop working when GNOME Shell is updated. This page is intended to
 help users understand how we try to prevent it, why it still happens sometimes
 and what tools developers can use to avoid it.
 
-It is important for the user community to understand that all developers are
-users and that GNOME developers are not oblivious or unsympathetic to these
-problems. These obstacles affect all of us and many of the most popular
-third-party extensions like AppIndicator, Dash-to-Dock, GSConnect and
-JustPerfection are developed and maintained by GNOME Foundation members.
+It is important for the community to understand that all developers are users
+and that GNOME developers are not oblivious or unsympathetic to these problems.
+This situation affects all of us and many of the most popular third-party
+extensions like AppIndicator, Dash-to-Dock, GSConnect and JustPerfection are
+developed and maintained by GNOME Foundation members.
 
 
-## How Problems Are Prevented
+## Why Extensions Break
 
-After an update to GNOME Shell, it is not always clear why an extension has
-stopped working. In some cases an extension is not loaded because it does not
-support the new version, while in other cases it fails to load or has broken
-functionality because something changed it relies on.
+Unfortunately there are number of misinformed explanations that circulate in the
+community about how and why extensions break. It is not always clear the extent
+of problems that extensions can cause or why some extensions seem to break with
+each stable release while others remain largely unaffected. The most common
+assumption is that this is due to the lack of a stable API for developers.
 
 
 ### What Can Go Wrong
@@ -40,52 +41,8 @@ in data loss and other serious side-effects.
 
 It is important to understand that not all problems caused by extensions result
 in errors or symptoms that can be easily traced back to the source. This is why
-there are several preventative steps we take like version locking and a manual
-review process.
-
-
-### Supported Versions
-
-Every extension includes a `metadata.json` file which includes a list of GNOME
-Shell versions that the developer has tested and officially supports. GNOME
-Shell has a built-in setting that determines if it will check this list of
-supported versions or if it will just load the extension unconditionally.
-
-Starting with GNOME 3.22, this check was disabled because most extensions were
-not breaking and it therefore had little benefit for users while being fairly
-inconvenient. About five years later, it was agreed that this setting should be
-re-enabled due to the significant changes in GNOME 40 and the risk that untested
-extensions would compromise desktop stability.
-
-With this check enabled, users that install extensions from extensions.gnome.org
-can be confident that they have been tested by developer for their version of
-GNOME and that it has been carefully reviewed by experienced volunteers.
-
-
-### Extension Review
-
-The first line of defense against broken extensions is our volunteer-driven
-review process. These reviews are conducted by some of the most experienced
-extension developers in our community, with support and advice from the
-maintainers of both GNOME Shell and GJS.
-
-Our first priority when reviewing extensions is to ensure the stability and
-security of the user experience. Over time our review process becomes more
-refined and in some cases quite strict, as we learn to recognize common mistakes
-and the consequences they can have for our users.
-
-GNOME Shell is quite broad in the amount of functionality it provides however,
-so it is not always possible for reviewers to recognize whether an extension
-will work as intended. There is no guarantee that an extension found to be free
-of security or stability issues will provide the features it claims to. This
-kind of testing is something users can do for the developers we all rely on. 
-
-
-## Why Extensions Break
-
-The question remains: why do extensions break? Unfortunately there are number of
-misinformed explanations that circulate in the community about what causes this
-to happen and why there is no stable Extension API.
+there are several preventative measures we take like locking extension releases
+to GNOME Shell releases and a manual review process.
 
 
 ### Monkey-patching
@@ -106,19 +63,19 @@ present information from external programs, but come with very little risk of
 breaking between releases.
 
 
-### Extension API
+### Lack of a Stable API
 
 The most common reaction to extensions breaking is to cite the lack of a stable
-Extension API. Requests for such an API probably stem from the belief that for
-GNOME Shell "extension" is just another name for "plugin" or "add-on". In fact,
-extensions are just patches that are applied when they are enabled and reverted
-when they are disabled.
+API, specifically for extensions. Requests for such an API probably stem from
+the belief that for GNOME Shell "extension" is just another name for "plugin" or
+"add-on". In reality, extensions are simply patches that are applied when they
+are enabled and reverted when they are disabled.
 
 The fact that extensions are patches means that there is no way to prevent an
-extension from breaking any API we could provide. Assuming for a moment that
-extensions were not patches, most extension developers agree that no Extension
-API could provide them the freedom and power they need. This sentiment is echoed
-by the authors of our community's most beloved extensions.
+extension from patching and breaking any API we could provide. Assuming for a
+moment that extensions were not patches, most extension developers agree that no
+Extension API could provide them the freedom and power they need. The authors of
+our community's most beloved extensions have come to this same conclusion.
 
 Of course, GNOME Shell does have support for a number of well-defined APIs like
 those for notifications, media players and the many portals used by Flatpak
@@ -128,19 +85,65 @@ extension system must be extremely generalized to allow developers the ability
 to make simple additions or explore entirely new and complex user experiences.
 
 
+## How Problems Are Prevented
+
+After an update to GNOME Shell, it is not always clear why an extension has
+stopped working. In some cases an extension is not loaded because it does not
+support the new version, while in other cases it fails to load or has broken
+functionality because something changed it relies on.
+
+
+### Supported Versions
+
+Every extension includes a `metadata.json` file which includes a list of GNOME
+Shell versions that the developer has tested and officially supports. GNOME
+Shell has a built-in setting that determines if it will check this list of
+supported versions or if it will just load the extension unconditionally.
+
+Starting with GNOME 3.22, this check was disabled because most extensions were
+not breaking and it therefore had little benefit for users while being fairly
+inconvenient. About five years later, it was agreed that this setting should be
+re-enabled due to the significant changes in GNOME 40 and the risk that untested
+extensions would compromise desktop stability.
+
+With this check enabled, users that install extensions from the official
+[GNOME Extensions](https://extensions.gnome.org) website can be confident that
+they have been tested by the developer for their version of GNOME and carefully
+reviewed by experienced volunteers.
+
+
+### Extension Review
+
+The first line of defense against broken extensions is our volunteer-driven
+review process. These reviews are conducted by some of the most experienced
+extension developers in our community, with support and advice from the
+maintainers of both GNOME Shell and GJS.
+
+Our first priority when reviewing extensions is to ensure the stability and
+security of the user experience. Over time our review process becomes more
+refined and in some cases quite strict, as we learn to recognize common mistakes
+and the consequences they can have for our users.
+
+GNOME Shell is quite broad in the amount of functionality it provides however,
+so it is not always possible for reviewers to recognize whether an extension
+will work as intended. There is no guarantee that an extension found to be free
+of security or stability issues will provide the features it claims to. This
+kind of testing is something users can do for the developers we all rely on.
+
+
 ## What Developers Can Do
 
-The reason some extensions rarely break is usally because they take advantage of
+The reason some extensions rarely break is usually because they take advantage of
 the stable library APIs that GNOME Shell itself is built on. Some developers
 also increase their success rate by using tools like ESLint or TypeScript to
 improve their development experience.
 
 
-### GNOME Platform APIs
+### Use GNOME Platform APIs
 
 GNOME Shell is built on top of a stack of stable libraries, sometimes called the
-GNOME Platform libraries. An overview of the most important libraries and how
-how they relate to GNOME Shell extensions is available on the
+GNOME Platform libraries. An overview of the libraries that are most integral to
+GNOME Shell and how they relate to extensions is available on the
 [Architecture](architecture.html) page.
 
 The core platform provided by GLib, GObject and GIO is extremely stable. The
@@ -164,8 +167,8 @@ transpiled languages like TypeScript and IDEs already exist that can make
 development far less error-prone.
 
 GJS and GNOME Shell both have well-tested ESLint configurations that you can use
-to statically analyse your code. These can do much more than just keep your code
-pretty like identifying logical errors, races in asychronous code and a large
+to statically analyze your code. These can do much more than just keep your code
+pretty like identifying logical errors, races in asynchronous code and a large
 number of other mistakes commonly made in JavaScript.
 
 - [GJS ESlint configuration](https://gitlab.gnome.org/GNOME/gjs/-/blob/HEAD/.eslintrc.yml)

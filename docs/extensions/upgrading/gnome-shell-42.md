@@ -1,0 +1,176 @@
+---
+title: Port Extensions to GNOME Shell 42
+---
+# Port Extensions to GNOME Shell 42
+
+## metadata.json
+
+GNOME Shell 42 added the support for *"session-modes"* in *metadata.json*.
+
+*"session-modes"* value is array of strings with these possible values:
+
+| Value         | Description                                                                 |
+| ------------- | --------------------------------------------------------------------------- |
+| gdm           | Your extension will be enabled in gdm login screen.                         |
+| unlock-dialog | Your extension will be enabled (or stays enabled) in unlock dialog.         |
+| user          | Your extension will be enabled (or stays enabled) when unlock is happening. |
+
+For example:
+
+```json
+"session-modes":  [ "gdm", "unlock-dialog", "user" ],
+```
+
+- *"session-modes"* defaults to *"user"* when it is not presented in *metadata.json*. So you don't need to add *"session-modes"* if you don't need it.
+
+- Only system extensions (located in _/usr/share/gnome-shell/extensions/_) can use *"gdm"* in their session mode.
+
+- Extensions with *"session-modes"* can only pass the EGO reviews if they meet the review guidelines requirements related to the session modes.
+
+## Prefs
+
+GNOME Shell 42 is using `Adw.PreferencesWindow` instead of `Gtk.Window` for extension preferences dialog. It means you can use Libadwaita classes in your extension preferences window.
+
+### buildPrefsWidget()
+
+Don't worry if you are new to Libadwaita. You can still use your old GTK4 ui without changing anything.
+
+`buildPrefsWidget()` can return three output types _(You can see how these types will be wrapped up)_:
+
+1. `Adw.PreferencesPage`
+
+    ```
+    Adw.PreferencesWindow
+    └── Adw.PreferencesPage (returned value as Libadwaita Page)
+    ```
+
+2. `Adw.PreferencesGroup`
+
+    ```
+    Adw.PreferencesWindow
+    └── Adw.PreferencesPage
+        └── Adw.PreferencesGroup (returned value as Libadwaita Preferences Group)
+    ```
+
+3. `Gtk.Widget`
+
+    ```
+    Adw.PreferencesWindow
+    └── Adw.PreferencesPage
+        └── Gtk.Widget (returned value as GTK4 Widget)
+    ```
+
+### fillPreferencesWindow()
+
+`fillPreferencesWindow()` is a new function introduced in GNOME Shell 42 and you can use it to fill the preferences window (`Adw.PreferencesWindow`).
+
+- First parameter is `Adw.PreferencesWindow`.
+- The return type is `void` (don't need to return anything).
+- You should fill the window with at least one page.
+- `fillPreferencesWindow()` has higher priority to `buildPrefsWidget()`. It means if you declare both of them in `prefs.js` file, only `fillPreferencesWindow()` will be used.
+- It is highly recommended to use `fillPreferencesWindow()` instead of `buildPrefsWidget()`.
+
+For example, if you are using a template file like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="AdwPreferencesPage" id="my_page">
+    <property name="name">my-page</property>
+    <property name="title" translatable="yes">My Page</property>
+    <property name="icon-name">folder-symbolic</property>
+    <child>
+      <object class="AdwPreferencesGroup" id="my_group">
+        <property name="title" translatable="yes">My Group</property>
+        <child>
+          <object class="AdwActionRow" id="my_row">
+            <property name="title" translatable="yes">My Switch</property>
+            <property name="activatable-widget">my_switch</property>
+            <child>
+              <object class="GtkSwitch" id="my_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
+```
+
+You can add `my_page` to the preferences window like this:
+
+```js
+const {Gtk} = imports.gi;
+
+function fillPreferencesWindow(window) {
+    let builder = Gtk.Builder.new();
+    builder.add_from_file('PATH_TO_THE_TEMPLATE_FILE');
+    let page = builder.get_object('my_page');
+    window.add(page);
+}
+```
+
+You can also import Libadwaita and use it directly like this:
+
+```js
+const {Adw} = imports.gi;
+
+function fillPreferencesWindow(window) {
+    let page1 = Adw.PreferencesPage.new();
+    page1.set_title('First Page');
+    page1.set_name('first-page');
+    page1.set_icon_name('folder-symbolic');
+
+    let group1 = Adw.PreferencesGroup.new();
+    group1.set_title('Group in first page');
+    page1.add(group1);
+
+    let page2 = Adw.PreferencesPage.new();
+    page2.set_title('Second Page');
+    page2.set_name('second-page');
+    page2.set_icon_name('folder-pictures-symbolic');
+
+    let group2 = Adw.PreferencesGroup.new();
+    group2.set_title('Group in second page');
+    page2.add(group2);
+
+    window.add(page1);
+    window.add(page2);
+}
+```
+
+### Resize Preferences Window
+
+Preferences window no longer has a default size. `Adw.PreferencesWindow` can set the appropriate size by default.
+
+Also `fillPreferencesWindow()` allows you to have access to the preferences window and you can resize it with `set_size_request()`:
+
+```js
+function fillPreferencesWindow(window) {
+    window.set_size_request(800, 600);
+    // ...
+}
+```
+
+### Enable Search in Preferences Window
+
+Search feature is disabled by default but you can enable it in preferences window with `search_enabled` property if you want:
+
+```js
+function fillPreferencesWindow(window) {
+    window.search_enabled = true;
+    // ...
+}
+```
+
+### Header Bar
+
+`Gtk.window_get_titlebar()` and `Gtk.window_set_titlebar()` are not supported in Libadwaita.
+
+
+### Gtk.ScrolledWindow
+
+`Adw.PreferencesPage` has buit-in `Gtk.ScrolledWindow`. If you are using `Gtk.ScrolledWindow` in your preferences window, remove it.
+

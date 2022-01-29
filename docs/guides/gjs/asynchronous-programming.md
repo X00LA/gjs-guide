@@ -91,7 +91,7 @@ log('The main loop stopped');
 
 ### Event Sources
 
-There many types of sources in GLib and you may even create your own, but the
+There are many types of sources in GLib and you may even create your own, but the
 two most common you will create explicitly are timeout sources and idle sources:
 
 ```js

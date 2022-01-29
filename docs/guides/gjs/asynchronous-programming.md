@@ -513,6 +513,7 @@ async function loadMultipleFiles() {
 }
 ```
 
+
 ### Promisify Helper
 
 In GJS 1.54 a convenient helper was added as a technology preview, based on the
@@ -565,6 +566,58 @@ inputStream.read_bytes_async(
 );
 ```
 
-
 [avizajac]: https://llzes.org/
+
+
+### Cancelling Operations
+
+One benefit of GIO's asynchronous methods, is the ability to cancel them after
+they have started. This is done by using a [`Gio.Cancellable`][gcancellable]
+object, which can be triggered from any thread.
+
+
+```js
+const {GLib, Gio} = imports.gi;
+
+const loop = new GLib.MainLoop(null, false);
+const file = Gio.File.new_for_path('test-file.txt');
+
+
+// The callback will be invoked once the operation has been completed, even if
+// it was cancelled.
+function loadContentsCb(file, result) {
+    try {
+        const [, contents] = file.load_contents_finish(result);
+        
+        log(`Read ${content.length} bytes from ${file.get_basename()}`);
+    } catch (e) {
+        // If the operation was cancelled we probably did it on purpose, in
+        // which case we may just want to mute the error
+        if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+            logError(e, `Reading ${file.get_basename()}`);
+    }
+}
+
+// This is cancellable we will pass to the asynchronous method. We need to hold
+// a reference to this somewhere if we want to cancel it.
+const cancellable = new Gio.Cancellable();
+
+// Start the operation
+file.load_contents_async(GLib.PRIORITY_DEFAULT, cancellable, loadContentsCb);
+
+// Cancel the operation by triggering the cancellable
+cancellable.cancel();
+
+loop.run();
+```
+
+You may pass the same `Gio.Cancellable` object to as many operations as you
+want, and cancel them all with a single call to `Gio.Cancellable.cancel()`. This
+can be useful if many operations depend on a single state, such as a GNOME Shell
+Extension being enabled or disabled.
+
+Once a `Gio.Cancellable` has been cancelled, you should drop the reference to it
+and create a new instance for future operations.
+
+[gcancellable]: https://gjs-docs.gnome.org/gio20/gio.cancellable
 

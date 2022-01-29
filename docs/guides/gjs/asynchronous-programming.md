@@ -429,7 +429,7 @@ loop.run();
 ```
 
 
-### Promise Wrappers
+### `async`/`await`
 
 One of the most convenient uses of `Promise` for GJS programmers, is to wrap
 these asynchronous functions and use the `async`/`await` pattern to regain
@@ -512,4 +512,59 @@ async function loadMultipleFiles() {
     }
 }
 ```
+
+### Promisify Helper
+
+In GJS 1.54 a convenient helper was added as a technology preview, based on the
+work of Outreachy intern [Avi Zajac][avizajac]. Ultimately, GJS will have
+seamless support for async functions, but until then you can use the
+"promisify" helper to automatically create `Promise` wrappers.
+
+The `Gio._promisify()` utility replaces the original function on the class
+prototype, so that it can be called on any instance of the class, including
+subclasses. Simply pass the class prototype, the "async" function name and the
+"finish" function name as arguments:
+
+```js
+const {Gio} = imports.gi;
+
+Gio._promisify(Gio.InputStream.prototype, 'read_bytes_async',
+    'read_bytes_finish');
+```
+
+The function may then be used like any other `Promise` without the need for a
+customer wrapper, simply by leaving out the callback argument:
+
+```js
+try {
+    const inputStream = new Gio.UnixInputStream({fd: 0});
+    const bytes = await inputStream.read_bytes_async(4096,
+        GLib.PRIORITY_DEFAULT, null);
+} catch (e) {
+    logError(e, 'Failed to read bytes');
+}
+```
+
+The original function will still be available, and can be used simply by passing
+the callback:
+
+```js
+const inputStream = new Gio.UnixInputStream({fd: 0});
+
+inputStream.read_bytes_async(
+    4096,
+    GLib.PRIORITY_DEFAULT,
+    null,
+    (stream_, result) => {
+        try {
+            const bytes = inputStream.read_bytes_finish(result);
+        } catch (e) {
+            logError(e, 'Failed to read bytes');
+        }
+    }
+);
+```
+
+
+[avizajac]: https://llzes.org/
 

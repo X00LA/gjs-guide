@@ -28,7 +28,7 @@ In order to process events in a concurrent fashion, a JavaScript engine needs an
 event loop. Although GJS is powered by Firefox's [SpiderMonkey][spidermonkey]
 JavaScript engine, it uses GLib's [Event Loop][mainloop]. The event loop is the
 foundation of concurrent and asynchronous programming in GJS, so we will cover
-it some detail.
+it in some detail.
 
 If you are writing an application using [`Gio.Application`][gapplication] or one
 of its subclasses like `Gtk.Application` or `Adw.Application`, a main loop will
@@ -44,7 +44,7 @@ source:
 const {GLib} = imports.gi;
 
 // Here we're creating an event loop, to iterate the main context
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 // Here we're adding a timeout source to the main context that executes a
 // callback after one second. The returned ID can be used to remove the source.
@@ -67,7 +67,7 @@ one second, before instructing the loop to quit:
 ```js
 const {GLib} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 const sourceId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
     loop.quit();
@@ -97,7 +97,7 @@ two most common you will create explicitly are timeout sources and idle sources:
 ```js
 const {GLib} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 // Timeout sources execute a callback when the interval is reached
 const timeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
@@ -126,7 +126,7 @@ to invoke a callback:
 ```js
 const {GLib, Gio} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 const file = Gio.File.new_for_path('test-file.txt');
 
 // GTask-based operations invoke a callback when the task completes
@@ -150,7 +150,7 @@ then use it to create a source that triggers when the user presses `Enter`:
 ```js
 const {GLib, Gio} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 const stdinDecoder = new TextDecoder('utf-8');
 const stdinStream = new Gio.UnixInputStream({fd: 0});
@@ -207,7 +207,7 @@ time, but with differing priorities so that one is dispatched first:
 ```js
 const {GLib} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 const idleId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT_IDLE, 1, () => {
     log('idle source');
@@ -242,7 +242,7 @@ will be removed and the callback will never be invoked again.
 ```js
 const {GLib} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 const idleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
     log('This callback will only be invoked once.');
@@ -296,7 +296,7 @@ This section will only briefly cover `Promise` usage in JavaScript and GJS.
 ```js
 const {GLib} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 
 // Returns a Promise that randomly fails or succeeds after one second
@@ -343,7 +343,7 @@ synchronous programming, with the benefits of asynchronous execution.
 ```js
 const {GLib} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 
 
 // Returns a Promise that randomly fails or succeeds after one second
@@ -407,7 +407,7 @@ languages like JavaScript.
 ```js
 const {GLib, Gio} = imports.gi;
 
-const loop = GLib.MainLoop.new(null, false);
+const loop = new GLib.MainLoop(null, false);
 const file = Gio.File.new_for_path('test-file.txt');
 
 // This callback will be invoked once the operation has been completed
@@ -504,8 +504,9 @@ async function loadMultipleFiles() {
         // Run them all in parallel
         const results = await Promise.all(operations);
         
-        for (let i = 0, nFiles = files.length; i < nFiles; i++)
-            log(`Read ${results[i].length} bytes from "${files[i]}"`);
+        results.forEach((result, i) => {
+            log(`Read ${result.length} bytes from "${files[i].get_basename()}"`);
+        });
     } catch (e) {
         logError(e);
     }

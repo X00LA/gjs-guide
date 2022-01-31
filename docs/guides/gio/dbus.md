@@ -12,7 +12,7 @@ for [Clients](#high-level-proxies) and [Services](#exporting-interfaces).
 
 While working with D-Bus you can use [D-Feet][dfeet], [D-Spy][dspy] or the
 built-in inspector in [GNOME Builder][gnome-builder] to introspect D-Bus on your
-desktop. The guide for [`GLib.Variant`](/guides/glib/gvariant.html) values will
+desktop. [The guide for `GLib.Variant` values](/guides/glib/gvariant.html) will
 also be useful while learning how to use D-Bus.
 
 [dbus]: https://dbus.freedesktop.org/
@@ -180,7 +180,7 @@ so we'll just show a simple example of an XML definition:
 </node>
 ```
 
-There are a couple ways you can include you XML definition in your application
+There are a couple ways you can include your XML definition in your application
 or extension, but the most common way is just to use backticks and inline them.
 
 Once you've decided on a way to ship your XML, you'll need to compile your
@@ -202,7 +202,7 @@ const singleIfaceInfo = Gio.DBusInterfaceInfo.new_for_xml(ifaceXml);
 // It is possible to have multiple <interface> elements under <node> though, in
 // which case you may want to keep the node info around so you can lookup
 // interfaces.
-const nodeInfo = Gio.DBusNodeInfo.new_for_xml(value);
+const nodeInfo = Gio.DBusNodeInfo.new_for_xml(ifaceXml);
 const dbusInfo = dbusNodeInfo.lookup_interface('guide.gjs.Test');
 
 // It may be a good idea to do this to improve lookup speed, if you plan on
@@ -704,7 +704,7 @@ function createTestProxyAsync(cancellable = null, flags = Gio.DBusProxyFlags.NON
 
 There are a number of reasons why exporting services over D-Bus can be useful
 for an application developer. It can help you establish a client-server
-architecture to separate the backed from the front-end, but it can also provide
+architecture to separate the backend from the front-end, but it can also provide
 a language agnostic entry point for your application.
 
 
@@ -758,7 +758,7 @@ Gio.bus_unown_name(ownerId);
 
 ### Exporting Interfaces
 
-Now that we know how own a [**well-known name**](#names), let's get to exporting
+Now that we know how to own a [**well-known name**](#names), let's get to exporting
 our service [**interface**](#interfaces):
 
 ```js

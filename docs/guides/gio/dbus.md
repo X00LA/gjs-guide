@@ -365,16 +365,11 @@ connection.call(
             /* 4. Handling D-Bus errors
              *
              *    Errors returned by D-Bus may contain extra information we
-             *    don't want to present to users or that we want to extract. See
-             *    the documentation for more information about `Gio.DBusError`.
+             *    don't want to present to users. See the documentation for more
+             *    information about `Gio.DBusError`.
              */
-            if (e instanceof Gio.DBusError) {
-                // Get the registered error name
-                const errorName = e.get_remote_error();
-                
-                // Strip the remote error information
+            if (e instanceof Gio.DBusError)
                 Gio.DBusError.strip_remote_error(e);
-            }
             
             logError(e);
         }

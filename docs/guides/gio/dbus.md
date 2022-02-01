@@ -56,16 +56,16 @@ org.freedesktop.UPower
 
 #### Names
 
-At the top-level we have the **well-known name**, `org.freedesktop.UPower`. This
-is a "reverse-DNS" style name that should also be the [Application ID][app-id].
-The D-Bus server will resolve this to a unique name like `:1.67`, sometimes
-referred to as the **name owner**. Think of this like a DNS server resolving a
-a web site address (`www.gnome.org`) to an IP address (`8.43.85.13`).
+At the top-level we have the well-known name, `org.freedesktop.UPower`. This is
+a "reverse-DNS" style name that should also be the [Application ID][app-id]. The
+D-Bus server will resolve this to a unique name like `:1.67`, sometimes referred
+to as the name owner. Think of this like a DNS server resolving a web site
+address (`www.gnome.org`) to an IP address (`8.43.85.13`).
 
-This facilitates what is known as [D-Bus Activation][dbus-activation] which, if
-supported by the service, allows the D-Bus server to automatically start the
-service process when it is accessed at its **well-known name**. Once the process
-starts it will "own the name", and thus become the **name owner**.
+This facilitates what is known as [D-Bus Activation][dbus-activation] which
+allows the D-Bus server to automatically start services when they are accessed
+at a well-known name. Once the process starts it will "own the name", and thus
+become the name owner.
 
 [app-id]: https://developer.gnome.org/DBusApplicationLaunching/documentation/tutorials/application-id.html
 [dbus-activation]: https://developer.gnome.org/DBusApplicationLaunching/documentation/guidelines/maintainer/integrating.html#d-bus-activation
@@ -73,68 +73,51 @@ starts it will "own the name", and thus become the **name owner**.
 
 #### Object Paths
 
-At the second level we have two **object paths**: `/org/freedesktop/UPower`
+At the second level we have two object paths: `/org/freedesktop/UPower`
 representing the application and `/org/freedesktop/UPower/devices/battery_BAT0`
 representing a laptop battery. These objects aren't really used for anything
-themselves, but rather are containers for various **interfaces**.
+themselves, but rather are containers for various interfaces.
 
-Notice the convention of using the **well-known name** (in the form of a path)
-as the base path for objects belonging to the service. Using `/` as an
-**object path** for any reason is discouraged.
+Notice the convention of using the well-known name (in the form of a path)
+as the base path for objects belonging to the service.
 
 
 #### Interfaces
 
-At the third level we have **interfaces** and that's what we're really
-interested in. Just like a GObject, these can have **methods**, **properties**
-and **signals**. In fact, as we will see later, these interfaces are often
-linked to class instances in the application through D-Bus.
+At the third level we have interfaces and that's what we're really interested
+in. Just like a GObject these can have methods, properties and signals.
 
-Like **object paths**, the convention is to use the **well-known name** as the
-base for the **interface** name. Each path will also have a set of common
-**interfaces**, those beginning with `org.freedesktop.DBus`, for introspecting
+Like object paths, the convention is to use the well-known name as the base for
+base for the interface name. Each path will also have a set of common
+interfaces, those beginning with `org.freedesktop.DBus`, for introspecting
 the service and property management.
 
-In D-Bus the **method** arguments and return values, **property** values and
-**signal** values are all D-Bus Variants. When using the GNOME API these are
+In D-Bus the method arguments and return values, property values and signal
+parameters are all D-Bus Variants. When using the GNOME API these are
 [`GLib.Variant`][gvariant] objects, which is covered in the
 [GVariant guide](/guides/glib/gvariant.html)
 
 
-### Bus Types
-
-An average desktop typically has two **bus types**; the **system bus** and the
-**session bus**.
-
-The **system bus** is used for services that are independent of a user session
-and often represent real devices like the battery (UPower) or Bluetooth devices
-(bluez). You probably won't be exporting any services on this bus, although you
-might be a client to a service.
-
-The **session bus** is far more common to use and many user applications and
-desktop services are exported here. Some examples include notification servers,
-search providers for GNOME Shell, or or even regular applications such as the
-file browser that want to expose actions like `EmptyTrash()`.
-
-
 ### Bus Connections
 
-A **bus connection** is necessary to connect a client **proxy** or export a
-service **interface**. GJS includes two convenience properties to get
-connections for the **session bus** and **system bus**.
+A [`Gio.DBusConnection`][gdbusconnection] is used to communicate with the
+services on a bus and an average desktop has two bus types. 
+
+The system bus is used for services that are independent of a user session and
+often represent real devices like a laptop battery (UPower) or Bluetooth devices
+(bluez). You probably won't be exporting any services on this bus, but you might
+be a client to a service.
+
+The session bus is far more common to use and many user applications and desktop
+services are exported here. Some examples include notification servers, search
+providers for GNOME Shell, or or even regular applications such as the file
+browser that want to expose actions like `EmptyTrash()`.
+
+You can get a bus connection using the convenience properties in GJS:
 
 ```js
 const sessionConnection = Gio.DBus.session;
 const systemConnection = Gio.DBus.system;
-```
-
-Note that the [`Gio.DBusConnection`][gdbusconnection] objects returned by these
-calls are singletons, meaning that the `Gio.bus_get_sync()` function and the
-properties will always return the same object.
-
-```js
-if (Gio.DBus.session === Gio.bus_get_sync(Gio.BusType.SESSION, null))
-    print('Same object instance');
 ```
 
 [gdbusconnection]: https://gjs-docs.gnome.org/gio20/gio.dbusconnection
@@ -142,11 +125,11 @@ if (Gio.DBus.session === Gio.bus_get_sync(Gio.BusType.SESSION, null))
 
 ### Interface Definitions
 
-Most projects declare **interface definitions** in XML, either as files or
-inlined in the code. In GJS describing **interfaces** that you export in XML is
-mandatory. GJS includes convenience functions for creating client **proxies**
-directly from an XML string, which is covered in the
-[High-Level Proxies](#high-level-proxies) section.
+Most projects declare interface definitions in XML, either as files or inline in
+the code. In GJS describing interfaces that you export in XML is mandatory. GJS
+includes convenience functions for creating client proxies directly from an XML
+string, which is covered in the [High-Level Proxies](#high-level-proxies)
+section.
 
 The official D-Bus documentation has [API Design Guidelines][dbus-api-design],
 so we'll just show a simple example of an XML definition:
@@ -180,47 +163,14 @@ so we'll just show a simple example of an XML definition:
 </node>
 ```
 
-There are a couple ways you can include your XML definition in your application
-or extension, but the most common way is just to use backticks and inline them.
-
-Once you've decided on a way to ship your XML, you'll need to compile your
-interfaces into [`Gio.DBusInterfaceInfo`][gdbusinterfaceinfo] object and maybe
-[`Gio.DBusNodeInfo`][gdbusnodeinfo] objects:
-
-```js
-const ifaceXml = `
-<node>
-  <!-- Interface Definition(s) -->
-</node>
-`;
-
-// This is a helper function in GJS that will create the GDBusNodeInfo object
-// and return the first GDBusInterfaceInfo, which is the most common use case.
-const singleIfaceInfo = Gio.DBusInterfaceInfo.new_for_xml(ifaceXml);
-
-
-// It is possible to have multiple <interface> elements under <node> though, in
-// which case you may want to keep the node info around so you can lookup
-// interfaces.
-const nodeInfo = Gio.DBusNodeInfo.new_for_xml(ifaceXml);
-const dbusInfo = dbusNodeInfo.lookup_interface('guide.gjs.Test');
-
-// It may be a good idea to do this to improve lookup speed, if you plan on
-// introspecting the interface.
-dbusInfo.cache_build();
-```
-
 [dbus-api-design]: https://dbus.freedesktop.org/doc/dbus-api-design.html
-[gdbusinterfaceinfo]: https://gjs-docs.gnome.org/gio20/gio.dbusinterfaceinfo
-[gdbusnodeinfo]: https://gjs-docs.gnome.org/gio20/gio.dbusnodeinfo
 
 
 ## Clients
 
-Clients for D-Bus services are often referred to as **proxies**, and libraries
-for many services like Evolution Data Server are either wrappers or subclasses
-of [`Gio.DBusProxy`][gdbusproxy]. It's also possible to call methods and connect
-signals directly on a **bus connection**.
+Clients for D-Bus services are often referred to as proxies, and libraries for
+many services like Evolution Data Server are either wrappers or subclasses of
+[`Gio.DBusProxy`][gdbusproxy].
 
 It was mentioned earlier that some services support D-Bus Activation which
 allows the D-Bus server to start the service process automatically. See the
@@ -237,9 +187,9 @@ for more information about this and other flags you can pass on the client side.
 ### Watching a Name
 
 To know when a D-Bus service appears and vanishes from the message bus, you can
-watch for the **well-known name** to become owned by a **name owner**. Note that
-you can still hold a client **proxy** and be connected to signals while a
-service is unavailable though.
+watch for the well-known name to become owned by a name owner. Note that you can
+still hold a client proxy and be connected to signals while a service is
+unavailable though.
 
 ```js
 const { Gio } = imports.gi;
@@ -278,9 +228,9 @@ Gio.bus_unwatch_name(busWatchId);
 ### Direct Calls
 
 In this section, we'll see by example that all operations we perform as a client
-are actually performed on a **bus connection**. Whether it's calling methods,
+are actually performed on a bus connection. Whether it's calling methods,
 getting and setting property values or connecting to signals, these are all
-ultimately being passed through a **bus connection** for a **bus type**.
+ultimately being passed through a bus connection.
 
 Although you usually won't need to do this, it is sometimes more convenient if
 you only need to perform a single operation. In other cases it may be useful to
@@ -477,10 +427,10 @@ connection.signal_unsubscribe(handlerId);
 
 The reason [`Gio.DBusProxy`][gdbusproxy] objects are so much more convenient is
 they allow you to treat the collection of methods, properties and signals of a
-service **interface** as a discrete object. They can automatically cache the
-values of properties as they change, connect and group signals, watch for the
-**name owner** appearing or vanishing, and generally reduce the amount of
-boiler-plate code you have to write.
+service interface as a discrete object. They can automatically cache the values
+of properties as they change, connect and group signals, watch for the name
+owner appearing or vanishing, and generally reduce the amount of code you have
+to write.
 
 Note that the synchronous constructors will block the main thread while
 getting the D-Bus connection and caching the initial property values. To avoid
@@ -562,12 +512,13 @@ proxy.call(
 
 The D-Bus conveniences in GJS are the easiest way to get a client and cover most
 use cases. All you need to do is call `Gio.DBusProxy.makeProxyWrapper()` with
-the **interface** XML and it will create a reusable class you can use to create
+the interface XML and it will create a reusable class you can use to create
 proxies.
 
-Below is an example of how a proxy wrapper is created from an XML interface.
-Note that as above, the synchronous constructor will block while getting a bus
-connection and fetching the initial property values.
+
+#### Creating a Proxy Wrapper
+
+Below is an example of how a proxy wrapper is created from an XML interface:
 
 ```js
 const { Gio } = imports.gi;
@@ -596,24 +547,65 @@ const ifaceXml = `
 const TestProxy = Gio.DBusProxy.makeProxyWrapper(ifaceXml);
 ```
 
-Now that we have created a re-usable class, we can create new proxies for our
-interface very simply:
+Now that we have create a re-usable class, we can easily create client proxies
+for an interface. The proxy will be created synchronously or asynchronously
+depending on whether a callback is passed in the constructor arguments.
+
+The arguments for the constructor are as follows:
+
+* `bus` - a `Gio.DBusConnection`
+* `name` - a well-known name
+* `object` - an object path
+* `asyncCallback` - an optional callback
+* `cancellable` - an optional `Gio.Cancellable`
+* `flags` - an optional `Gio.DBusProxyFlags` value
+
+The arguments passed to the `asyncCallback` are as follows:
+
+* `proxy` - a `Gio.DBusProxy`, or `null` on failure
+* `error` - a `GLib.Error`, or `null` on success
+
+
+Here are examples for both synchronous and asynchronous construction:
+
+```js
+// Synchronous, blocking method
+const proxy = new TextProxy(Gio.DBus.session, 'guide.gjs.Test',
+    '/guide/gjs/Test');
+
+// Asynchronous, non-blocking method (Promise-wrapped)
+function createTestProxyAsync(cancellable = null, flags = Gio.DBusProxyFlags.NONE) {
+    return new Promise((resolve, reject) => {
+        new TestProxy(
+            Gio.DBus.session,
+            'guide.gjs.Test',
+            '/guide/gjs/Test'
+            (proxy, error) => {
+                if (error === null)
+                    resolve(proxy);
+                else
+                    reject(error);
+            },
+            cancellable,
+            flags
+        );
+    });
+}
+```
+
+
+#### Using a Proxy Wrapper
+
+With our proxy wrapper class, we can create a `Gio.DBusProxy` that has methods,
+properties and signals all set up for us. Below are some examples of how to use
+a proxy created from a wrapper:
 
 ```js
 const { Gio } = imports.gi;
 
-// Creating a proxy synchronously
-let proxy = null;
-
-try {
-    proxy = new TestProxy(
-        Gio.DBus.session, // D-Bus Connection
-        'guide.gjs.Test', // Well-known Name
-        '/guide/gjs/Test' // Object Path
-    );
-} catch (e) {
-    logError(e);
-}
+// Create a proxy synchronously
+const proxy = new TestProxy(Gio.DBus.session, 'guide.gjs.Test',
+    '/guide/gjs/Test');
 
 
 // Properties work just like regular JavaScript properties:
@@ -669,31 +661,6 @@ const handlerId = proxy.connectSignal('TestSignal', (proxy, nameOwner, args) => 
 };
 ```
 
-For demonstration purposes, here is an example of how you might wrap the
-asychronous constructor in a Promise:
-
-```js
-// Since this is our interface, we know which bus, name and object path to
-// expect it on, but you could add arguments for any of those if necessary.
-function createTestProxyAsync(cancellable = null, flags = Gio.DBusProxyFlags.NONE) {
-    return new Promise((resolve, reject) => {
-        new TestProxy(
-            Gio.DBus.session,
-            'guide.gjs.Test',
-            '/guide/gjs/Test'
-            (proxy, error) => {
-                if (error === null)
-                    resolve(proxy);
-                else
-                    reject(error);
-            },
-            cancellable,
-            flags
-        );
-    });
-}
-```
-
 
 ## Services
 
@@ -705,10 +672,9 @@ a language agnostic entry point for your application.
 
 ### Owning a Name
 
-The first thing we're going to cover is how to acquire a
-[**well-known name**](#names) on a [**bus connection**](#bus-connections) and at
-what point you will want to actually export your service. This is similar to
-watching a name:
+The first thing we're going to cover is how to acquire a well-known name on a
+on a bus connection and at what point you will want to actually export your
+service. This is similar to watching a name:
 
 ```js
 const { Gio } = imports.gi;
@@ -753,8 +719,8 @@ Gio.bus_unown_name(ownerId);
 
 ### Exporting Interfaces
 
-Now that we know how to own a [**well-known name**](#names), let's get to exporting
-our service [**interface**](#interfaces):
+Now that we know how to own a well-known name, let's get to exporting our
+service interface:
 
 ```js
 const { Gio } = imports.gi;
@@ -1077,7 +1043,7 @@ menuModel.append('Basic Item Label', 'test.basicAction');
 // documentation for how these can be used.
 const paramItem = Gio.MenuItem.new('Parameter Item', 'test.paramAction::string');
 
-// Icons are `Gio.Icon` instances, an abtraction of icons that is serialized as
+// Icons are `Gio.Icon` instances, an abtsraction of icons that is serialized as
 // a `a{sv}` variant when sent over D-Bus. Note that it's up to the client-side
 // to actually do something useful with this.
 const paramIcon = new Gio.ThemedIcon({

@@ -4,9 +4,9 @@ title: D-Bus
 
 # D-Bus
 
-This is a fairly long guide on how to use D-Bus in GJS. It's covers most topics,
+This is a fairly long guide on how to use D-Bus in GJS. It covers most topics,
 from low-level usage to high-level conveniences and how to easily use D-Bus in
-GTK applications. If you're already familiar D-Bus or you just want to get
+GTK applications. If you're already familiar with D-Bus or you just want to get
 started the quickest way possible, you can jump to the high-level code examples
 for [Clients](#high-level-proxies) and [Services](#exporting-interfaces). 
 
@@ -384,7 +384,7 @@ connection.call(
 
 #### Properties
 
-Getting or setting the value of properties are also just a method calls, just
+Getting or setting the value of properties are also just method calls, just
 made to the standard `org.freedesktop.DBus.Properties` interface. The name of
 the interface holding the property is passed as the first argument of the method
 arguments.
@@ -849,7 +849,7 @@ const ownerId = Gio.bus_own_name(
 ## Other APIs
 
 There are a number of APIs in the GNOME platform that can make use of D-Bus,
-notably `GApplication`, `GAction` and `GMenu`. These higher-level APIs are often
+notably `Gio.Application`, `Gio.Action` and `Gio.Menu`. These higher-level APIs are often
 a far more convenient way to benefit from D-Bus without getting bogged down in
 implementation details.
 

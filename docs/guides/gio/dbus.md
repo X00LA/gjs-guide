@@ -95,7 +95,8 @@ the service and property management.
 In D-Bus the method arguments and return values, property values and signal
 parameters are all D-Bus Variants. When using the GNOME API these are
 [`GLib.Variant`][gvariant] objects, which is covered in the
-[GVariant guide](/guides/glib/gvariant.html)
+[GVariant guide](/guides/glib/gvariant.html). Note in particular that D-Bus does
+not support maybe types (`m`), which means there is no `null` value.
 
 
 ### Bus Connections
@@ -810,13 +811,14 @@ const ownerId = Gio.bus_own_name(
 ## Other APIs
 
 There are a number of APIs in the GNOME platform that can make use of D-Bus,
-notably `Gio.Application`, `Gio.Action` and `Gio.Menu`. These higher-level APIs are often
-a far more convenient way to benefit from D-Bus without getting bogged down in
-implementation details.
+notably `Gio.Application`, `Gio.Action` and `Gio.Menu`. Although a little less
+flexible, these higher-level APIs make exporting functionality on D-Bus
+extremely easy and the built-in support in GTK makes them an excellent choice
+for applications.
 
-In this section we'll cover the basics of `GAction` and `GMenu`, which provide
-an easy way to export functionality and structured presentation. The tutorials
-in the GNOME Developer Documentation for [`GActions`][gaction-tutorial] and
+In this section we'll cover the basics of `Gio.Action` and `Gio.Menu`, which
+provide an easy way to export functionality and structured presentation. The
+GNOME Developer Documentation for [`GActions`][gaction-tutorial] and
 [`GMenus`][gmenu-tutorial] have a more complete overview of these APIs.
 
 [gaction-tutorial]: https://developer.gnome.org/documentation/tutorials/actions.html
@@ -907,7 +909,7 @@ enable, disable, add or remove them.
 const Gio = imports.gi.Gio;
 
 
-// Getting a client GActionGroup is very simple
+// Getting a client for a Gio.ActionGroup is very simple
 const remoteGroup = Gio.DBusActionGroup.get(
     Gio.DBus.session,
     'guide.gjs.Test',
@@ -937,9 +939,9 @@ remoteGroup.activate_action('paramAction', new GLib.Variant('s', 'string'));
 remoteGroup.change_action_state('stateAction', new GLib.Variant('b', false));
 ```
 
-What makes `GAction` even more convenient, is that GTK already knows how to do
-all of this for you. Simple insert the `GActionGroup` into any `Gtk.Widget` and
-that widget or any of its children that implement the
+What makes `Gio.Action` even more convenient, is that GTK already knows how to
+do all of this for you. Simple insert the `Gio.ActionGroup` into any
+`Gtk.Widget` and that widget or any of its children that implement the
 [`Gtk.Actionable`][gtkactionable] interface can activate or set the state of the
 action.
 
@@ -1019,10 +1021,10 @@ loop.run();
 nested groups of menu items, sections and submenus. The defacto implementation
 of this interface is [`Gio.Menu`][gmenu].
 
-Unlike `GAction`, menu models contain presentation information like labels and
-icon names. It's also possible to define menu models in XML UI files, but we're
-only going to cover the basic API usage in GJS here because we're really just
-covering this for D-Bus usage.
+Unlike `Gio.Action`, menu models contain presentation information like labels
+and icon names. It's also possible to define menu models in XML UI files, but
+we're only going to cover the basic API usage in GJS here because we're really
+just covering this for D-Bus usage.
 
 ```js
 const Gio = imports.gi.Gio;

@@ -76,6 +76,7 @@ Below is a complete example, demonstrating all current possible fields:
     "shell-version": [ "3.38", "40" ],
     "url": "https://gitlab.gnome.org/World/ShellExtensions/example",
     "version": 1,
+    "session-modes": ["user", "unlock-dialog"],
     "settings-schema": "org.gnome.shell.extensions.example",
     "gettext-domain": "example@gjs.guide",
 }
@@ -177,6 +178,38 @@ Use of this field is optional and documented in the
 
 [gsettings]: https://gjs-docs.gnome.org/gio20/gio.settings
 [gsettingsschema]: https://gjs-docs.gnome.org/gio20/gio.settingsschema
+
+#### `session-modes`
+
+::: warning
+This field was added in GNOME 42.
+:::
+
+This field is an array of strings describing the GNOME Shell session modes that
+the extension supports. Almost all extensions will only use the `user` session
+mode, which is the default if this field is not present.
+
+The current possible session modes are:
+
+* `user`
+
+  Extensions that specify this key run during active user sessions. If no other
+  session modes are specified, the extension will be enabled when the session is
+  unlocked and disabled when it locks.
+    
+* `unlock-dialog`
+
+  Extensions that specify this key are allowed to run, or keep running, on the
+  lock screen.
+    
+* `gdm`
+
+  Extensions that specify this key are allowed to run, or keep running, on the
+  login screen. This session mode is only available for system extensions that
+  are enabled for the "gdm" user.
+    
+Extensions that want to support other session modes must provide a justification
+to be approved during review for distribution from the GNOME Extensions website.
 
 
 ## `extension.js` (Required)
@@ -285,6 +318,7 @@ loaded and can be retrieved by calling `ExtensionUtils.getCurrentExtension()`.
  * @property {boolean} hasPrefs - whether the extension has a preferences dialog
  * @property {boolean} hasUpdate - whether the extension has a pending update
  * @property {boolean} canChange - whether the extension can be enabled/disabled
+ * @property {string[]} sessionModes - a list of supported session modes
  */
 ```
 

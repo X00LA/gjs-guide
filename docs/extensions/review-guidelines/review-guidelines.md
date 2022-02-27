@@ -221,7 +221,6 @@ In rare cases, it is necessary for an extension to continue running while the sc
 
 - It **MUST** be necessary for the extension to operate correctly.
 - All signals related to keyboard events **MUST** be disconnected in `unlock-dialog` session mode.
-- Only use `unlock-dialog` when your extension is modifying unlock dialog or sending notification while the screen is locked.
 - The disable() function **MUST** have a comment explaining why you are using `unlock-dialog`.
 
 ## Legal Restrictions

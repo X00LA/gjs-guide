@@ -330,7 +330,7 @@ present, there will simply be no preferences button in GNOME Extensions or on
 https://extensions.gnome.org/local/.
 
 ```js
-const {GLib, Gtk} = imports.gi;
+const {Adw, GLib, Gtk} = imports.gi;
 
 // It's common practice to keep GNOME API and JS imports in separate blocks
 const ExtensionUtils = imports.misc.extensionUtils;
@@ -349,19 +349,56 @@ function init(meta) {
 
 /**
  * This function is called when the preferences window is first created to build
- * and return a Gtk widget. As an example we'll create and return a GtkLabel.
+ * and return a GTK widget.
+ *
+ * As of GNOME 42, the preferences window will be a `Adw.PreferencesWindow`.
+ * Intermediate `Adw.PreferencesPage` and `Adw.PreferencesGroup` widgets will be
+ * used to wrap the returned widget if necessary.
  *
  * @returns {Gtk.Widget} the preferences widget
  */
 function buildPrefsWidget() {
     // This could be any GtkWidget subclass, although usually you would choose
     // something like a GtkGrid, GtkBox or GtkNotebook
-    let prefsWidget = new Gtk.Label({
-        label: `${Me.metadata.name}`,
-        visible: true
+    const prefsWidget = new Gtk.Label({
+        label: Me.metadata.name,
+        visible: true,
     });
 
     return prefsWidget;
+}
+
+/**
+ * This function is called when the preferences window is first created to fill
+ * the `Adw.PreferencesWindow`.
+ *
+ * This function will only be called by GNOME 42 and later. If this function is
+ * present, `buildPrefsWidget()` will never be called.
+ *
+ * @param {Adw.PreferencesWindow} window - The preferences window
+ */
+function fillPreferencesWindow(window) {
+    const prefsPage = new Adw.PreferencesPage({
+        name: 'general',
+        title: 'General',
+        icon_name: 'dialog-information-symbolic',
+    });
+    window.add(prefsPage);
+    
+    const prefsGroup = new Adw.PreferencesGroup({
+        title: 'Appearance',
+        description: `Configure the appearance of ${Me.metadata.name}`,
+    });
+    prefsPage.add(prefsGroup);
+    
+    const showIndicatorRow = new Adw.ActionRow({
+        title: 'Show Indicator',
+        subtitle: 'Whether to show the panel indicator',
+    });
+    prefsGroup.add(showIndicatorRow);
+    
+    const showIndicatorSwitch = new Gtk.Switch();
+    showIndicatorRow.set_activatable_widget(showIndicatorSwitch)
 }
 ```
 

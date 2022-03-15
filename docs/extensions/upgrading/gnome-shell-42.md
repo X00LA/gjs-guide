@@ -266,14 +266,13 @@ gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true
 
 Preferences window no longer has a default size. `Adw.PreferencesWindow` can set the appropriate size by default.
 
-Also `fillPreferencesWindow()` allows you to have access to the preferences window and you can resize it with `set_size_request()`:
+Also `fillPreferencesWindow()` allows you to have access to the preferences window and you can resize it with `set_default_size()`:
 
 ```js
 function fillPreferencesWindow(window) {
-    window.set_size_request(800, 600);
+    window.set_default_size(800, 600);
     // ...
 }
-```
 
 ### Enable Search in Preferences Window
 

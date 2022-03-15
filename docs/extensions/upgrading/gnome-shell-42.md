@@ -278,7 +278,7 @@ function fillPreferencesWindow(window) {
 
 Libadwaita has built-in search feature that you can use in preferences window and it can search through **title** and **subtitle** of `Adw.PreferencesRow`.
 
-Search feature is disabled by default but you can enable it in preferences window with `search_enabled` property if you want:
+Search feature is disabled by default but you can enable it in preferences window with `search-enabled` property if you want:
 
 ```js
 function fillPreferencesWindow(window) {

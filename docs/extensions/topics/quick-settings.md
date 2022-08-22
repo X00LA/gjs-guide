@@ -131,7 +131,7 @@ function init() {
 
 For features with a few more settings or options, you may want to add a submenu
 to the toggle. The [`QuickSettings.QuickMenuToggle`][gs-quicksettings] includes
-a built-in [Popup Menu][popupmenu] with a couple unique methods:
+a built-in [Popup Menu][popupmenu], that supports the standard menu functions:
 
 ```js
 const {Gio, GObject, St} = imports.gi;
@@ -153,13 +153,11 @@ class FeatureMenuToggle extends QuickSettings.QuickMenuToggle {
             toggleMode: true,
         });
         
-        // These next two methods are unique to this class. The first adds a
-        // nice header with an icon, title and optional subtitle
+        // This function is unique to this class. It adds a nice header with an
+        // icon, title and optional subtitle. It's recommended you do so for
+        // consistency with other menus.
         this.menu.setHeader('selection-mode-symbolic', 'Feature Header',
             'Optional Subtitle');
-            
-        // The second can be used to add an extra widget to the header
-        this.menu.addHeaderSuffix(new St.Icon({icon-name: 'emblem-favorite'}));
         
         // You may also add sections of items to the menu
         this._itemsSection = new PopupMenu.PopupMenuSection();

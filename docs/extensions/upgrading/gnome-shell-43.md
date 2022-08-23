@@ -31,7 +31,7 @@ App display have new `AppGrid` and `BaseAppViewGridLayout` class.
 The grid layout allows you to manage the layout such as going to another page
 and toggling the page indicators visiblity.
 
-## Singals
+## Signals
 
 GNOME Shell 43 has new `signals` module in misc with `EventEmitter`
 to handle signals for pure JavaScript classes.

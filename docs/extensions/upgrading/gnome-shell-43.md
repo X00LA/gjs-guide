@@ -29,10 +29,21 @@ GNOME Shell 43 also have a new screen sharing indicator in panel:
 App display have new `AppGrid` and `BaseAppViewGridLayout` class.
 
 The grid layout allows you to manage the layout such as going to another page
-and toggling the page indicators visiblity.
+and toggling the page indicators visibility.
 
 ## Signals
 
-GNOME Shell 43 has new `signals` module in misc with `EventEmitter`
-to handle signals for pure JavaScript classes.
+In GNOME Shell 43, instead of using `Signals.addSignalMethods()`,
+you can extend your class to `Signals.EventEmitter`.
 
+To do that, you need to use `misc.signals` module:
+
+```js
+const Signals = imports.misc.signals;
+
+var MyClass = class extends Signals.EventEmitter {
+    constructor() {
+        super();
+    }
+}
+```

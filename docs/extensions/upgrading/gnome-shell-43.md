@@ -13,8 +13,18 @@ GNOME Shell 43 removed `aggregateMenu` and uses quick settings instead:
 | Columns count             | `ui.panel.N_QUICK_SETTINGS_COLUMNS`   |
 | Panel menu button         | `ui.panel.QuickSettings`              |
 
-`ui.quickSettings` is a new module for quick settings menu, items, slider,
-toggle and toggle menu.
+[ui.quickSettings][ggo-quick-settings] is a new module for:
+
+| Name                      | Use Case                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| QuickToggle               | The primary entry point to create toggle button.                                                                                     |
+| QuickMenuToggle           | Same as _QuickToggle_ but with menu.                                                                                                 |
+| QuickSlider               | To create slider like brightness and volume control (that are already built-in).                                                     |
+| QuickSettingsItem         | It is the base class of the above three classes, and should only be used directly if none of the existing subclasses cover the case. |
+| QuickSettingsMenu         | To add another quick settings menu instead of adding items to the existing `Main.panel.statusArea.quickSettings`.                    |
+| QuickToggleMenu           | Should NOT be used in extensions.                                                                                                    |
+
+Learn how to implement quick settings with [examples][quick-settings].
 
 ## Screen Sharing Indicator
 
@@ -47,3 +57,6 @@ var MyClass = class extends Signals.EventEmitter {
     }
 }
 ```
+
+[ggo-quick-settings]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/quickSettings.js
+[quick-settings]: ../topics/quick-settings.html

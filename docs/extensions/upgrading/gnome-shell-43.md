@@ -44,7 +44,7 @@ and toggling the page indicators visibility.
 In GNOME Shell 43, instead of using `Signals.addSignalMethods()`,
 you can extend your class to `Signals.EventEmitter`.
 
-To do that, you need to use `misc.signals` module:
+To do that, you need to use [misc.signals][misc-signals] module:
 
 ```js
 const Signals = imports.misc.signals;
@@ -58,4 +58,5 @@ var MyClass = class extends Signals.EventEmitter {
 
 [ggo-quick-settings]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/quickSettings.js
 [quick-settings]: ../topics/quick-settings.html
+[misc-signals]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/signals.js
 

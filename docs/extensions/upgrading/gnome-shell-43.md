@@ -20,9 +20,7 @@ GNOME Shell 43 removed `aggregateMenu` and uses quick settings instead:
 | QuickToggle               | The primary entry point to create toggle button.                                                                                     |
 | QuickMenuToggle           | Same as _QuickToggle_ but with menu.                                                                                                 |
 | QuickSlider               | To create slider like brightness and volume control (that are already built-in).                                                     |
-| QuickSettingsItem         | It is the base class of the above three classes, and should only be used directly if none of the existing subclasses cover the case. |
 | QuickSettingsMenu         | To add another quick settings menu instead of adding items to the existing `Main.panel.statusArea.quickSettings`.                    |
-| QuickToggleMenu           | Should NOT be used in extensions.                                                                                                    |
 
 Learn how to implement quick settings with [examples][quick-settings].
 
@@ -60,3 +58,4 @@ var MyClass = class extends Signals.EventEmitter {
 
 [ggo-quick-settings]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/quickSettings.js
 [quick-settings]: ../topics/quick-settings.html
+

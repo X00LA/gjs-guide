@@ -381,7 +381,7 @@ await new Promise((resolve, reject) => {
         target,
         Gio.FileCopyFlags.NONE,
         GLib.PRIORITY_DEFAULT,
-        null,
+        null,                   // Gio.FileProgressCallback is not supported
         (file_, result) => {
             try {
                 resolve(file.copy_finish(result));

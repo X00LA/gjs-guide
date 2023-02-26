@@ -29,3 +29,19 @@ Each item has a close button that can quit the app via D-Bus or sending SIGKILL 
 Use of `label` for `QuickToggle` and `QuickMenuToggle` is deprecated. You should use `title` property instead.
 
 In addition to title, there is new `subtitle` property that you can use for showing sub title.
+
+## Unlock dialog
+
+GNOME Shell 44 changed the blur values for unlock dialog (`ui.unlockDialog`):
+
+| Type              | Old Value | New Value |
+| ----------------- | --------- | --------- |
+| `BLUR_BRIGHTNESS` | 0.55      | 0.65      |
+| `BLUR_SIGMA`      | 60        | 45        |
+
+Also, the _switch user button_ is using different style class:
+
+| Old Style Class                                   | New Style Class                           |
+| ------------------------------------------------- | ----------------------------------------- |
+| `.modal-dialog-button.switch-user-button .button` | `.login-dialog-button.switch-user-button` |
+

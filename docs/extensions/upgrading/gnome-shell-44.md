@@ -24,3 +24,8 @@ Each item has a close button that can quit the app via D-Bus or sending SIGKILL 
 | Style class (item)              | `.background-app-item`                                   |
 | Style class (item close button) | `.background-app-item .close-button`                     |
 
+## QuickToggle and QuickMenuToggle
+
+Use of `label` for `QuickToggle` and `QuickMenuToggle` is deprecated. You should use `title` property instead.
+
+In addition to title, there is new `subtitle` property that you can use for showing sub title.

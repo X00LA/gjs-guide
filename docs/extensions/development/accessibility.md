@@ -19,7 +19,7 @@ Clutter and St have built-in support for accessibility, which means two things:
 
 2. If it doesn't work, there is a bug in your code
 
-   Broken accessibility either means you have a design flaw, or a widgets with
+   Broken accessibility either means you have a design flaw, or a widget with
    incorrect roles, relationships or states. Usually you just need to set some
    properties, or make a few function calls.
 
@@ -41,7 +41,7 @@ with access to the [`Atk.Object`][atk-object] for everything else.
 
 Roles, relationships and states define the semantics of an element in the user
 interface. Roles like [`Atk.Role.RADIO_BUTTON`][atk-role-radiobutton] affect
-presentation, behaviour and keyboard focus, but they also have a range of
+presentation, behavior and keyboard focus, but they also have a range of
 states dependent on their relationship with other elements. The semantics are
 the shared language of design, code, translations and user experience.
 

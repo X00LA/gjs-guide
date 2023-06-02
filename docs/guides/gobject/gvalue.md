@@ -9,7 +9,7 @@ implement [GObject Properties](basics.md#properties) in projects written with
 the C programming language. By storing the value type alongside the value, it
 allows for dynamic type features usually not available to C programmers.
 
-In JavaScript, this behaviour is part of the language (i.e. `typeof`) and GJS
+In JavaScript, this behavior is part of the language (i.e. `typeof`) and GJS
 will usually convert them automatically, but there are some situations that
 require using `GObject.Value` directly.
 

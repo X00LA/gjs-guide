@@ -5,7 +5,7 @@ title: List Models
 # List Models
 
 List models are a simple interface for ordered lists of `GObject` instances. It
-has become the preferred mehod for populating list, grid and tree widgets. A
+has become the preferred method for populating list, grid and tree widgets. A
 default implementation is provided, optimized for linear iteration.
 
 GTK4 also includes additional `Gio.ListModel` implementations that can filter,

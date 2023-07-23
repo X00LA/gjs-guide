@@ -186,7 +186,7 @@ documentation for [`Gio.BusNameWatcherFlags`][gbusnamewatcherflags],
 for more information about this and other flags you can pass on the client side.
 
 [gdbusproxy]: https://gjs-docs.gnome.org/gio20/gio.dbusproxy
-[gbusnamewatcherflags]: https://gjs-docs.gnome.org/gio20/gio.buswatcherflags
+[gbusnamewatcherflags]: https://gjs-docs.gnome.org/gio20/gio.busnamewatcherflags
 [gdbuscallflags]: https://gjs-docs.gnome.org/gio20/gio.dbuscallflags
 [gdbusproxyflags]: https://gjs-docs.gnome.org/gio20/gio.dbusproxyflags
 

@@ -5,8 +5,13 @@ title: Subprocesses
 # Subprocesses
 
 There are several ways to execute subprocesses with the GNOME platform, but
-many of them are either cumbersome, error prone or limited. This article is
-about launching subprocesses in GJS with `GSubprocess`.
+many of them are either cumbersome, error prone and most developers unknowingly
+end up rewriting high-level APIs already available in Gio.
+
+In contrast to the spawn functions available in GLib, `Gio.Subprocess` is both
+simpler to use and safer for language bindings. It is just as powerful, does all
+the cleanup you'd have to do yourself and is far more convenient for most use
+cases.
 
 #### Promise Wrappers
 
@@ -17,63 +22,7 @@ This document uses asynchronous methods wrapped with
 @[code js](@src/guides/gio/subprocesses/promisify.js)
 :::
 
-## GLib
-
-::: warning
-This section describes low-level subprocess functions in GLib. Whenever possible
-[GSubprocess](#gsubprocess) should be used instead.
-:::
-
-GLib includes a number of utilities for working with subprocesses, which are
-used to build the higher-level functions and classes like `Gio.Subprocess`. As
-a rule, you should always look in the higher-level Gio before you look in GLib
-for a utility.
-
-### Synchronous Execution
-
-This first example is very common to see in GNOME Shell extensions, which
-happens to be the worst place to use it.
-
-Remember that the main thread of GNOME Shell is where animations, events and
-user input are handled. This process will run synchronously, blocking all other
-code from executing until it's finished:
-
-@[code js](@src/guides/gio/subprocesses/glibSpawnCommandLineSync.js)
-
-### Asynchronous Execution
-
-It is also possible to spawn simple processes asynchronously with GLib. Notice
-however, the function demonstrated below won't give you an indication of whether
-the process completed successfully (only if it started), when it completed or
-any output from it.
-
-@[code js](@src/guides/gio/subprocesses/glibSpawnCommandLineAsync.js)
-
-### Asynchronous Communication
-
-It's also possible to communicate with a process spawned by GLib and check it's
-exit status. To do so, we'll need to open all three pipes (`stdin`, `stdout` and
-`stderr`), close the ones we don't need, collect the output and add a child
-watch to be notified when it completes.
-
-Below is how you might do that with `GLib.spawn_async_with_pipes()`:
-
-@[code js](@src/guides/gio/subprocesses/glibSpawnAsyncWithPipes.js)
-
-Depending on your use case you could simplify the above somewhat, but this is
-quite a bit more work that using `Gio.Subprocess`. You can see the example below
-of [communicating with a subprocess](#communicating-with-processes) for a
-comparison.
-
-
-## GSubprocess
-
-In contrast to the spawn functions available in GLib, `Gio.Subprocess` is both
-simpler to use and safer for language bindings. It is just as powerful, does all
-the cleanup you'd have to do yourself and is far more convenient for most use
-cases.
-
-### Basic Usage
+## Basic Usage
 
 The simplest usage of `Gio.Subprocess` amounts to creating a new initialized
 object. Once this function returns without error, the process will have started.
@@ -82,7 +31,7 @@ object. Once this function returns without error, the process will have started.
 
 [initable]: https://gjs-docs.gnome.org/gio20/gio.initable
 
-### Waiting for Processes
+## Waiting for Processes
 
 If you simply need to wait until a process completes before performing another
 operation, the best choice is `Gio.Subprocess.wait_async()`. This will allow you
@@ -98,7 +47,7 @@ callback:
 
 [wait_check]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-wait_check
 
-### Communicating with Processes
+## Communicating with Processes
 
 For single run processes with text output, the most convenient function is
 [`Gio.Subprocess.communicate_utf8()`][communicate_utf8]. If the output of the
@@ -123,11 +72,11 @@ Below is a contrived example using a simple shell script to read lines from
 [communicate]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-communicate
 [communicate_utf8]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-communicate_utf8
 
-### Extra Tips
+## Extra Tips
 
 There are a few extra tricks you can use when working with `Gio.Subprocess`.
 
-#### Cancellable Processes
+### Cancellable Processes
 
 `Gio.Subprocess` implements the [`Gio.Initable`][initable] interface, which
 allows for failable initialization. You may find passing a cancellable useful to
@@ -136,7 +85,7 @@ call [`Gio.Subprocess.force_exit()`][force_exit] if triggered later:
 
 @[code js](@src/guides/gio/subprocesses/gioSubprocessExecCancellable.js)
 
-#### Command Line Parsing
+### Command Line Parsing
 
 If you happen to have the command line as a single string, you can use the
 [`GLib.shell_parse_argv()`][shell_parse_argv] function to parse it as a list of
@@ -147,7 +96,7 @@ quoting, but may fail on some more complex usage.
 
 [shell_parse_argv]: https://gjs-docs.gnome.org/glib20/glib.shell_parse_argv
 
-#### Error handling
+### Error handling
 
 The error codes returned by `Gio.Subprocess.get_exit_status()` are not the
 typical errors return by Gio functions. They can translated with the function

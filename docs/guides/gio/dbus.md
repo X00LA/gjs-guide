@@ -198,39 +198,7 @@ watch for the well-known name to become owned by a name owner. Note that you can
 still hold a client proxy and be connected to signals while a service is
 unavailable though.
 
-```js
-const { Gio } = imports.gi;
-
-
-// These two functions are the callbacks for when either the service appears or
-// disappears from the bus. At least one of these two functions will be called
-// when you first start watching a name.
-
-// This will be called when a process takes ownership of the name, which is to
-// say the service actually became active.
-function onNameAppeared(connection, name, name_owner) {
-    log(`The well-known name ${name} has been owned by ${name_owner}`);
-}
-
-// Likewise, this will be invoked when the process that owned the name releases
-// the name.
-function onNameVanished(connection, name) {
-    log(`The name owner of ${name} has vanished`);
-}
-
-// Like signal connections and many other similar APIs, this function returns an
-// integer that is later passed to Gio.bus_unwatch_name() to stop watching.
-const busWatchId = Gio.bus_watch_name(
-    Gio.BusType.SESSION,
-    'guide.gjs.Test',
-    Gio.BusNameWatcherFlags.NONE,
-    onNameAppeared,
-    onNameVanished
-);
-
-Gio.bus_unwatch_name(busWatchId);
-```
-
+@[code js](@src/guides/gio/dbus/gdbusNameWatcher.js)
 
 ### Direct Calls
 
@@ -244,7 +212,6 @@ you only need to perform a single operation. In other cases it may be useful to
 work around problems with introspected APIs that use D-Bus since the data
 exchanged as `GLib.Variant` objects are fully supported.
 
-
 #### Method Calls
 
 Below is an example of sending a libnotify notification and getting the
@@ -256,83 +223,7 @@ steps:
 3. Unpacking the method reply
 4. Handling D-Bus errors
 
-```js
-const { GLib, Gio } = imports.gi;
-
-
-// All the operations in these examples will be on the session bus
-const connection = Gio.DBus.session;
-
-/* 1. Packing the method arguments
- *
- *    Note that calling methods directly in this way will require you to find
- *    documentation or introspect the interface. D-Spy can help here.
- */
-const notification = new GLib.Variant('(susssasa{sv}i)', [
-    'GJS D-Bus Tutorial',
-    0,
-    'dialog-information-symbolic',
-    'Example Title',
-    'Example Body',
-    [],
-    {},
-    -1
-]);
-
-
-/* 2. Calling the method
- *
- *    To call a method directly, you will need to know the well-known name,
- *    object path and interface name. You will also need to know whether the
- *    service is on the session bus or the system bus.
- */
-connection.call(
-    'org.freedesktop.Notifications',
-    '/org/freedesktop/Notifications',
-    'org.freedesktop.Notifications',
-    'Notify',
-    notification,
-    null,
-    Gio.DBusCallFlags.NONE,
-    -1,
-    null,
-    (connection, res) => {
-        try {
-    
-            /* 3. Unpacking the method reply
-             *
-             *    The reply of a D-Bus method call is always a tuple. If the
-             *    method has no return value the tuple will be empty, otherwise
-             *    it will be a packed variant.
-             */
-            const reply = connection.call_finish(res);
-
-            // Our method call has a reply, so we will extract it by getting the
-            // first child of the tuple, which is the actual method return value.
-            const value = reply.get_child_value(0);
-
-            // The return type of this method is a 32-bit unsigned integer or `u`,
-            // although the JavaScript type will be `Number`.
-            const id = value.get_uint32();
-
-            // And log the reply
-            log(`Notification ID: ${id}`);
-        } catch (e) {
-        
-            /* 4. Handling D-Bus errors
-             *
-             *    Errors returned by D-Bus may contain extra information we
-             *    don't want to present to users. See the documentation for more
-             *    information about `Gio.DBusError`.
-             */
-            if (e instanceof Gio.DBusError)
-                Gio.DBusError.strip_remote_error(e);
-            
-            logError(e);
-        }
-    }
-);
-```
+@[code js](@src/guides/gio/dbus/gdbusConnectionMethods.js)
 
 #### Properties
 
@@ -341,61 +232,8 @@ made to the standard `org.freedesktop.DBus.Properties` interface. The name of
 the interface holding the property is passed as the first argument of the method
 arguments.
 
-```js
-// Getting a property value
-connection.call(
-    'org.gnome.Shell',
-    '/org/gnome/Shell',
-    'org.freedesktop.DBus.Properties',
-    'Get',
-    new GLib.Variant('(ss)', ['org.gnome.Shell', 'ShellVersion']),
-    null,
-    Gio.DBusCallFlags.NONE,
-    -1,
-    null,
-    (connection, res) => {
-        try {
-            const reply = connection.call_finish(res);
-            const value = reply.deepUnpack()[0];
-            const version = value.get_string()[0];
+@[code js](@src/guides/gio/dbus/gdbusConnectionProperties.js)
 
-            log(`GNOME Shell Version: ${version}`);
-        } catch (e) {
-            if (e instanceof Gio.DBusError)
-                Gio.DBusError.strip_remote_error(e);
-                
-            logError(e);
-        }
-    }
-);
-
-// Setting a property value
-connection.call(
-    'org.gnome.Shell',
-    '/org/gnome/Shell',
-    'org.freedesktop.DBus.Properties',
-    'Set',
-    new GLib.Variant('(ssv)', [
-        'org.gnome.Shell',
-        'OverviewActive',
-        GLib.Variant.new_boolean(true)
-    ]),
-    null,
-    Gio.DBusCallFlags.NONE,
-    -1,
-    null,
-    (connection, result) => {
-        try {
-            connection.call_finish(result);
-        } catch (e) {
-            if (e instanceof Gio.DBusError)
-                Gio.DBusError.strip_remote_error(e);
-                
-            logError(e);
-        }
-    }
-);
-```
 
 #### Signal Connections
 
@@ -403,29 +241,7 @@ Connecting signal handlers directly on a connection is also possible. See the
 [`Gio.DBusConnection.signal_subscribe()`][conn-signal-subscribe] documentation
 for details about signal matching.
 
-```js
-// The callback for a signal connection
-function onActiveChanged(connection, sender, path, iface, signal, params) {
-    const value = params.get_child_value(0);
-    const locked = value.get_boolean();
-
-    log(`Screen Locked: ${locked}`)
-}
-
-// Connecting a signal handler returns a handler ID, just like GObject signals
-const handlerId = connection.signal_subscribe(
-    'org.gnome.ScreenSaver',
-    'org.gnome.ScreenSaver',
-    'ActiveChanged',
-    '/org/gnome/ScreenSaver',
-    null,
-    Gio.DBusSignalFlags.NONE,
-    onActiveChanged
-);
-
-// Disconnecting a signal handler
-connection.signal_unsubscribe(handlerId);
-```
+@[code js](@src/guides/gio/dbus/gdbusConnectionSignals.js)
 
 [conn-signal-subscribe]: https://gjs-docs.gnome.org/gio20/gio.dbusconnection#method-signal_subscribe
 
@@ -444,73 +260,7 @@ getting the D-Bus connection and caching the initial property values. To avoid
 this, you can use asynchronous constructors like `Gio.DBusProxy.new()` and
 `Gio.DBusProxy.new_for_bus()`.
 
-
-```js
-const { Gio } = imports.gi;
-
-
-// Constructing a proxy
-const proxy = Gio.DBusProxy.new_for_bus_sync(
-    Gio.BusType.SESSION,
-    Gio.DBusProxyFlags.NONE,
-    null,
-    'org.gnome.Shell',
-    '/org/gnome/Shell',
-    'org.gnome.Shell',
-    null
-);
-
-// This signal is emitted when one or more properties have changed on the proxy,
-// similar to the GObject::notify signal.
-proxy.connect('g-properties-changed', (proxy, changed, invalidated) => {
-    const properties = changed.deepUnpack();
-
-    // These properties will already be cached when the signal is emitted
-    for (const [name, value] of Object.entries(properties))
-        log(`Property ${name} set to ${value.unpack()}`);
-    
-    // These properties have been marked as changed, but not cached. A service
-    // might do this for performance reasons, but you can override this
-    // behavior with Gio.DBusProxyFlags.GET_INVALIDATED_PROPERTIES in which
-    // case this will always be an empty.
-    for (const name of invalidated)
-        log(`Property ${name} changed`);
-});
-
-// This signal is emitted for any other D-Bus signal the interface emits, so you
-// can handle them yourself as you see fit
-proxy.connect('g-signal', (proxy, sender_name, signal_name, parameters) => {
-    if (signal_name === 'AcceleratorActivated')
-        log(`Accelerator Activated: ${parameters.print(true)}`);
-});
-
-// GDBusProxy has a notified GObject property we can watch to know when a
-// service has appeared or vanished from the bus, serving the same purpose as a
-// name watcher.
-proxy.connect('notify::g-name-owner', (proxy, pspec) => {
-    if (proxy.g_name_owner === null)
-        log(`${proxy.g_name} has vanished`);
-    else
-        log(`${proxy.g_name} has appeared`);
-});
-
-// The only thing you'll gain for methods is not needing to include the name,
-// object path or interface name
-proxy.call(
-    'FocusSearch',
-    null,
-    Gio.DBusCallFlags.NO_AUTO_START,
-    -1,
-    null,
-    (proxy, res) => {
-        try {
-            proxy.call_finish(res);
-        } catch (e) {
-            logError(e);
-        }
-    }
-);
-```
+@[code js](@src/guides/gio/dbus/gdbusProxy.js)
 
 [g-interface-info]: https://gjs-docs.gnome.org/gio20/gio.dbusproxy#property-g_interface_info
 
@@ -527,32 +277,7 @@ proxies.
 
 Below is an example of how a proxy wrapper is created from an XML interface:
 
-```js
-const { Gio } = imports.gi;
-
-
-// We'll use our XML definition from earlier as an example
-const interfaceXml = `
-<node>
-  <interface name="guide.gjs.Test">
-    <method name="SimpleMethod"/>
-    <method name="ComplexMethod">
-      <arg type="s" direction="in" name="input"/>
-      <arg type="u" direction="out" name="length"/>
-    </method>
-    <signal name="TestSignal">
-      <arg name="type" type="s"/>
-      <arg name="value" type="b"/>
-    </signal>
-    <property name="ReadOnlyProperty" type="s" access="read"/>
-    <property name="ReadWriteProperty" type="b" access="readwrite"/>
-  </interface>
-</node>`;
-
-
-// Pass the XML string to create a proxy class for that interface
-const TestProxy = Gio.DBusProxy.makeProxyWrapper(interfaceXml);
-```
+@[code js](@src/guides/gio/dbus/gdbusProxyWrapperCreation.js)
 
 Now that we have created a reusable class, we can easily create client proxies
 for an interface. The proxy will be created synchronously or asynchronously
@@ -575,30 +300,7 @@ The arguments passed to the `asyncCallback` are as follows:
 
 Here are examples for both synchronous and asynchronous construction:
 
-```js
-// Synchronous, blocking method
-const proxy = TextProxy(Gio.DBus.session, 'guide.gjs.Test', '/guide/gjs/Test');
-
-// Asynchronous, non-blocking method (Promise-wrapped)
-function createTestProxyAsync(cancellable = null, flags = Gio.DBusProxyFlags.NONE) {
-    return new Promise((resolve, reject) => {
-        TestProxy(
-            Gio.DBus.session,
-            'guide.gjs.Test',
-            '/guide/gjs/Test'
-            (proxy, error) => {
-                if (error === null)
-                    resolve(proxy);
-                else
-                    reject(error);
-            },
-            cancellable,
-            flags
-        );
-    });
-}
-```
-
+@[code js](@src/guides/gio/dbus/gdbusProxyWrapperConstructor.js)
 
 #### Using a Proxy Wrapper
 
@@ -606,71 +308,7 @@ With our proxy wrapper class, we can create a `Gio.DBusProxy` that has methods,
 properties and signals all set up for us. Below are some examples of how to use
 a proxy created from a wrapper:
 
-```js
-const { Gio } = imports.gi;
-
-// Create a proxy synchronously, making sure to catch errors
-let proxy = null;
-
-try {
-    proxy = TestProxy(Gio.DBus.session, 'guide.gjs.Test', '/guide/gjs/Test');
-} catch (e) {
-    logError(e, 'Constructing proxy');
-}
-
-
-// Properties work just like regular JavaScript object properties:
-log(`ReadOnlyProperty: ${proxy.ReadOnlyProperty}`);
-log(`ReadWriteProperty: ${proxy.ReadWriteProperty}`);
-
-proxy.ReadWriteProperty = true;
-log(`ReadWriteProperty: ${proxy.ReadWriteProperty}`);
-
-// However, you will still have to watch Gio.DBusProxy::g-properties-changed to
-// be notified of changes
-proxy.connect('g-properties-changed', (proxy, changed, invalidated) => {
-});
-
-
-// The wrapper function will assign both synchronous and asynchronous variants
-// of methods on the object
-proxy.SimpleMethodSync();
-
-proxy.ComplexMethodRemote('input string', (returnValue, errorObj, fdList) => {
-    
-    // If @errorObj is `null`, then the method call succeeded and the variant
-    // will already be unpacked with `GLib.Variant.prototype.deepUnpack()`
-    if (errorObj === null) {
-        log(`ComplexMethod('input string'): ${returnValue}`);
-        
-        // Methods that return file descriptors are fairly rare, so you will
-        // know if you should expect one or not. Consult the API documentation
-        // for `Gio.UnixFDList` for more information.
-        if (fdList !== null) {
-        }
-        
-        // If you were wrapping this function call in a Promise, this is where
-        // you would call `resolve()`
-    
-    // If there was an error, then @returnValue will be an empty list and
-    // @errorObj will be an Error object
-    } else {
-        logError(errorObj);
-        
-        // If you were wrapping this function call in a Promise, this is where
-        // you would call `reject()`
-    }
-});
-
-
-// Signals are connected and disconnected with the functions `connectSignal()`
-// and `disconnectSignal()`, so they don't conflict with the GObject methods.
-const handlerId = proxy.connectSignal('TestSignal', (proxy, nameOwner, args) => {
-    log(`TestSignal: ${args[0]}, ${args[1]}`);
-
-    proxy.disconnectSignal(handlerId);
-};
-```
+@[code js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
 
 
 ## Services
@@ -683,48 +321,11 @@ a language agnostic entry point for your application.
 
 ### Owning a Name
 
-The first thing we're going to cover is how to acquire a well-known name on a bus connection and at what point you will want to actually export your
-service. This is similar to watching a name:
+The first thing we're going to cover is how to acquire a well-known name on a
+bus connection and at what point you will want to actually export your service.
+This is similar to watching a name:
 
-```js
-const { Gio } = imports.gi;
-
-
-// These three functions are the callbacks to `Gio.bus_own_name()`:
-
-// If there is a client waiting for the well-known name to appear on the bus,
-// you probably want to export your interfaces here. This way the interfaces are
-// ready to be used when the client is notified the name has been owned.
-function onBusAcquired(connection, name) {
-    log(`${name}: connection acquired`);
-}
-
-// On the other hand, if you were using something like GDBusObjectManager to
-// watch for interfaces, you could export your interfaces here.
-function onNameAcquired(connection, name) {
-    log(`${name}: name acquired`);
-}
-
-// Typically you won't see this callback invoked, but it might happen if you try
-// to own a name that was already owned by someone else.
-function onNameLost(connection, name) {
-    log(`${name}: name lost`);
-}
-
-// Just like a signal handler ID, the `Gio.bus_own_name()` function returns a
-// unique ID we can use to unown the name when we're done with it.
-const ownerId = Gio.bus_own_name(
-    Gio.BusType.SESSION,
-    'guide.gjs.Test',
-    Gio.BusNameOwnerFlags.NONE,
-    onBusAcquired,
-    onNameAcquired,
-    onNameLost
-);
-
-// Note that `onNameLost()` is NOT invoked when manually unowning a name.
-Gio.bus_unown_name(ownerId);
-```
+@[code js](@src/guides/gio/dbus/gdbusNameOwner.js)
 
 
 ### Exporting Interfaces
@@ -761,53 +362,7 @@ The class can be either a plain JavaScript class or a GObject subclass, as long
 as it implements the defined methods and properties. Changes to property values
 and other signals must be emitted manually.
 
-```js
-const { GLib, Gio } = imports.gi;
-
-
-class Service {
-    constructor() {
-    }
-
-    // Properties
-    get ReadOnlyProperty() {
-        return GLib.Variant.new_string('a string');
-    }
-
-    get ReadWriteProperty() {
-        if (this._readWriteProperty === undefined)
-            return false;
-
-        return this._readWriteProperty;
-    }
-
-    set ReadWriteProperty(value) {
-        if (this._readWriteProperty === value)
-            return;
-
-        this._readWriteProperty = value;
-        this._impl.emit_property_changed('ReadWriteProperty',
-            GLib.Variant.new_boolean(this.ReadWriteProperty));
-    }
-
-    // Methods
-    SimpleMethod() {
-        log('SimpleMethod() invoked');
-    }
-
-    ComplexMethod(input) {
-        log(`ComplexMethod() invoked with '${input}'`);
-
-        return input.length;
-    }
-
-    // Signals
-    emitTestSignal() {
-        this._impl.emit_signal('TestSignal',
-            new GLib.Variant('(sb)', ['string', true]));
-    }
-}
-```
+@[code js](@src/guides/gio/dbus/gdbusServiceClass.js)
 
 When a property is set by a client of your service, the setter will be passed
 the return value of [`GLib.Variant.deepUnpack()`][gjs-deepunpack]. When a client
@@ -822,39 +377,7 @@ and signals.
 If you choose to follow the same pattern, just be sure that is done before you
 export the service:
 
-```js
-let serviceInstance = null;
-let exportedObject = null;
-
-
-function onBusAcquired(connection, name) {
-    // Create the class instance, then the D-Bus object
-    serviceInstance = new Service();
-    exportedObject = Gio.DBusExportedObject.wrapJSObject(interfaceXml,
-        serviceInstance);
-
-    // Assign the exported object to the property the class expects, then export
-    serviceInstance._impl = exportedObject;
-    exportedObject.export(connection, '/guide/gjs/Test');
-}
-
-function onNameAcquired(connection, name) {
-    // Clients will typically start connecting and using your interface now.
-}
-
-function onNameLost(connection, name) {
-    // Well behaved clients will know not to call methods on your interface now
-}
-
-const ownerId = Gio.bus_own_name(
-    Gio.BusType.SESSION,
-    'guide.gjs.Test',
-    Gio.BusNameOwnerFlags.NONE,
-    onBusAcquired.bind(serviceImpl),
-    onNameAcquired,
-    onNameLost
-);
-```
+@[code js](@src/guides/gio/dbus/gdbusServiceExport.js)
 
 [gjs-deepunpack]: https://gjs.guide/guides/glib/gvariant.html#deepunpack
 [gjs-wrapjsobject]: https://gjs-docs.gnome.org/gjs/overrides.md#gio-dbusexportedobject-wrapjsobject
@@ -892,63 +415,13 @@ supports both of these.
 
 Below are a few examples of how to create each type of action:
 
-```js
-const { GLib, Gio } = imports.gi;
-
-
-// This is the most basic an action can be. It has a name and can be activated
-// with no parameters, which results in the callback being invoked.
-const basicAction = new Gio.SimpleAction({
-    name: 'basicAction'
-});
-
-basicAction.connect('activate', (action, parameter) => {
-    log(`${action.name} activated!`);
-});
-
-// An action with a parameter
-const paramAction = new Gio.SimpleAction({
-    name: 'paramAction',
-    parameter_type: new GLib.VariantType('s')
-});
-
-paramAction.connect('activate', (action, parameter) => {
-    log(`${action.name} activated: ${parameter.unpack()}`);
-});
-
-// And a stateful action. The state type is set at construction from the initial
-// value, and can't be changed afterwards.
-const stateAction = new Gio.SimpleAction({
-    name: 'stateAction',
-    state: GLib.Variant.new_boolean(true)
-});
-
-stateAction.connect('notify::state', (action, pspec) => {
-    log(`${action.name} changed: ${action.state.print(true)}`);
-});
-```
+@[code js](@src/guides/gio/dbus/gdbusGAction.js)
 
 Once you've created actions, you will want to add them to a group so that they
 can be exported over D-Bus. The exported actions will be playing the part of the
 "server" in this case.
 
-```js
-// Adding actions to an action group
-const actionGroup = new Gio.SimpleActionGroup();
-actionGroup.add_action(basicAction);
-actionGroup.add_action(parameterAction);
-actionGroup.add_action(stateAction);
-
-
-// Exporting action groups on the session bus
-const connection = Gio.DBus.session;
-const groupId = connection.export_action_group('/guide/gjs/Test',
-    actionGroup);
-    
-
-// Once exported, action groups can be unexported using the returned ID
-connection.unexport_action_group(groupId);
-```
+@[code js](@src/guides/gio/dbus/gdbusGActionExport.js)
 
 Now any number of other processes can act as clients by using a
 [`Gio.DBusActionGroup`][gdbusactiongroup]. This class implements the
@@ -956,40 +429,7 @@ Now any number of other processes can act as clients by using a
 clients can activate actions and change their state value, but they can not
 enable, disable, add or remove them.
 
-
-```js
-const Gio = imports.gi.Gio;
-
-
-// Getting a client for a Gio.ActionGroup is very simple
-const remoteGroup = Gio.DBusActionGroup.get(
-    Gio.DBus.session,
-    'guide.gjs.Test',
-    '/guide/gjs/Test'
-);
-
-// Watch the group for changes by connecting to the following signals
-remoteGroup.connect('action-added', (group, actionName) => {
-    log(`${actionName} added!`);
-});
-
-remoteGroup.connect('action-removed', (group, actionName) => {
-    log(`${actionName} removed!`);
-});
-
-remoteGroup.connect('action-enabled-changed', (group, actionName, enabled) => {
-    log(`${actionName} is now ${enabled ? 'enabled' : 'disabled'}!`);
-});
-
-remoteGroup.connect('action-state-changed', (group, actionName, state) => {
-    log(`${actionName} is now has the state ${state.print(true)}!`);
-});
-
-// Activating and changing the state of actions.
-remoteGroup.activate_action('basicAction', null);
-remoteGroup.activate_action('paramAction', new GLib.Variant('s', 'string'));
-remoteGroup.change_action_state('stateAction', new GLib.Variant('b', false));
-```
+@[code js](@src/guides/gio/dbus/gdbusGActionImport.js)
 
 What makes `Gio.Action` even more convenient, is that GTK already knows how to
 do all of this for you. Simply insert the `Gio.ActionGroup` into any
@@ -997,66 +437,7 @@ do all of this for you. Simply insert the `Gio.ActionGroup` into any
 [`Gtk.Actionable`][gtkactionable] interface can activate or set the state of the
 action.
 
-```js
-imports.gi.versions.Gtk = '4.0';
-
-const { GLib, Gio, Gtk } = imports.gi;
-
-
-// Initialize the GTK environment and prepare an event loop
-Gtk.init();
-const loop = GLib.MainLoop.new(null, false);
-
-
-// Create a top-level window
-const window = new Gtk.Window({
-    title: 'GJS GAction Example',
-    default_width: 320,
-    default_height: 240,
-});
-window.connect('close-request', () => loop.quit());
-
-const box = new Gtk.Box({
-    orientation: Gtk.Orientation.VERTICAL,
-    margin_start: 12,
-    margin_end: 12,
-    margin_top: 12,
-    margin_bottom: 12,
-    spacing: 12,
-});
-window.set_child(box);
-
-
-// GTK will search upwards in the hierarchy of widgets for the group, so we will
-// insert our action group into the top-level window.
-const remoteGroup = Gio.DBusActionGroup.get(
-    Gio.DBus.session,
-    'guide.gjs.Test',
-    '/guide/gjs/Test'
-);
-window.insert_action_group('test', remoteGroup);
-
-
-// We can now refer to our actions using the group name chosen when inserting
-// it and the action name we want to activate
-const button = new Gtk.Button({
-    label: 'Click Me!',
-    action_name: 'test.paramAction',
-    action_target: new GLib.Variant('s', 'Button was clicked!'),
-});
-box.append(button);
-
-const check = new Gtk.CheckButton({
-    label: 'Toggle Me!',
-    action_name: 'test.stateAction',
-});
-box.append(check);
-
-
-// Open up the window
-window.present();
-loop.run();
-```
+@[code js](@src/guides/gio/dbus/gdbusGActionWindow.js)
 
 [gaction]: https://gjs-docs.gnome.org/gio20/gio.action
 [gactiongroup]: https://gjs-docs.gnome.org/gio20/gio.actiongroup
@@ -1078,113 +459,12 @@ and icon names. It's also possible to define menu models in XML UI files, but
 we're only going to cover the basic API usage in GJS here because we're really
 just covering this for D-Bus usage.
 
-```js
-const Gio = imports.gi.Gio;
-
-// Here we're creating the top-level menu. Submenus and sections can be created
-// the same way and can be added to a parent menu with `append_submenu()` and
-// `append_section()`.
-const menuModel = new Gio.Menu();
-
-
-// For the most common use case you can simply use Gio.Menu.prototype.append()
-menuModel.append('Basic Item Label', 'test.basicAction');
-
-
-// In cases you need the `Gio.MenuItem` instance to add more attributes, you
-// can build an item manually. Notice that the second argument is a "detailed"
-// action string, which can handle some simple types inline. Consult the
-// documentation for how these can be used.
-const paramItem = Gio.MenuItem.new('Parameter Item', 'test.paramAction::string');
-
-// Icons are `Gio.Icon` instances, an abtsraction of icons that is serialized as
-// a `a{sv}` variant when sent over D-Bus. Note that it's up to the client-side
-// to actually do something useful with this.
-const paramIcon = new Gio.ThemedIcon({
-    name: 'dialog-information-symbolic'
-});
-
-paramItem.set_icon(paramIcon);
-
-// Once we add the item to the menu, making changes to the `paramItem` instance
-// or the GIcon won't affect the menu in any way.
-menuModel.append_item(paramItem);
-
-
-// A number of the Gtk Widgets that are built from GMenuModels can automatically
-// handle simple action types like stateful actions with booleans. This item
-// will be turned into a Gtk.CheckButton for us.
-const stateItem = Gio.MenuItem.new('State Item', 'test.stateAction');
-menuModel.append_item(stateItem);
-
-
-// Export and unexport a menu just like GActionGroup
-const connection = Gio.DBus.session;
-
-const menuId = connection.export_menu_model(
-    '/guide/gjs/Test',
-    menuModel
-);
-
-connection.unexport_menu_model(menuId);
-```
+@[code js](@src/guides/gio/dbus/gdbusGMenuExport.js)
 
 Now, assuming we have a remote process exporting both the action group and menu
 model from above, we can get clients for both and populate a menu:
 
-```js
-imports.gi.versions.Gtk = '4.0';
-
-const { GLib, Gio, Gtk } = imports.gi;
-
-
-// Initialize the GTK environment and prepare an event loop
-Gtk.init();
-const loop = GLib.MainLoop.new(null, false);
-
-
-// Create a top-level window
-const window = new Gtk.Window({
-    title: 'GJS GMenu Example',
-    default_width: 320,
-    default_height: 240,
-});
-window.connect('close-request', () => loop.quit());
-
-const headerBar = new Gtk.HeaderBar({
-    show_title_buttons: true,
-});
-window.set_titlebar(headerBar);
-
-
-// As before, we'll insert the action group
-const remoteGroup = Gio.DBusActionGroup.get(
-    Gio.DBus.session,
-    'guide.gjs.Test',
-    '/guide/gjs/Test'
-);
-window.insert_action_group('test', remoteGroup);
-
-
-// Get the remote menu model
-const remoteMenu = Gio.DBusMenuModel.get(
-    Gio.DBus.session,
-    'guide.gjs.Test',
-    '/guide/gjs/Test'
-);
-
-// And now we'll add a menu button to a header bar with our menu model
-const menuButton = new Gtk.MenuButton({
-    icon_name: 'open-menu-symbolic',
-    menu_model: remoteMenu,
-});
-headerBar.pack_end(menuButton);
-
-
-// Show the window and start the event loop
-window.present();
-loop.run();
-```
+@[code js](@src/guides/gio/dbus/gdbusGMenuWindow.js)
 
 [gmenu]: https://gjs-docs.gnome.org/gio20/gio.menu
 [gmenumodel]: https://gjs-docs.gnome.org/gio20/gio.menumodel

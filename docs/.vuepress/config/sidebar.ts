@@ -22,8 +22,14 @@ const gjs = {
 };
 
 /**
- * GObject section
+ * GLib, GObject & Gio sections
  */
+
+const glib = {
+    text: 'GLib',
+    collapsible: true,
+    children: ['/guides/glib/gvariant.md'],
+};
 
 const gobject = {
     text: 'GObject',
@@ -34,6 +40,18 @@ const gobject = {
         '/guides/gobject/subclassing.md',
         '/guides/gobject/gtype.md',
         '/guides/gobject/gvalue.md',
+    ],
+};
+
+const gio = {
+    text: 'Gio',
+    collapsible: true,
+    children: [
+        '/guides/gio/actions-and-menus.md',
+        '/guides/gio/dbus.md',
+        '/guides/gio/file-operations.md',
+        '/guides/gio/list-models.md',
+        '/guides/gio/subprocesses.md',
     ],
 };
 
@@ -97,32 +115,6 @@ const gtk = {
         { ...gtk4 },
         { ...gtk3 },
         { ...applicationPackaging }
-    ],
-};
-
-/**
- * GLib section
- */
-
-const glib = {
-    text: 'GLib',
-    collapsible: true,
-    children: ['/guides/glib/gvariant.md'],
-};
-
-/**
- * Gio section
- */
-
-const gio = {
-    text: 'Gio',
-    collapsible: true,
-    children: [
-        '/guides/gio/actions-and-menus.md',
-        '/guides/gio/dbus.md',
-        '/guides/gio/file-operations.md',
-        '/guides/gio/list-models.md',
-        '/guides/gio/subprocesses.md',
     ],
 };
 
@@ -216,7 +208,7 @@ const review = {
  */
 
 const sidebar = {
-    '/guides/': [{ ...gjs }, { ...gobject }, { ...gtk }, { ...glib }, { ...gio }],
+    '/guides/': [{ ...gjs }, { ...glib }, { ...gobject }, { ...gio }, { ...gtk }],
 
     '/extensions/': [{ ...development }, { ...overview }, { ...topics }, { ...upgrading }, { ...review }],
 

@@ -97,12 +97,12 @@ out to file, you probably don't want to bother with I/O streams.
 To read the contents of a file, you can use
 [`Gio.File.load_contents()`][gfileloadcontents]. The result of this operation
 will be a [`Uint8Array`][uint8array]. To convert this to a string, you can use
-[`TextDecoder()`][textdecoder] or `ByteArray.toString()`:
+[`TextDecoder()`][textdecoder]:
 
 @[code js](@src/guides/gio/file-operations/gfileLoadContents.js)
 
 [gfileloadcontents]: https://gjs-docs.gnome.org/gio20/gio.file#method-load_contents
-[textdecoder]: https://developer.mozilla.org/docs/Web/API/TextDecoder
+[textdecoder]: https://gjs-docs.gnome.org/gjs/encoding.md#textdecoder
 [uint8array]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/uint8array
 
 

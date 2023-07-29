@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schemalist>
+  <schema path="/guide/gjs/gvariant/" id="guide.gjs.GVariant">
+
+    <!-- Simple types are most common in GSettings -->
+    <key name="boolean-setting" type="b">
+      <default>true</default>
+    </key>
+
+    <!-- Notice default values are in the GVariant Text format -->
+    <key name="string-setting" type="s">
+      <default>"default string"</default>
+    </key>
+
+    <key name="strv-setting" type="as">
+      <default>["one", "two"]</default>
+    </key>
+
+    <!-- More complex types are possible, but rare -->
+    <key name="complex-setting" type="(sasa{sa{sv}})">
+      <default>("", [], {})</default>
+    </key>
+  </schema>
+</schemalist>

@@ -168,7 +168,7 @@ In this example we leak our references when `enable()` returns. Because we no lo
 'use strict';
 
 const {GLib} = imports.gi;
-const Main = imports.ui.Main;
+const Main = imports.ui.main;
 const PanelMenu = imports.ui.panelMenu;
 
 
@@ -199,7 +199,7 @@ harder to track down.
 'use strict';
 
 const {GLib} = imports.gi;
-const Main = imports.ui.Main;
+const Main = imports.ui.main;
 const PanelMenu = imports.ui.panelMenu;
 
 

@@ -20,10 +20,6 @@ The official style guide for GJS and GNOME projects written in GJS.
 
 How do I use the deprecated Lang.Class objects?
 
-### [Feature Compatibility](gjs/features-across-versions.md)
-
-Which features work in my version of GJS?
-
 ### [Tips On Memory Management](gjs/memory-management.md)
 
 Tips on memory management in GJS.

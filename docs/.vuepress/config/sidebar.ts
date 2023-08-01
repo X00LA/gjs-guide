@@ -13,7 +13,6 @@ const gjs = {
     collapsible: true,
     children: [
         '/guides/gjs/intro.md',
-        '/guides/gjs/features-across-versions.md',
         '/guides/gjs/legacy-class-syntax.md',
         '/guides/gjs/style-guide.md',
         '/guides/gjs/asynchronous-programming.md',

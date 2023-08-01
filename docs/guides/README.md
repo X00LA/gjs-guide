@@ -12,6 +12,10 @@ title: Guides
 
 How does GJS compare to other JavaScript environments?
 
+### [Asynchronous Programming](gjs/asynchronous-programming.md)
+
+How does GJS combine an event loop, the `Promise` API and task threads?
+
 ### [Style Guide](gjs/style-guide.md)
 
 The official style guide for GJS and GNOME projects written in GJS.
@@ -23,6 +27,14 @@ How do I use the deprecated Lang.Class objects?
 ### [Tips On Memory Management](gjs/memory-management.md)
 
 Tips on memory management in GJS.
+
+## GLib
+
+> A low-level utility library
+
+### [GVariant](glib/gvariant.md)
+
+A memory efficient data format used in D-Bus, GSettings and more
 
 ## GObject
 
@@ -44,17 +56,9 @@ How to implement GObject Interfaces
 
 The foundation of the GObject system
 
-## GTK
+### [GValue](gobject/gvalue.md)
 
-> Looking for help building an application?
-
-### [Building an Application](gtk/3/)
-
-New to GTK or using it with GJS? This is for you!
-
-### [Application Packaging](gtk/application-packaging.md)
-
-How do I package my GTK application with GJS?
+A generic value container, rarely exposed in JavaScript
 
 ## Gio
 
@@ -79,4 +83,16 @@ List model API implementation and usage
 ### [Subprocesses in GJS](gio/subprocesses.md)
 
 Spawning subprocesses in GJS
+
+## GTK
+
+> Looking for help building an application?
+
+### [Building an Application](gtk/3/)
+
+New to GTK or using it with GJS? This is for you!
+
+### [Application Packaging](gtk/application-packaging.md)
+
+How do I package my GTK application with GJS?
 

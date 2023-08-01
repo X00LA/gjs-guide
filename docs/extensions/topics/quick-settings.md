@@ -92,7 +92,7 @@ as the *Lock Screen* or *Settings* button. Note that this is a very prominent
 location in the UI with limited space, so you should consider carefully before
 adding more buttons here.
 
-@[code js](@src/extensions/quick-settings/quickSettingsActionButton.js)
+@[code js](@src/extensions/topics/quick-settings/quickSettingsActionButton.js)
 
 ## Extra Tips
 

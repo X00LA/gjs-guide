@@ -3,6 +3,8 @@ node_modules
 
 .temp
 .cache
+.eslintcache-legacy
+.eslintcache-regular
 
 dist
 

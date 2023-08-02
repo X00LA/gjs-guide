@@ -49,7 +49,7 @@ will prevent some mistakes that lead to uncollectable objects.
 
 ### Examples
 
-Below we create an `GtkLabel` and assign to the variable `myLabel`. By assigning
+Below we create a `GtkLabel` and assign it to the variable `myLabel`. By assigning
 it to a variable we are "tracing" a reference to it, preventing the JS Object
 from being garbage collected and the GObject from being freed:
 
@@ -83,7 +83,7 @@ that GObject.
 Attempting to access a GObject after it has been finalized (freed) is a
 programmer's error that is not uncommon to see in extensions. Trying to use
 such an object will raise a critical error and print a stack trace to the log.
-Below is an simple example of how you can continue to trace a reference to a
+Below is a simple example of how you can continue to trace a reference to a
 GObject that has already been freed:
 
 @[code js](@src/guides/gjs/memory-management/tracingDestroy.js)

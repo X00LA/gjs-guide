@@ -1,4 +1,5 @@
-const { GLib, Gio } = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 /*
@@ -14,7 +15,7 @@ const stateAction = new Gio.SimpleAction({
 /*
  * The state will only change once the handler has approved the request.
  */
-stateAction.connect('notify::state', (action, pspec) => {
+stateAction.connect('notify::state', (action, _pspec) => {
     console.log(`${action.name} state changed: ${action.state.print(true)}`);
 });
 

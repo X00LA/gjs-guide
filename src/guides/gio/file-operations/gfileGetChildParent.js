@@ -1,4 +1,5 @@
-const {Gio, GLib} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 // Our starting point, in the current working directory

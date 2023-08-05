@@ -5,7 +5,7 @@ function init() {
 
 function enable() {
     handlerId = global.settings.connect('changed::favorite-apps', () => {
-        log('app favorites changed');
+        console.log('app favorites changed');
     });
 }
 
@@ -14,7 +14,4 @@ function disable() {
         global.settings.disconnect(handlerId);
         handlerId = null;
     }
-}
-
-function init() {
 }

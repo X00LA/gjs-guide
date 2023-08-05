@@ -5,7 +5,7 @@ Gtk.init();
 
 const myFrame = new Gtk.Frame();
 
-if (true) {
+if (myFrame) {
     const myLabel = new Gtk.Label({
         label: 'Some Text',
     });

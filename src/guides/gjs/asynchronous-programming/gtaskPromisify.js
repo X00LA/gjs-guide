@@ -1,4 +1,5 @@
-const {Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 Gio._promisify(Gio.InputStream.prototype, 'read_bytes_async',

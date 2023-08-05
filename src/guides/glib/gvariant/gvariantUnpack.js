@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 // Expected output here is: true

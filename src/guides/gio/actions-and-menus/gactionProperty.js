@@ -1,4 +1,6 @@
-const {GLib, GObject, Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Gio from 'gi://Gio';
 
 
 const SomeObject = GObject.registerClass({
@@ -19,7 +21,7 @@ const someInstance = new SomeObject({
     example_property: 'initial value',
 });
 
-someInstance.connect('notify::example-property', (object) => {
+someInstance.connect('notify::example-property', (object, _pspec) => {
     console.log(`GObject Property: ${object.example_property}`);
 });
 
@@ -30,7 +32,7 @@ const propertyAction = new Gio.PropertyAction({
     property_name: 'example-property',
 });
 
-propertyAction.connect('notify::state', (action) => {
+propertyAction.connect('notify::state', (action, _pspec) => {
     console.log(`Action State: ${action.state.unpack()}`);
 });
 

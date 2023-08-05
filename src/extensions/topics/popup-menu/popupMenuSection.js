@@ -11,3 +11,4 @@ const section = new PopupMenu.PopupMenu();
 section.addAction('Menu Item', () => console.log('activated'));
 
 menu.addMenuItem(section);
+

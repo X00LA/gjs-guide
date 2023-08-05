@@ -1,4 +1,5 @@
-const { GLib, Gio } = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 // Constructing a proxy
@@ -17,7 +18,7 @@ try {
      * Similar to `GObject.Object::notify`, this signal is emitted when one or
      * more properties have changed on the proxy.
      */
-    proxy.connect('g-properties-changed', (proxy, changed, invalidated) => {
+    proxy.connect('g-properties-changed', (_proxy, changed, invalidated) => {
         const properties = changed.deepUnpack();
 
         /* These properties are already cached when the signal is emitted.
@@ -40,7 +41,7 @@ try {
      * This GObject signal is emitted when the service emits an D-Bus signal on
      * the interface the proxy is watching.
      */
-    proxy.connect('g-signal', (proxy, senderName, signalName, parameters) => {
+    proxy.connect('g-signal', (_proxy, senderName, signalName, parameters) => {
         if (signalName === 'AcceleratorActivated')
             console.log(`Accelerator Activated: ${parameters.print(true)}`);
     });
@@ -51,7 +52,7 @@ try {
      * when the service appears or vanishes from the bus, respectively. The
      * proxy remains valid, allowing you to track the service state.
      */
-    proxy.connect('notify::g-name-owner', (proxy, pspec) => {
+    proxy.connect('notify::g-name-owner', (_proxy, _pspec) => {
         if (proxy.g_name_owner === null)
             console.log(`${proxy.g_name} has vanished`);
         else
@@ -63,7 +64,6 @@ try {
      */
     const reply = await proxy.call('FocusSearch', null,
         Gio.DBusCallFlags.NONE, -1, null);
-
 } catch (e) {
     if (e instanceof Gio.DBusError)
         Gio.DBusError.strip_remote_error(e);

@@ -1,4 +1,4 @@
-const { St } = imports.gi;
+const {St} = imports.gi;
 
 const Dialog = imports.ui.dialog;
 
@@ -14,14 +14,14 @@ const listLayout = new Dialog.ListSection({
 dialogLayout.contentLayout.add_child(listLayout);
 
 const taskOne = new Dialog.ListSectionItem({
-    icon_actor: new St.Icon({ icon_name: 'dialog-information-symbolic' }),
+    icon_actor: new St.Icon({icon_name: 'dialog-information-symbolic'}),
     title: 'Task One',
     description: 'The first thing I need to do',
 });
 listLayout.list.add_child(taskOne);
 
 const taskTwo = new Dialog.ListSectionItem({
-    icon_actor: new St.Icon({ icon_name: 'dialog-information-symbolic' }),
+    icon_actor: new St.Icon({icon_name: 'dialog-information-symbolic'}),
     title: 'Task Two',
     description: 'The next thing I need to do',
 });

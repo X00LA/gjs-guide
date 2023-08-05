@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 // Simple types work pretty much like you expect

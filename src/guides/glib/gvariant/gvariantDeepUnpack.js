@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 // Expected output here is:
@@ -14,7 +14,7 @@ print(variantStrv.deepUnpack());
 //   }
 const shallowDict = new GLib.Variant('a{ss}', {
     'key1': 'value1',
-    'key2': 'value2'
+    'key2': 'value2',
 });
 
 const shallowDictUnpacked = shallowDict.deepUnpack();
@@ -27,7 +27,7 @@ const shallowDictUnpacked = shallowDict.deepUnpack();
 //   }
 const deepDict = new GLib.Variant('a{sv}', {
     'key1': GLib.Variant.new_string('string'),
-    'key2': GLib.Variant.new_boolean(true)
+    'key2': GLib.Variant.new_boolean(true),
 });
 
 const deepDictUnpacked = deepDict.deepUnpack();

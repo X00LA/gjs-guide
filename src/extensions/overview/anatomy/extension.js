@@ -4,6 +4,7 @@ const Me = ExtensionUtils.getCurrentExtension();
 
 class Extension {
     constructor() {
+        console.debug(`constructing ${Me.metadata.name}`);
     }
 
     /**
@@ -39,7 +40,7 @@ class Extension {
  * MainLoop sources here.
  *
  * @param {ExtensionMeta} meta - An extension meta object, described below.
- * @returns {Object} an object with enable() and disable() methods
+ * @returns {object} an object with enable() and disable() methods
  */
 function init(meta) {
     console.debug(`initializing ${meta.metadata.name}`);

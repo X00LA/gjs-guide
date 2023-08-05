@@ -1,23 +1,21 @@
-const {Gio, GObject} = imports.gi;
+import GObject from 'gi://GObject';
+import Gio from 'gi://Gio';
 
 
 var ArrayStore = GObject.registerClass({
     Implements: [Gio.ListModel],
 }, class ArrayStore extends GObject.Object {
-    constructor() {
-        super();
-
-        /* A native Array as internal storage for the list model */
-        this.#items = [];
-    }
+    /* A native Array as internal storage for the list model */
+    #items = [];
 
     /**
      * Gets the item at @position.
      *
-     * If @position is greater than the number of items in the list, `null` is
-     * returned. `null` is never returned for a position that is smaller than
+     * If @position is greater than the number of items in the list, %null is
+     * returned. %null is never returned for a position that is smaller than
      * the length of the list.
      *
+     * @param {number} position - the position of the item to fetch
      * @returns {GObject.Object|null} - the object at @position
      */
     vfunc_get_item(position) {
@@ -41,7 +39,7 @@ var ArrayStore = GObject.registerClass({
      *
      * Depending on the model implementation, calling this function may be
      * less efficient than iterating the list with increasing values for
-     * @position until `null` is returned.
+     * position until `null` is returned.
      *
      * @returns {number} - a positive integer
      */
@@ -66,7 +64,7 @@ var ArrayStore = GObject.registerClass({
         if (!(item instanceof GObject.Object))
             throw TypeError(`Not a GObject: ${item.constructor.name}`);
 
-        if (!GObject.type_is_a(item.constructor.$gtype, this.get_item_type())
+        if (!GObject.type_is_a(item.constructor.$gtype, this.get_item_type()))
             throw TypeError(`Invalid type: ${item.constructor.$gtype.name}`);
 
         // Normalize the position

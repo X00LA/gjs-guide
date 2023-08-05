@@ -1,4 +1,5 @@
-const {Gio, GObject} = imports.gi;
+import GObject from 'gi://GObject';
+import Gio from 'gi://Gio';
 
 
 const listStore = Gio.ListStore.new(GObject.TYPE_OBJECT);
@@ -24,16 +25,18 @@ listStore.splice(2, 0, [listItems[2]]);
 listStore.remove(0);
 
 
-/*
- * Sorting items, and sorting while adding items.
+/**
+ * Example sort function.
  *
  * NOTE: This function must be deterministic to ensure a stable sort.
+ *
+ * @param {GObject.Object} object1 - a GObject
+ * @param {GObject.Object} object2 - a GObject
+ * @returns {number} `-1` if @object1 should be before @object2, `0` if
+ *     equivalent, or `1` if @object1 should be after @object2.
  */
 function sortFunc(object1, object2) {
-    // Return: `-1` if `object1` should be before `object2`
-    //          `0` if the objects are equivalent
-    //          `1` if `object1` should be after `object2`
-    return 0;
+    return object1 === object2 ? 0 : -1;
 }
 
 listStore.sort(sortFunc);
@@ -41,8 +44,12 @@ listStore.sort(sortFunc);
 listStore.insert_sorted(new GObject.Object(), sortFunc);
 
 
-/*
- * Finding items
+/**
+ * Example find function.
+ *
+ * @param {GObject.Object} object1 - a GObject
+ * @param {GObject.Object} object2 - a GObject
+ * @returns {boolean} %true if equivalent, %false otherwise
  */
 function findFunc(object1, object2) {
     return object1 === object2;

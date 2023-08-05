@@ -1,12 +1,12 @@
-const {Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 // Getting a client for a Gio.ActionGroup is very simple
 const remoteGroup = Gio.DBusActionGroup.get(
     Gio.DBus.session,
     'guide.gjs.Test',
-    '/guide/gjs/Test'
-);
+    '/guide/gjs/Test');
 
 // Watch the group for changes by connecting to the following signals
 remoteGroup.connect('action-added', (group, actionName) => {

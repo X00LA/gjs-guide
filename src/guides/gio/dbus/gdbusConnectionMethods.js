@@ -1,4 +1,5 @@
-const { GLib, Gio } = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 try {
@@ -42,8 +43,8 @@ try {
      *    it will be a packed variant.
      */
 
-     // Our method call has a reply, so we will extract it by getting the
-     // first child of the tuple, which is the actual method return value.
+    // Our method call has a reply, so we will extract it by getting the
+    // first child of the tuple, which is the actual method return value.
     const value = reply.get_child_value(0);
 
     // The return type of this method is a 32-bit unsigned integer or `u`,

@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 const loop = new GLib.MainLoop(null, false);
@@ -22,7 +22,7 @@ function unreliablePromise() {
 // `then()` to get the result and `catch()` to trap errors.
 unreliablePromise().then(result => {
     // Logs "success"
-    log(result);
+    console.log(result);
 }).catch(e => {
     // Logs "Error: failure"
     logError(e);

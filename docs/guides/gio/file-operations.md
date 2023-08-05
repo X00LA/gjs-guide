@@ -48,7 +48,7 @@ is supported.
 A `Gio.File` object is only a representation of a file. To create a regular file
 on disk, you can use [`Gio.File.create()`][gfilecreate]:
 
-@[code js](@src/guides/gio/file-operations/gfileCreate.js)
+@[code{0-8} js](@src/guides/gio/file-operations/gfileCreate.js)
 
 If the file already exists, then `Gio.File.create()` will throw an error. If you
 want to replace an existing file, use [`Gio.File.replace()`][gfilereplace]
@@ -59,14 +59,7 @@ Both `Gio.File.create()` and `Gio.File.replace()` open the file in write mode
 and return a [`Gio.FileOutputStream`][gfileoutputstream] so that you can follow
 these calls by writing to the stream:
 
-```js
-const {GLib, Gio} = imports.gi;
-
-
-const bytes = new GLib.Bytes('some file content');
-const bytesWritten = await outputStream.write_bytes_async(bytes,
-    GLib.PRIORITY_DEFAULT, null);
-```
+@[code{10-12} js](@src/guides/gio/file-operations/gfileCreate.js)
 
 To create a directory instead, you can use
 [`Gio.File.make_directory()`][gfilemakedirectory]:

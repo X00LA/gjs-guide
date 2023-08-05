@@ -1,4 +1,5 @@
-const {Gio, GLib} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 const source = Gio.File.new_for_path('test-file.txt');

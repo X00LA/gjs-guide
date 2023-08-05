@@ -5,7 +5,6 @@ const PanelMenu = imports.ui.panelMenu;
 
 const MyIndicator = GObject.registerClass(
 class MyIndicator extends PanelMenu.Button {
-
     startUpdating() {
         // When `startUpdating()` returns, we will lose our reference to
         // `sourceId`, so we will be unable to remove it from the the main loop
@@ -18,7 +17,7 @@ class MyIndicator extends PanelMenu.Button {
         //
         // The use of Function.bind() is allows `this` to be traced to the
         // JavaScript object, regardless of the GObject's state.
-        this.visible = this.visible;
+        this.visible = !this.visible;
 
         // Returning `true` or `GLib.SOURCE_CONTINUE` causes the GSource to
         // persist, so the callback will run when the next timeout is reached

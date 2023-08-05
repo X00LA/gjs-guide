@@ -35,11 +35,10 @@ class Extension {
     // When the session mode changes, we will either add or remove our indicator
     // so it is not visible on the lock screen.
     _onSessionModeChanged(session) {
-        if (session.currentMode === 'user' || session.parentMode === 'user') {
+        if (session.currentMode === 'user' || session.parentMode === 'user')
             this._addIndicator();
-        } else if (session.currentMode === 'unlock-dialog') {
+        else if (session.currentMode === 'unlock-dialog')
             this._removeIndicator();
-        }
     }
 
     // Our extension will be enabled when the user logs in
@@ -75,6 +74,7 @@ class Extension {
     }
 }
 
-function init(meta) {
+/** */
+function init() {
     return new Extension();
 }

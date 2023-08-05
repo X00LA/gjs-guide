@@ -26,6 +26,7 @@ class Extension {
     }
 }
 
-function init(meta) {
+/** */
+function init() {
     return new Extension();
 }

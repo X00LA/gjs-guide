@@ -1,4 +1,5 @@
-const {Gio, GObject} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 /* This array will take the place of a list view, or other widget.
@@ -7,7 +8,7 @@ const {Gio, GObject} = imports.gi;
  * connecting the `items-changed` signal to create and destroy widgets at the
  * correct position.
  */
-const listWidget = new Array();
+const listWidget = [];
 
 
 const listStore = Gio.ListStore.new(Gio.File);

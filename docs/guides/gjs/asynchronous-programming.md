@@ -2,7 +2,7 @@
 title: Asynchronous Programming
 ---
 
-# Asychronous Programming
+# Asynchronous Programming
 
 JavaScript is a single-threaded, concurrent programming language. Concurrency is
 achieved by using an event loop that halts while processing an event, before
@@ -203,17 +203,17 @@ prototype, so that it can be called on any instance of the class, including
 subclasses. Simply pass the class prototype, the "async" function name and the
 "finish" function name as arguments:
 
-@[code{-5} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
+@[code{5-6} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
 
 The function may then be used like any other `Promise` without the need for a
 custom wrapper, simply by leaving out the callback argument:
 
-@[code{8-15} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
+@[code{9-16} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
 
 The original function will still be available, and can be used simply by passing
 the callback:
 
-@[code{17-28} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
+@[code{18-29} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
 
 [avizajac]: https://llzes.org/
 

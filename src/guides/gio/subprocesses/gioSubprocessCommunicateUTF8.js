@@ -1,4 +1,4 @@
-const {Gio} = imports.gi;
+import Gio from 'gi://Gio';
 
 
 try {
@@ -7,11 +7,10 @@ try {
 
     const [, stdout, stderr] = await proc.communicate_utf8_async(null, null);
 
-    if (proc.get_successful()) {
+    if (proc.get_successful())
         console.log(stdout);
-    } else {
+    else
         throw new Error(stderr);
-    }
 } catch (e) {
     logError(e);
 }

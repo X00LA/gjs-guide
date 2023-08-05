@@ -16,7 +16,6 @@ class MyObject {
 
         // Here is where we should have retained the handler ID
         const id = mySettings.connect('changed::licensed', (settings, key) => {
-
             // Here we are tracing a reference to the `agent` dictionary. Since
             // the signal handler ID is leaked, it is never disconnected and the
             // `agent` dictionary is leaked

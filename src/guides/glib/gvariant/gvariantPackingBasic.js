@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 // Both of these function create identical GVariant instances

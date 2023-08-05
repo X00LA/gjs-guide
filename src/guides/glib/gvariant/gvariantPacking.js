@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 // Below is an example of a libnotify notification, ready to be sent over DBus
@@ -20,8 +20,8 @@ const variantTuple = new GLib.Variant('(siaua{sv})', [
     -1,                                     // a signed integer
     [1, 2, 3],                              // an array of unsigned integers
     {                                       // a dictionary of string => variant
-      'code-name': GLib.Variant.new_string('007'),
-      'licensed-to-kill': GLib.Variant.new_boolean(true),
+        'code-name': GLib.Variant.new_string('007'),
+        'licensed-to-kill': GLib.Variant.new_boolean(true),
     },
 ]);
 

@@ -1,4 +1,4 @@
-const {Gio} = imports.gi;
+import Gio from 'gi://Gio';
 
 
 try {
@@ -24,9 +24,8 @@ try {
     //       consult the documentation if the usage seems odd here.
     let cancelId = 0;
 
-    if (cancellable instanceof Gio.Cancellable) {
+    if (cancellable instanceof Gio.Cancellable)
         cancelId = cancellable.connect(() => proc.force_exit());
-    }
 } catch (e) {
     logError(e);
 }

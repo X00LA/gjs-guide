@@ -1,4 +1,5 @@
-const {GLib, Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 // This is the process that we'll be running
@@ -12,7 +13,11 @@ done;
 `;
 
 
-// This function simply writes the current time to `stdin`
+/**
+ * This function simply writes the current time to `stdin`
+ *
+ * @param {Gio.InputStream} stdin - the `stdin` stream
+ */
 async function writeInput(stdin) {
     try {
         const date = new Date().toLocaleString();
@@ -25,7 +30,12 @@ async function writeInput(stdin) {
     }
 }
 
-// This function reads a line from `stdout`, then queues another read/write
+/**
+ * Reads a line from `stdout`, then queues another read/write
+ *
+ * @param {Gio.OutputStream} stdout - the `stdout` stream
+ * @param {Gio.DataInputStream} stdin - the `stdin` stream
+ */
 function readOutput(stdout, stdin) {
     stdout.read_line_async(GLib.PRIORITY_LOW, null, (stream, result) => {
         try {

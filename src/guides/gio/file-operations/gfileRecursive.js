@@ -1,4 +1,5 @@
-const {GLib, Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 /**
@@ -10,20 +11,20 @@ const {GLib, Gio} = imports.gi;
  * @param {Gio.File} file - the file to operate on
  * @param {Gio.FileType} fileType - the file type
  * @param {Gio.Cancellable} [cancellable] - optional cancellable
- * @return {Promise|null} a Promise for the operation, or %null to ignore
+ * @returns {Promise|null} a Promise for the operation, or %null to ignore
  */
 function recursiveDeleteCallback(file, fileType, cancellable = null) {
     switch (fileType) {
-        case Gio.FileType.REGULAR:
-        case Gio.FileType.SYMBOLIC_LINK:
-            return file.delete(cancellable);
+    case Gio.FileType.REGULAR:
+    case Gio.FileType.SYMBOLIC_LINK:
+        return file.delete(cancellable);
 
-        case Gio.FileType.DIRECTORY:
-            return recursiveFileOperation(file, recursiveDeleteCallback,
-                cancellable);
+    case Gio.FileType.DIRECTORY:
+        return recursiveFileOperation(file, recursiveDeleteCallback,
+            cancellable);
 
-        default:
-            return null;
+    default:
+        return null;
     }
 }
 
@@ -35,16 +36,17 @@ function recursiveDeleteCallback(file, fileType, cancellable = null) {
  * @param {Function} callback - a function that will be passed the file,
  *     file type (e.g. regular, directory), and @cancellable
  * @param {Gio.Cancellable} [cancellable] - optional cancellable
- * @return {Promise} a Promise for the operation
+ * @returns {Promise} a Promise for the operation
  */
 async function recursiveFileOperation(file, callback, cancellable = null) {
     const fileInfo = await file.query_info_async('standard::type',
-        Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, GLib.PRIORITY_DEFAULT, null);
+        Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, GLib.PRIORITY_DEFAULT,
+        cancellable);
     const fileType = fileInfo.get_file_type();
 
     // If @file is a directory, collect all the operations as Promise branches
     // and resolve them in parallel
-    if (fileType == Gio.FileType.DIRECTORY) {
+    if (fileType === Gio.FileType.DIRECTORY) {
         const iter = await file.enumerate_children_async('standard::type',
             Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, GLib.PRIORITY_DEFAULT,
             cancellable);
@@ -52,13 +54,14 @@ async function recursiveFileOperation(file, callback, cancellable = null) {
         const branches = [];
 
         while (true) {
+            // eslint-disable-next-line
             const fileInfos = await iter.next_files_async(10, // max files
                 GLib.PRIORITY_DEFAULT, cancellable);
 
             if (fileInfos.length === 0)
                 break;
 
-            for (const info of infos) {
+            for (const info of fileInfos) {
                 const child = iter.get_child(info);
                 const childType = info.get_file_type();
 

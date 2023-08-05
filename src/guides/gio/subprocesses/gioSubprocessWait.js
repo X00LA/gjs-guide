@@ -1,4 +1,4 @@
-const {Gio} = imports.gi;
+import Gio from 'gi://Gio';
 
 
 try {
@@ -15,11 +15,10 @@ try {
 
     // The process has completed and you can check the exit status or
     // ignore it if you just need notification the process completed.
-    if (proc.get_successful()) {
+    if (proc.get_successful())
         console.log('the process succeeded');
-    } else {
+    else
         console.log('the process failed');
-    }
 } catch (e) {
     logError(e);
 }

@@ -1,4 +1,4 @@
-const {Gio} = imports.gi;
+import Gio from 'gi://Gio';
 
 
 const menuModel = new Gio.Menu();
@@ -21,11 +21,11 @@ menuModel.append_submenu('Open', menuSubmenu);
  * If a label is given when adding the section, it will usually be presented in
  * way that associates it with the separator.
  */
-const metaSection = new Gio.Menu();
+const menuSection = new Gio.Menu();
 menuSection.append('Preferences', 'app.preferences');
 menuSection.append('Help', 'app.help');
 menuSection.append('About GJS', 'app.about');
-menuModel.append_section(null, metaSection);
+menuModel.append_section(null, menuSection);
 
 const quitSection = new Gio.Menu();
 menuSection.append('Quit', 'app.quit');

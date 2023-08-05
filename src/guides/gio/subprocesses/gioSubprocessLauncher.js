@@ -1,10 +1,10 @@
-const {GLib, Gio} = imports.gi;
+import Gio from 'gi://Gio';
 
 
 const launcher = new Gio.SubprocessLauncher({
-    flags: (Gio.SubprocessFlags.STDIN_PIPE |
-            Gio.SubprocessFlags.STDOUT_PIPE |
-            Gio.SubprocessFlags.STDERR_PIPE),
+    flags: Gio.SubprocessFlags.STDIN_PIPE |
+           Gio.SubprocessFlags.STDOUT_PIPE |
+           Gio.SubprocessFlags.STDERR_PIPE,
 });
 
 // Set a custom ENV variable, which could be used in shell scripts

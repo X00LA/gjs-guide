@@ -1,4 +1,5 @@
-const { GLib, Gio } = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 /*
@@ -8,7 +9,7 @@ const basicAction = new Gio.SimpleAction({
     name: 'basicAction',
 });
 
-basicAction.connect('activate', (action, parameter) => {
+basicAction.connect('activate', (action, _parameter) => {
     console.log(`${action.name} activated!`);
 });
 

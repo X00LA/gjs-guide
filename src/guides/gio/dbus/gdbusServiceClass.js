@@ -1,10 +1,8 @@
-const { GLib, Gio } = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 class Service {
-    constructor() {
-    }
-
     // Properties
     get ReadOnlyProperty() {
         return GLib.Variant.new_string('a string');
@@ -28,11 +26,11 @@ class Service {
 
     // Methods
     SimpleMethod() {
-        log('SimpleMethod() invoked');
+        console.log('SimpleMethod() invoked');
     }
 
     ComplexMethod(input) {
-        log(`ComplexMethod() invoked with '${input}'`);
+        console.log(`ComplexMethod() invoked with '${input}'`);
 
         return input.length;
     }

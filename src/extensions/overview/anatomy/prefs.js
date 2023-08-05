@@ -31,7 +31,7 @@ function buildPrefsWidget() {
 
     // Add a widget to the container, usually a preference row such as
     // AdwActionRow, AdwComboRow or AdwRevealerRow
-    const label = new Gtk.Label({ label: `${Me.metadata.name}` });
+    const label = new Gtk.Label({label: `${Me.metadata.name}`});
     prefsWidget.append(label);
 
     return prefsWidget;

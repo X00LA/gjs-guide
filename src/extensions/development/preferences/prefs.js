@@ -1,4 +1,4 @@
-const { Adw, Gio, Gtk } = imports.gi;
+const {Adw, Gio, Gtk} = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Me = ExtensionUtils.getCurrentExtension();
@@ -21,7 +21,7 @@ function fillPreferencesWindow(window) {
     page.add(group);
 
     // Create a new preferences row
-    const row = new Adw.ActionRow({ title: _('Show Extension Indicator') });
+    const row = new Adw.ActionRow({title: _('Show Extension Indicator')});
     group.add(row);
 
     // Create a switch and bind its value to the `show-indicator` key

@@ -1,4 +1,5 @@
-const {Gio, GLib} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 // This is a useful method for building file paths from GLib. It will use the

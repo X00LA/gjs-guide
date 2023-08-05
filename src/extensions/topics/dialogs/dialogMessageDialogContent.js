@@ -1,4 +1,4 @@
-const { St } = imports.gi;
+const {St} = imports.gi;
 
 const Dialog = imports.ui.dialog;
 

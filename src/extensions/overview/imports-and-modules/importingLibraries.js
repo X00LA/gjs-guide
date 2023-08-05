@@ -8,4 +8,4 @@ const Clutter = imports.gi.Clutter;
 const Meta = imports.gi.Meta;
 
 // Multiple libraries can be imported with object destructuring
-const { GLib, GObject, Gio } = imports.gi;
+const {GLib, GObject, Gio} = imports.gi;

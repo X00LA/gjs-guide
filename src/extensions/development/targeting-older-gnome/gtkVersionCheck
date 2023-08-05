@@ -1,4 +1,4 @@
-const { Gtk } = imports.gi;
+const {Gtk} = imports.gi;
 const version = Gtk.get_major_version();
 
 log(`GTK version is ${version}`);

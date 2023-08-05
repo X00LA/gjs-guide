@@ -1,4 +1,5 @@
-const {GLib, Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 const loop = new GLib.MainLoop(null, false);

@@ -1,4 +1,5 @@
-const { GLib, Gio } = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 /*
@@ -16,7 +17,7 @@ const actionGroup = new Gio.SimpleActionGroup();
 actionGroup.add_action_entries([
     {
         name: 'basicAction',
-        activate: (action, parameter) => {
+        activate: (action, _parameter) => {
             console.log(`${action.name} activated!`);
         },
     },
@@ -38,7 +39,7 @@ actionGroup.add_action_entries([
 
 actionGroup.add_action(new Gio.SimpleAction({
     name: 'removeAction',
-    activate: (action, parameter) => {
+    activate: (action, _parameter) => {
         console.log(`${action.name} activated!`);
     },
 }));
@@ -46,7 +47,7 @@ actionGroup.add_action(new Gio.SimpleAction({
 const removeAction = actionGroup.lookup_action('removeAction');
 
 if (removeAction !== null)
-    removeAction.enabled = !action.enabled;
+    removeAction.enabled = !removeAction.enabled;
 
 actionGroup.remove_action('removeAction');
 

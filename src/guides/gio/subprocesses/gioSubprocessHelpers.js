@@ -1,4 +1,5 @@
-const {GLib, Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 /**
@@ -13,14 +14,13 @@ const {GLib, Gio} = imports.gi;
 async function execCheck(argv, cancellable = null) {
     let cancelId = 0;
     const proc = new Gio.Subprocess({
-        argv: argv,
-        flags: Gio.SubprocessFlags.NONE
+        argv,
+        flags: Gio.SubprocessFlags.NONE,
     });
     proc.init(cancellable);
 
-    if (cancellable instanceof Gio.Cancellable) {
+    if (cancellable instanceof Gio.Cancellable)
         cancelId = cancellable.connect(() => proc.force_exit());
-    }
 
     try {
         const success = await proc.wait_check_async(null);
@@ -34,9 +34,8 @@ async function execCheck(argv, cancellable = null) {
             });
         }
     } finally {
-        if (cancelId > 0) {
+        if (cancelId > 0)
             cancellable.disconnect(cancelId);
-        }
     }
 }
 
@@ -55,21 +54,17 @@ async function execCheck(argv, cancellable = null) {
  */
 async function execCommunicate(argv, input = null, cancellable = null) {
     let cancelId = 0;
-    let flags = (Gio.SubprocessFlags.STDOUT_PIPE |
-                 Gio.SubprocessFlags.STDERR_PIPE);
+    let flags = Gio.SubprocessFlags.STDOUT_PIPE |
+                Gio.SubprocessFlags.STDERR_PIPE;
 
     if (input !== null)
         flags |= Gio.SubprocessFlags.STDIN_PIPE;
 
-    const proc = new Gio.Subprocess({
-        argv: argv,
-        flags: flags,
-    });
+    const proc = new Gio.Subprocess({argv, flags});
     proc.init(cancellable);
 
-    if (cancellable instanceof Gio.Cancellable) {
+    if (cancellable instanceof Gio.Cancellable)
         cancelId = cancellable.connect(() => proc.force_exit());
-    }
 
     try {
         const [, stdout, stderr] = await proc.communicate_utf8_async(input,
@@ -80,14 +75,13 @@ async function execCommunicate(argv, input = null, cancellable = null) {
         if (status !== 0) {
             throw new Gio.IOErrorEnum({
                 code: Gio.io_error_from_errno(status),
-                message: stderr ? stderr.trim() : GLib.strerror(status)
+                message: stderr ? stderr.trim() : GLib.strerror(status),
             });
         }
 
         return stdout.trim();
     } finally {
-        if (cancelId > 0) {
+        if (cancelId > 0)
             cancellable.disconnect(cancelId);
-        }
     }
 }

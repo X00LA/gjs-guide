@@ -1,4 +1,4 @@
-const {Gio} = imports.gi;
+import Gio from 'gi://Gio';
 
 
 // Here we're creating the top-level menu. Submenus and sections can be created
@@ -21,7 +21,7 @@ const paramItem = Gio.MenuItem.new('Parameter Item', 'test.paramAction::string')
 // a `a{sv}` variant when sent over D-Bus. Note that it's up to the client-side
 // to actually do something useful with this.
 const paramIcon = new Gio.ThemedIcon({
-    name: 'dialog-information-symbolic'
+    name: 'dialog-information-symbolic',
 });
 
 paramItem.set_icon(paramIcon);

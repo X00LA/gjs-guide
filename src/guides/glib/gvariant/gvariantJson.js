@@ -1,10 +1,10 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 // Serializing JSON to a string
 // Output: {"name":"Mario","lives":3,"active":true}
 const json = {
-    name: "Mario",
+    name: 'Mario',
     lives: 3,
     active: true,
 };

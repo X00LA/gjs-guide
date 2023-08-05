@@ -1,4 +1,5 @@
-const {Gio} = imports.gi;
+import Gio from 'gi://Gio';
+
 
 let serviceInstance = null;
 let exportedObject = null;
@@ -27,7 +28,6 @@ const ownerId = Gio.bus_own_name(
     Gio.BusType.SESSION,
     'guide.gjs.Test',
     Gio.BusNameOwnerFlags.NONE,
-    onBusAcquired.bind(serviceImpl),
+    onBusAcquired,
     onNameAcquired,
-    onNameLost
-);
+    onNameLost);

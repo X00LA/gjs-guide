@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 const loop = new GLib.MainLoop(null, false);
@@ -26,7 +26,7 @@ async function exampleAsyncFunction() {
 
         while (true) {
             await unreliablePromise();
-            log(`Promises resolved: ${++count}`);
+            console.log(`Promises resolved: ${++count}`);
         }
     } catch (e) {
         logError(e);

@@ -1,4 +1,5 @@
-const {GLib, Gio} = imports.gi;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 try {
@@ -11,7 +12,7 @@ try {
     if (status !== 0) {
         throw new Gio.IOErrorEnum({
             code: Gio.io_error_from_errno(status),
-            message: stderr ? stderr.trim() : GLib.strerror(status)
+            message: stderr ? stderr.trim() : GLib.strerror(status),
         });
     }
 

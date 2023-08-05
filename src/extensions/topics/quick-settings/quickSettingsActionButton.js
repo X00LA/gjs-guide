@@ -18,7 +18,7 @@ class FeatureButton extends QuickSettings.QuickSettingsItem {
             accessible_name: 'Feature',
         });
 
-        this.connect('clicked', () => log('activated'));
+        this.connect('clicked', () => console.log('activated'));
     }
 });
 

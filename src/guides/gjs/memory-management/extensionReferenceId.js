@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 const Main = imports.ui.Main;
 const PanelMenu = imports.ui.panelMenu;

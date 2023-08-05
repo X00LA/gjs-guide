@@ -1,4 +1,4 @@
-const { GLib, St } = imports.gi;
+const {GLib, St} = imports.gi;
 
 const Dialog = imports.ui.dialog;
 const ModalDialog = imports.ui.modalDialog;
@@ -11,7 +11,7 @@ let testDialog = new ModalDialog.ModalDialog({
 });
 
 let reminderId = null;
-let closedId = testDialog.connect('closed', (_dialog) => {
+let closedId = testDialog.connect('closed', () => {
     console.debug('The dialog was dismissed, so set a reminder');
 
     if (!reminderId) {
@@ -25,7 +25,7 @@ let closedId = testDialog.connect('closed', (_dialog) => {
     }
 });
 
-testDialog.connect('destroy', (_actor) => {
+testDialog.connect('destroy', () => {
     console.debug('The dialog was destroyed, so reset everything');
 
     if (closedId) {
@@ -34,7 +34,7 @@ testDialog.connect('destroy', (_actor) => {
     }
 
     if (reminderId) {
-        GLib.Source.remove(id);
+        GLib.Source.remove(reminderId);
         reminderId = null;
     }
 
@@ -49,14 +49,14 @@ const listLayout = new Dialog.ListSection({
 testDialog.contentLayout.add_child(listLayout);
 
 const taskOne = new Dialog.ListSectionItem({
-    icon_actor: new St.Icon({ icon_name: 'dialog-information-symbolic' }),
+    icon_actor: new St.Icon({icon_name: 'dialog-information-symbolic'}),
     title: 'Task One',
     description: 'The first thing I need to do',
 });
 listLayout.list.add_child(taskOne);
 
 const taskTwo = new Dialog.ListSectionItem({
-    icon_actor: new St.Icon({ icon_name: 'dialog-information-symbolic' }),
+    icon_actor: new St.Icon({icon_name: 'dialog-information-symbolic'}),
     title: 'Task Two',
     description: 'The next thing I need to do',
 });

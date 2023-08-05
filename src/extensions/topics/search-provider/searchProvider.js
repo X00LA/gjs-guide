@@ -1,8 +1,7 @@
-const { St } = imports.gi;
+const {St} = imports.gi;
 
 
 class SearchProvider {
-
     /**
      * The application of the provider.
      *
@@ -96,9 +95,9 @@ class SearchProvider {
     getResultMetas(results, cancellable = null) {
         console.debug(`getResultMetas([${results}])`);
 
-        const { scaleFactor } = St.ThemeContext.get_for_stage(global.stage);
+        const {scaleFactor} = St.ThemeContext.get_for_stage(global.stage);
 
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
             const resultMetas = [];
 
             for (let identifier of results) {
@@ -107,7 +106,7 @@ class SearchProvider {
                     name: 'Result Name',
                     description: 'The result description',
                     clipboardText: 'Content for the clipboard',
-                    createIcon: (size) => {
+                    createIcon: size => {
                         return new St.Icon({
                             icon_name: 'dialog-question',
                             width: size * scaleFactor,
@@ -136,7 +135,7 @@ class SearchProvider {
     getInitialResultSet(terms, cancellable = null) {
         console.debug(`getInitialResultSet([${terms}])`);
 
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
             const identifiers = [
                 'result-01',
                 'result-02',

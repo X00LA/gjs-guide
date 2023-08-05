@@ -1,4 +1,4 @@
-const {GLib} = imports.gi;
+import GLib from 'gi://GLib';
 
 
 const deepDict = new GLib.Variant('a{sv}', {

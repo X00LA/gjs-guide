@@ -1,4 +1,5 @@
-const {GLib, Gio} = imports.gi.GLib;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
 
 const settings = new Gio.Settings({schema_id: 'guide.gjs.GVariant'});

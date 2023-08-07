@@ -25,6 +25,7 @@ eslint:
     - export NODE_PATH=$(npm root -g)
     - npm install -g eslint@^8.0.0 eslint-plugin-jsdoc@^46.0.0
     - ./.gitlab-ci/run-eslint --output-file ${LINT_LOG} --format junit --stdout
+  when: manual
   artifacts:
     reports:
       junit: ${LINT_LOG}

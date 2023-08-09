@@ -97,3 +97,33 @@ The properties and methods you can use:
 | `uuid` | `string` | uuid value |
 | `dir` | `Gio.File` | Extension directory |
 | `path` | `string` | Extension path |
+
+# prefs.js
+
+If your extension is using `prefs.js`, you should export a default class
+extending `ExtensionPreferences` from the `prefs` module with
+`fillPreferencesWindow` method.
+
+Just like the `extension` module, the `prefs` module is also offering
+translation functions.
+
+```js
+import Adw from 'gi://Adw';
+
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+export default class MyExtensionPreferences extends ExtensionPreferences {
+    fillPreferencesWindow(window) {
+        window._settings = this.getSettings();
+
+        const page = new Adw.PreferencesPage();
+
+        const group = new Adw.PreferencesGroup({
+            title: _('Group Title'),
+        });
+        page.add(group);
+
+        window.add(page);
+    }
+}
+```

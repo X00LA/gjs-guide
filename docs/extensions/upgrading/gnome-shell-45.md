@@ -43,7 +43,7 @@ import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as MyModule from './MyModule.js';
 ```
 
-# extension.js
+## extension.js
 
 `extension.js` should export a default class with `enable` and `disable` methods:
 
@@ -57,7 +57,7 @@ export default class MyTestExtension {
 }
 ```
 
-# extensionUtils
+## extensionUtils
 
 `exntesionUtils` no longer contains helper functions extensions usually use.
 Instead, you can use `Extension` and `ExtensionBase` properties and methods.
@@ -98,7 +98,7 @@ The properties and methods you can use:
 | `dir` | `Gio.File` | Extension directory |
 | `path` | `string` | Extension path |
 
-# prefs.js
+## prefs.js
 
 If your extension is using `prefs.js`, you should export a default class
 extending `ExtensionPreferences` from the `prefs` module with

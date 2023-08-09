@@ -57,3 +57,43 @@ export default class MyTestExtension {
 }
 ```
 
+# extensionUtils
+
+`exntesionUtils` no longer contains helper functions extensions usually use.
+Instead, you can use `Extension` and `ExtensionBase` properties and methods.
+
+Also `extension` module is offering translation functions (`gettext`, `ngettext`
+and `pgettext`).
+
+For example, here we use `getSettings` and `gettext`:
+
+```js
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+export default class MyTestExtension extends Extension {
+    constructor(metadata) {
+        super(metadata);
+    }
+
+    enable() {
+        console.log(`${this.uuid} enabled`);
+        this._settings = this.getSettings();
+        console.log(_('This is a translatable text'));
+    }
+
+    disable() {
+        this._settings = null;
+    }
+}
+```
+
+The properties and methods you can use:
+
+| Property/Method | Output | Description |
+| - | - | - |
+| `initTranslations()` | `null` | Only specify `gettext-domain` in `metadata.json` and don't use in the constructor anymore. GNOME Shell can automatically initiate the translation for you when it sees `gettext-domain` key in `metadata.json`. |
+| `getSettings()` | `Gio.Settings` | Still can be read `settings-schema` from `metadata.json`. |
+| `openPreferences()` | `null` | Opens the preferences window if your extension has one. |
+| `uuid` | `string` | uuid value |
+| `dir` | `Gio.File` | Extension directory |
+| `path` | `string` | Extension path |

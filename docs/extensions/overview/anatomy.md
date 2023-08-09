@@ -211,55 +211,36 @@ the user handle (for example, `"paypal": "john_doe"` points to the
 
 ## `extension.js` (Required)
 
-`extension.js` is a required file of every extension. It is the core of your
-extension and contains the function hooks `init()`, `enable()` and `disable()`
-used by GNOME Shell to load, enable and disable your extension.
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-extension] for previous versions.
+:::
 
-There are two ways `extension.js` can be implemented. The first requires a
-top-level `init()` function that returns an object with with `enable()` and
-`disable()` methods.
+`extension.js` is a required file of every extension. It must export a subclass
+of the base `Extension` and implement the `enable()` and `disable()` methods. If
+your subclass overrides the `constructor()` method, it must also call `super()`
+and pass the `metadata` argument to the parent class.
 
 @[code js](@src/extensions/overview/anatomy/extension.js)
 
-The second approach requires `init()`, `enable()` and `disable()` as top-level
-functions. You are welcome use whichever pattern best suits you.
-
-@[code js](@src/extensions/overview/anatomy/extensionModule.js)
+[legacy-extension]: ../upgrading/legacy-documentation.md#extension
 
 ### Extension Meta Object
 
-::: warning
-Some properties may only be available in some versions of GNOME Shell, while
-others may not be meant for extension authors to use. All properties should be
-considered read-only.
-:::
-
 An object describing the extension and various properties is available for
-extensions to use. This is passed to the `init()` function when an extension is
-loaded and can be retrieved by calling `ExtensionUtils.getCurrentExtension()`.
+extensions to use. This is passed to the extension `constructor()` when an
+extension is loaded and available as a property afterwards.
 
-```js
-/**
- * @typedef ExtensionMeta
- * @type {object}
- * @property {object} metadata - the metadata.json file, parsed as JSON
- * @property {string} uuid - the extension UUID
- * @property {number} type - the extension type; `1` for system, `2` for user
- * @property {Gio.File} dir - the extension directory
- * @property {string} path - the extension directory path
- * @property {string} error - an error message or an empty string if no error
- * @property {boolean} hasPrefs - whether the extension has a preferences dialog
- * @property {boolean} hasUpdate - whether the extension has a pending update
- * @property {boolean} canChange - whether the extension can be enabled/disabled
- * @property {string[]} sessionModes - a list of supported session modes
- */
-```
+@[code js](@src/extensions/overview/anatomy/extensionMeta.js)
+
+In addition to the properties above, the object will have any other members of
+the `metadata.json` file for the extension.
 
 ## `prefs.js`
 
-::: tip
-As of GNOME 40, extension preferences depend on GTK4 and will not work with
-GTK3 or libraries that depend on it like libhandy.
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-preferences] for previous versions.
 :::
 
 `prefs.js` is used to build the preferences for an extensions. If this file is
@@ -289,6 +270,8 @@ You can open the preferences dialog for your extension manually with
 ```sh
 $ gnome-extensions prefs example@gjs.guide
 ```
+
+[legacy-preferences]: ../upgrading/legacy-documentation.md#preferences
 
 ## `stylesheet.css`
 

@@ -1,24 +1,20 @@
-const St = imports.gi.St;
+import St from 'gi://St';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
-const Main = imports.ui.main;
-const PanelMenu = imports.ui.panelMenu;
-
-const _ = ExtensionUtils.gettext;
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/js/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/js/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/js/panelMenu.js';
 
 
-class Extension {
-    constructor() {
+export default class ExampleExtension extends Extension {
+    constructor(metadata) {
+        super(metadata);
+
         this._indicator = null;
     }
 
     enable() {
-        console.debug(`enabling ${Me.metadata.name}`);
-
-        const indicatorName = _('%s Indicator').format(Me.metadata.name);
-
         // Create a panel button
+        const indicatorName = _('%s Indicator').format(this.metadata.name);
         this._indicator = new PanelMenu.Button(0.0, indicatorName, false);
 
         // Add an icon
@@ -36,18 +32,7 @@ class Extension {
     // REMINDER: It's required for extensions to clean up after themselves when
     // they are disabled. This is required for approval during review!
     disable() {
-        console.debug(`disabling ${Me.metadata.name}`);
-
-        this._indicator.destroy();
+        this._indicator?.destroy();
         this._indicator = null;
     }
-}
-
-
-function init() {
-    console.debug(`initializing ${Me.metadata.name}`);
-
-    ExtensionUtils.initTranslations();
-
-    return new Extension();
 }

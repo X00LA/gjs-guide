@@ -1,37 +1,12 @@
-/* exported: exportedFunction, exportedFunctionWrapper, ExportedClass */
-
-// Any imports this module needs itself must also be imported here
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
+import * as PanelMenu from 'resource:///org/gnome/shell/js/panelMenu.js';
 
 
-// Variables declared with `let` or `const` are NOT exported
-const LOCAL_CONSTANT = 42;
-const _PrivateClass = class {};
-
-let localVariable = 'a value';
-let _privateFunction = function () {};
-
-// Class declarations are NOT exported
-class _PrivateSubClass extends _PrivateClass {}
-
-
-// Function declarations WILL be exported
-function exportedFunction(a, b) {
-    return a + b;
+/**
+ * Create a new indicator.
+ *
+ * @param {string} [name] - A name for the indicator
+ * @returns {PanelMenu.Button} A new indicator
+ */
+export function createIndicator(name = 'Unknown') {
+    return new PanelMenu.Button(0.0, name, true);
 }
-
-// Variables declared with `var` WILL be exported
-var EXPORTED_VARIABLE = 42;
-
-var exportedFunctionWrapper = function (...args) {
-    return exportedFunction(...args);
-};
-
-var ExportedClass = class ExportedClass extends _PrivateClass {
-    constructor(params) {
-        super();
-
-        Object.assign(this, params);
-    }
-};

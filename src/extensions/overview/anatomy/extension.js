@@ -1,10 +1,21 @@
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
+import {Extension} from 'resource:///org/gnome/shell/js/extensions/extension.js';
 
 
-class Extension {
-    constructor() {
-        console.debug(`constructing ${Me.metadata.name}`);
+export default class ExampleExtension extends Extension {
+    /**
+     * This class is constructed once when your extension is loaded, not
+     * enabled. This is a good time to setup translations or anything else you
+     * only do once.
+     *
+     * You MUST NOT make any changes to GNOME Shell, connect any signals or add
+     * any event sources here.
+     *
+     * @param {ExtensionMeta} metadata - An extension meta object
+     */
+    constructor(metadata) {
+        super(metadata);
+
+        console.debug(`constructing ${this.metadata.name}`);
     }
 
     /**
@@ -15,9 +26,8 @@ class Extension {
      * widgets, connect signals or modify GNOME Shell's behaviour.
      */
     enable() {
-        console.debug(`enabling ${Me.metadata.name}`);
+        console.debug(`enabling ${this.metadata.name}`);
     }
-
 
     /**
      * This function is called when your extension is uninstalled, disabled in
@@ -27,23 +37,6 @@ class Extension {
      * Not doing so is the most common reason extensions are rejected in review!
      */
     disable() {
-        console.debug(`disabling ${Me.metadata.name}`);
+        console.debug(`disabling ${this.metadata.name}`);
     }
-}
-
-
-/**
- * This function is called once when your extension is loaded, not enabled. This
- * is a good time to setup translations or anything else you only do once.
- *
- * You MUST NOT make any changes to GNOME Shell, connect any signals or add any
- * MainLoop sources here.
- *
- * @param {ExtensionMeta} meta - An extension meta object, described below.
- * @returns {object} an object with enable() and disable() methods
- */
-function init(meta) {
-    console.debug(`initializing ${meta.metadata.name}`);
-
-    return new Extension();
 }

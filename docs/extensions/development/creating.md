@@ -103,10 +103,14 @@ remembering that `uuid` MUST match the directory name of your extension:
 
 ### `extension.js`
 
-Notice that in the example below, we are using three top-level functions instead
-of class like in the example above.
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-extension] for previous versions.
+:::
 
 @[code js](@src/extensions/overview/anatomy/extension.js)
+
+[legacy-extension]: ../upgrading/legacy-documentation.md#extension
 
 ## Enabling the Extension
 
@@ -165,6 +169,11 @@ messages from your extension might be buried within them.
 
 ## A Working Extension
 
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-example] for previous versions.
+:::
+
 As a simple example, let's add a panel button to show what a working extension
 might look like:
 
@@ -174,3 +183,5 @@ Now, save the `extension.js` file and reload the extension, by repeating the
 steps in the [Enabling the Extension](#enabling-the-extension) section.
 
 You should see a new button in the panel.
+
+[legacy-example]: ../upgrading/legacy-documentation.md#complete-example

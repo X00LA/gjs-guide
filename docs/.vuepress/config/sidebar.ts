@@ -188,6 +188,7 @@ const upgrading = {
         '/extensions/upgrading/gnome-shell-43.md',
         '/extensions/upgrading/gnome-shell-42.md',
         '/extensions/upgrading/gnome-shell-40.md',
+        '/extensions/upgrading/legacy-documentation.md',
     ],
 }
 

@@ -1,29 +1,25 @@
-const Gio = imports.gi.Gio;
-const St = imports.gi.St;
+import Gio from 'gi://Gio';
+import St from 'gi://St';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
-const Main = imports.ui.main;
-const PanelMenu = imports.ui.panelMenu;
-
-const _ = ExtensionUtils.gettext;
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/js/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/js/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/js/panelMenu.js';
 
 
-class Extension {
-    constructor() {
+export default class ExampleExtension extends Extension {
+    constructor(metadata) {
+        super(metadata);
+
         this._indicator = null;
     }
 
     enable() {
-        console.debug(`enabling ${Me.metadata.name}`);
-
-        const indicatorName = _('%s Indicator').format(Me.metadata.name);
-
         // Create a panel button
+        const indicatorName = _('%s Indicator').format(this.metadata.name);
         this._indicator = new PanelMenu.Button(0.0, indicatorName, false);
 
         // Open the preferences when the indicator is clicked
-        this._indicator.connect('clicked', () => ExtensionUtils.openPrefs());
+        this._indicator.connect('clicked', () => this.openPreferences());
 
         // Add an icon
         const icon = new St.Icon({
@@ -38,30 +34,19 @@ class Extension {
 
         // Create a new GSettings object, and bind the "show-indicator"
         // setting to the "visible" property.
-        this.settings = ExtensionUtils.getSettings();
-        this.settings.bind('show-indicator', this._indicator, 'visible',
+        this._settings = this.getSettings();
+        this._settings.bind('show-indicator', this._indicator, 'visible',
             Gio.SettingsBindFlags.DEFAULT);
 
         // Watch for changes to a specific setting
-        this.setting.connect('changed::show-indicator', (settings, key) => {
+        this._setting.connect('changed::show-indicator', (settings, key) => {
             console.debug(`${key} = ${settings.get_value(key).print(true)}`);
         });
     }
 
     disable() {
-        console.debug(`disabling ${Me.metadata.name}`);
-
-        this._indicator.destroy();
+        this._indicator?.destroy();
         this._indicator = null;
-        this.settings = null;
+        this._settings = null;
     }
-}
-
-
-function init() {
-    console.debug(`initializing ${Me.metadata.name}`);
-
-    ExtensionUtils.initTranslations();
-
-    return new Extension();
 }

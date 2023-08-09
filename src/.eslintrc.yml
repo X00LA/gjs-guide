@@ -271,6 +271,7 @@ globals:
   clearInterval: readonly
 parserOptions:
   ecmaVersion: 2022
+  sourceType: module
 
 # gjs.guide overrides
 overrides:
@@ -284,7 +285,7 @@ overrides:
       # JSDoc comments are checked, but not required
       jsdoc/require-jsdoc: warn
 
-  # GNOME Shell won't use ESM until GNOME 45
-  - files: guides/**
-    parserOptions:
-      sourceType: module
+  - files: ./extensions/upgrading/legacy-documentation/**
+    rules:
+      func-style: off
+      jsdoc/require-jsdoc: off

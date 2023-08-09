@@ -1,11 +1,16 @@
-// GJS's Built-in Modules are in the top-level of the import object
-const Gettext = imports.gettext;
-const Cairo = imports.cairo;
+/* GJS's Built-in modules have custom specifiers */
+import Cairo from 'cairo';
+import System from 'system';
 
 
-// Introspected libraries are under the `gi` namespace
-const Clutter = imports.gi.Clutter;
-const Meta = imports.gi.Meta;
+/* Common imports found in `extension.js` */
+import Clutter from 'gi://Clutter';
+import Meta from 'gi://Meta';
+import St from 'gi://St';
+import Shell from 'gi://Shell';
 
-// Multiple libraries can be imported with object destructuring
-const {GLib, GObject, Gio} = imports.gi;
+
+/* Common imports found in `prefs.js` */
+import Gdk from 'gi://Gdk?version=4.0';
+import Gtk from 'gi://Gtk?version=4.0';
+import Adw from 'gi://Adw';

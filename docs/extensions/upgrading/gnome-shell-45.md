@@ -43,3 +43,17 @@ import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as MyModule from './MyModule.js';
 ```
 
+# extension.js
+
+`extension.js` should export a default class with `enable` and `disable` methods:
+
+```js
+export default class MyTestExtension {
+    enable() {
+    }
+
+    disable() {
+    }
+}
+```
+

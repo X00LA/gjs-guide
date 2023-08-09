@@ -43,6 +43,15 @@ import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as MyModule from './MyModule.js';
 ```
 
+### shell-version
+
+Since ESM files contain `import` and `export` keywords, your extension modules
+won't be compatible with older GNOME Shell versions. So you should remove
+the old shell versions and only use `45` in `shell-version`.
+
+The good news is that [e.g.o][ego] supports multi versioning. So you can still
+send multiple packages with different shell versions.
+
 ## extension.js
 
 `extension.js` should export a default class with `enable` and `disable` methods:
@@ -129,3 +138,5 @@ export default class MyExtensionPreferences extends ExtensionPreferences {
     }
 }
 ```
+
+[ego]: https://extensions.gnome.org/

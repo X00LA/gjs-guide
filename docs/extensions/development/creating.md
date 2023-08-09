@@ -81,9 +81,7 @@ Template [1-2]: 1
 ```
 
 Once you finish the last step, the extension template will be created and opened
-in an editor:
-
-<img :src="$withBase('/assets/img/gnome-extensions-create-editor.png')" />
+in an editor.
 
 ## Manual Creation
 

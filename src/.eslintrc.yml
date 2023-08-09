@@ -272,14 +272,17 @@ globals:
 parserOptions:
   ecmaVersion: 2022
 
+# gjs.guide overrides
 overrides:
   - files: ./**
     rules:
-      # Vars are ignored on gjs.guide, because the examples would be very messy
+      # Vars are ignored because the examples would be very messy
       no-unused-vars:
         - error
         - varsIgnorePattern: (.*)
           argsIgnorePattern: ^(unused|_)
+      # JSDoc comments are checked, but not required
+      jsdoc/require-jsdoc: warn
 
   # GNOME Shell won't use ESM until GNOME 45
   - files: guides/**

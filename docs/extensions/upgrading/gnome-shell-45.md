@@ -188,6 +188,11 @@ that allows you to control the keyboard backlight.
 GNOME Shell 45 is offering [Math.clamp()][clamp] function and you can clamp numbers
 between a min and a max. This is only available in `extension.js`, not `prefs.js`.
 
+## MprisPlayer.app
+
+There is a new `app` property in `MprisPlayer` that gives you
+[Shell.App][shell-app] or `null`. It can be used to get the current player app.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js
@@ -195,3 +200,4 @@ between a min and a max. This is only available in `extension.js`, not `prefs.js
 [draggable]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/a703e192ed4cd5df06f908e733ea4a28481bf95c/js/ui/dnd.js#L890
 [click-action]: https://gjs-docs.gnome.org/clutter12~12/clutter.clickaction
 [clamp]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/8a8539ee6766058b39d0a5c0961a08f76799f4da/js/ui/environment.js#L357
+[shell-app]: https://gjs-docs.gnome.org/shell12~12/shell.app

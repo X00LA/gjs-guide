@@ -178,7 +178,14 @@ that allows you to control the keyboard backlight.
 | Created In     | `ui.panel.QuickSettings._init()`                 |
 | Style Class    | `.privacy-indicator`                             |
 
+## DND
+
+`addClickAction()` is a new method for [draggable][draggable] that allows you to add
+[click action][click-action] to your draggable actor.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js
 [camera]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/camera.js
+[draggable]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/a703e192ed4cd5df06f908e733ea4a28481bf95c/js/ui/dnd.js#L890
+[click-action]: https://gjs-docs.gnome.org/clutter12~12/clutter.clickaction

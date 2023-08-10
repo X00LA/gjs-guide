@@ -198,6 +198,11 @@ There is a new `app` property in `MprisPlayer` that gives you
 You can now get the `searchController` instance by
 `ui.main.overview.searchController`.
 
+## SearchController Provider
+
+`SearchController` now offers `addProvider()` and `removeProvider()` so you can
+add and remove the search provider object easier.
+
 ## Panel.toggleQuickSettings
 
 GNOME Shell 45 added `toggleQuickSettings()` to the panel. You can toggle

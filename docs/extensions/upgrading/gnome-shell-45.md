@@ -208,6 +208,11 @@ quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 GNOME Shell 45 removed `Panel.toggleAppMenu()` since the keyboard shortcut
 for app menu has been removed.
 
+## Clutter.Event.button
+
+If you are using `Clutter.Event.button` in your code you should use
+`Clutter.Event.get_button()` instead.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js

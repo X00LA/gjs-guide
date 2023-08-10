@@ -193,6 +193,11 @@ between a min and a max. This is only available in `extension.js`, not `prefs.js
 There is a new `app` property in `MprisPlayer` that gives you
 [Shell.App][shell-app] or `null`. It can be used to get the current player app.
 
+## searchController
+
+You can now get the `searchController` instance by
+`ui.main.overview.searchController`.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js

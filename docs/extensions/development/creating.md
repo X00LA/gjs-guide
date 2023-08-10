@@ -99,23 +99,29 @@ remembering that `uuid` MUST match the directory name of your extension:
 
 ### `metadata.json`
 
-@[code json](@src/extensions/overview/anatomy/metadataRequired.json)
+@[code json](@src/extensions/development/creating/metadata.json)
 
 ### `extension.js`
 
-Notice that in the example below, we are using three top-level functions instead
-of class like in the example above.
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-extension] for previous versions.
+:::
 
-@[code js](@src/extensions/overview/anatomy/extension.js)
+@[code js](@src/extensions/development/creating/extension.js)
+
+[legacy-extension]: ../upgrading/legacy-documentation.md#extension
 
 ## Enabling the Extension
 
-Depending on whether you are running a Wayland session or an X11 session, we
-will prepare a simple debugging environment. For more information about
-debugging GNOME Shell extensions, see the [Debugging](debugging.html) page.
+::: tip
+For more information about loading and debugging GNOME Shell extensions,
+see the [Debugging](debugging.html) page.
+:::
 
-For either session type, start by opening a new terminal, such as GNOME Terminal
-or GNOME Console.
+Depending on whether you are running a Wayland session or an X11 session, we
+will prepare a simple debugging environment. For either session type, start by
+opening a new terminal, such as GNOME Terminal or GNOME Console.
 
 - **Wayland Sessions**
 
@@ -123,7 +129,7 @@ or GNOME Console.
     Shell:
 
     ```sh
-    dbus-run-session -- gnome-shell --nested --wayland
+    $ dbus-run-session -- gnome-shell --nested --wayland
     ```
     
     Once the new process start, any output from the nested session will be
@@ -160,17 +166,5 @@ initializing Example Extension version 1
 enabling Example Extension version 1
 ```
 
-Note that there might be lots of other logs from Gnome Shell as well, and the
+Note that there might be lots of other logs from GNOME Shell as well, and the
 messages from your extension might be buried within them.
-
-## A Working Extension
-
-As a simple example, let's add a panel button to show what a working extension
-might look like:
-
-@[code js](@src/extensions/development/creating/extension.js)
-
-Now, save the `extension.js` file and reload the extension, by repeating the
-steps in the [Enabling the Extension](#enabling-the-extension) section.
-
-You should see a new button in the panel.

@@ -41,17 +41,10 @@ $ gedit schemas/org.gnome.shell.extensions.example.gschema.xml
 
 Then using your edit, create a schema describing the settings for your extension:
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
-  <schema id="org.gnome.shell.extensions.example" path="/org/gnome/shell/extensions/example/">
-    <!-- See also: https://docs.gtk.org/glib/gvariant-format-strings.html -->
-    <key name="show-indicator" type="b">
-      <default>true</default>
-    </key>
-  </schema>
-</schemalist>
-```
+@[code xml](@src/extensions/development/preferences/org.gnome.shell.extensions.example.gschema.xml)
+
+See the [GVariant Guide](../../guides/glib/gvariant.md) for details about
+defining the value types for GSettings.
 
 ### Compiling a Schema
 

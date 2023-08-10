@@ -162,11 +162,11 @@ on quitting the app.
 [ui.status.backlight][backlight] is a new section in quick settings
 that allows you to control the keyboard backlight.
 
-| Type           | Where                                                    |
-| -------------- | -------------------------------------------------------- |
-| Direct Access  | `ui.main.panel.statusArea.quickSettings._backlight`      |
-| Created In     | `ui.panel.QuickSettings._init()`                         |
-| Style Class    | `.keyboard-brightness-item`                              |
+| Type           | Where                                               |
+| -------------- | --------------------------------------------------- |
+| Direct Access  | `ui.main.panel.statusArea.quickSettings._backlight` |
+| Created In     | `ui.panel.QuickSettings._init()`                    |
+| Style Class    | `.keyboard-brightness-item`                         |
 
 ## Camera
 

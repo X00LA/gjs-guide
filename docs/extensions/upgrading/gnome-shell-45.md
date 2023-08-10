@@ -183,9 +183,15 @@ that allows you to control the keyboard backlight.
 `addClickAction()` is a new method for [draggable][draggable] that allows you to add
 [click action][click-action] to your draggable actor.
 
+## Math.clamp
+
+GNOME Shell 45 is offering [Math.clamp()][clamp] function and you can clamp numbers
+between a min and a max. This is only available in `extension.js`, not `prefs.js`.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js
 [camera]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/camera.js
 [draggable]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/a703e192ed4cd5df06f908e733ea4a28481bf95c/js/ui/dnd.js#L890
 [click-action]: https://gjs-docs.gnome.org/clutter12~12/clutter.clickaction
+[clamp]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/8a8539ee6766058b39d0a5c0961a08f76799f4da/js/ui/environment.js#L357

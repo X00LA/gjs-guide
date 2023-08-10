@@ -168,6 +168,17 @@ that allows you to control the keyboard backlight.
 | Created In     | `ui.panel.QuickSettings._init()`                         |
 | Style Class    | `.keyboard-brightness-item`                              |
 
+## Camera
+
+[ui.status.camera][camera] is a new indicator to show the camera device is in use.
+
+| Type           | Where                                            |
+| -------------- | ------------------------------------------------ |
+| Direct Access  | `ui.main.panel.statusArea.quickSettings._camera` |
+| Created In     | `ui.panel.QuickSettings._init()`                 |
+| Style Class    | `.privacy-indicator`                             |
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js
+[camera]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/camera.js

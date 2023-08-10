@@ -147,7 +147,15 @@ that offers some animation convenience tools.
 For example, `wiggle()` can animate an actor (ie. `St.Entry`) in X axis or
 `adjustAnimationTime()` can change the animation time.
 
-## 
+## BackgroundAppMenuItem
+
+`BackgroundAppMenuItem` is using spinner animation that can start spinning
+on quitting the app.
+
+| Type        | Where                                                    |
+| ----------- | -------------------------------------------------------- |
+| Created In  | `ui.status.backgroundApps.BackgroundAppMenuItem._init()` |
+| Style Class | `.spinner`                                               |
 
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js

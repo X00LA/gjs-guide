@@ -203,6 +203,11 @@ You can now get the `searchController` instance by
 GNOME Shell 45 added `toggleQuickSettings()` to the panel. You can toggle
 quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 
+## Panel.toggleAppMenu
+
+GNOME Shell 45 removed `Panel.toggleAppMenu()` since the keyboard shortcut
+for app menu has been removed.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js

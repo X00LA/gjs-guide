@@ -157,5 +157,17 @@ on quitting the app.
 | Created In  | `ui.status.backgroundApps.BackgroundAppMenuItem._init()` |
 | Style Class | `.spinner`                                               |
 
+## Backlight
+
+[ui.status.backlight][backlight] is a new section in quick settings
+that allows you to control the keyboard backlight.
+
+| Type           | Where                                                    |
+| -------------- | -------------------------------------------------------- |
+| Direct Access  | `ui.main.panel.statusArea.quickSettings._backlight`      |
+| Created In     | `ui.panel.QuickSettings._init()`                         |
+| Style Class    | `.keyboard-brightness-item`                              |
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
+[backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js

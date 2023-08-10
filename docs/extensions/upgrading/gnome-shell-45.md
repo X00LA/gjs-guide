@@ -139,4 +139,15 @@ export default class MyExtensionPreferences extends ExtensionPreferences {
 }
 ```
 
+## misc.animationUtils
+
+[misc.animationUtils][animation-utils] is a new module in GNOME Shell 45
+that offers some animation convenience tools.
+
+For example, `wiggle()` can animate an actor (ie. `St.Entry`) in X axis or
+`adjustAnimationTime()` can change the animation time.
+
+## 
+
 [ego]: https://extensions.gnome.org/
+[animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js

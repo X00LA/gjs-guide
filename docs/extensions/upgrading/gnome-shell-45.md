@@ -43,6 +43,23 @@ import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as MyModule from './MyModule.js';
 ```
 
+The GNOME Shell resource path in `extension.js` is a little bit different from
+`prefs.js`.
+
+For example, here we get the package version:
+
+In `extension.js`:
+
+```js
+import * as Config from 'resource:///org/gnome/shell/misc/config.js';
+```
+
+and in `prefs.js` (please note the path is case sensitive):
+
+```js
+import * as Config from 'resource:///org/gnome/Shell/Extensions/js/misc/config.js';
+```
+
 ### shell-version
 
 Since ESM files contain `import` and `export` keywords, your extension modules

@@ -77,7 +77,7 @@ send multiple packages with different shell versions.
 
 ## extensionUtils
 
-`exntesionUtils` no longer contains helper functions extensions usually use.
+`extensionUtils` no longer contains helper functions extensions usually use.
 Instead, you can use `Extension` and `ExtensionBase` properties and methods.
 
 Also `extension` module is offering translation functions (`gettext`, `ngettext`

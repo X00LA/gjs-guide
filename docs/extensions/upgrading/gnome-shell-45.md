@@ -43,8 +43,8 @@ import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as MyModule from './MyModule.js';
 ```
 
-The GNOME Shell resource path in `extension.js` is a little bit different from
-`prefs.js`.
+The GNOME Shell resource path in `prefs.js` is a little bit different from
+`extension.js`.
 
 For example, here we get the `misc.config` module:
 
@@ -118,7 +118,7 @@ The properties and methods you can use:
 | Property/Method | Output | Description |
 | - | - | - |
 | `initTranslations()` | `null` | Don't use this method anymore. Only specify `gettext-domain` in `metadata.json`. GNOME Shell can automatically initiate the translation for you when it sees `gettext-domain` key in `metadata.json`. |
-| `getSettings()` | `Gio.Settings` | Still can be read `settings-schema` from `metadata.json`. |
+| `getSettings()` | `Gio.Settings` | Still can read `settings-schema` from `metadata.json`. |
 | `openPreferences()` | `null` | Opens the preferences window if your extension has one. |
 | `uuid` | `string` | uuid value |
 | `dir` | `Gio.File` | Extension directory |

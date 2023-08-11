@@ -6,7 +6,7 @@ title: Port Extensions to GNOME Shell 45
 
 ## ESM
 
-GNOME Shell 45 moved to EMS (ECMAScript modules). That means you **MUST** use
+GNOME Shell 45 moved to ESM (ECMAScript modules). That means you **MUST** use
 the standard `import` instead of using old `imports`.
 
 For example:

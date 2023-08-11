@@ -91,7 +91,7 @@ The properties and methods you can use:
 
 | Property/Method | Output | Description |
 | - | - | - |
-| `initTranslations()` | `null` | Don't use this method anymore. Only specify `gettext-domain` in `metadata.json`. GNOME Shell can automatically initiate the translation for you when it sees `gettext-domain` key in `metadata.json`. |
+| `initTranslations()` | `null` | Don't use this method anymore. Only specify `gettext-domain` in `metadata.json`. GNOME Shell can automatically initiate the translation for you when it sees the `gettext-domain` key in `metadata.json`. |
 | `getSettings()` | `Gio.Settings` | Still can read `settings-schema` from `metadata.json`. |
 | `openPreferences()` | `null` | Opens the preferences window if your extension has one. |
 | `uuid` | `string` | uuid value |

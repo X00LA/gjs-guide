@@ -73,15 +73,7 @@ send multiple packages with different shell versions.
 
 `extension.js` should export a default class with `enable` and `disable` methods:
 
-```js
-export default class MyTestExtension {
-    enable() {
-    }
-
-    disable() {
-    }
-}
-```
+@[code js](@src/extensions/upgrading/simpleExtension45.js)
 
 ## extensionUtils
 
@@ -93,25 +85,7 @@ and `pgettext`).
 
 For example, here we use `getSettings` and `gettext`:
 
-```js
-import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
-
-export default class MyTestExtension extends Extension {
-    constructor(metadata) {
-        super(metadata);
-    }
-
-    enable() {
-        console.log(`${this.uuid} enabled`);
-        this._settings = this.getSettings();
-        console.log(_('This is a translatable text'));
-    }
-
-    disable() {
-        this._settings = null;
-    }
-}
-```
+@[code js](@src/extensions/upgrading/extension45.js)
 
 The properties and methods you can use:
 
@@ -135,26 +109,7 @@ All `ExtensionBase`'s properties and methods mentioned before can be used here.
 Just like the `extension` module, the `prefs` module is also offering
 translation functions.
 
-```js
-import Adw from 'gi://Adw';
-
-import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
-
-export default class MyExtensionPreferences extends ExtensionPreferences {
-    fillPreferencesWindow(window) {
-        window._settings = this.getSettings();
-
-        const page = new Adw.PreferencesPage();
-
-        const group = new Adw.PreferencesGroup({
-            title: _('Group Title'),
-        });
-        page.add(group);
-
-        window.add(page);
-    }
-}
-```
+@[code js](@src/extensions/upgrading/prefs45.js)
 
 ## misc.animationUtils
 

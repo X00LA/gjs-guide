@@ -21,13 +21,13 @@ running `gnome-extensions create`.
 Instead of passing options on the command line, you can start creating an
 extension interactively:
 
-```sh
+```sh:no-line-numbers
 $ gnome-extensions create --interactive
 ```
 
 1. **Choose a name:**
 
-   ```sh
+   ```sh:no-line-numbers
    Name should be a very short (ideally descriptive) string.
    Examples are: “Click To Focus”, “Adblock”, “Shell Window Shrinker”
    Name: Example Extension
@@ -35,15 +35,15 @@ $ gnome-extensions create --interactive
 
 2. **Choose a description:**
 
-   ```sh
+   ```sh:no-line-numbers
    Description is a single-sentence explanation of what your extension does.
    Examples are: “Make windows visible on click”, “Block advertisement popups”, “Animate windows shrinking on minimize”
-   Description: An extension serving as an example
+   Description: An example extension
    ```
 
 3. **Choose a UUID for your extension:**
 
-   ```sh
+   ```sh:no-line-numbers
    UUID is a globally-unique identifier for your extension.
    This should be in the format of an email address (clicktofocus@janedoe.example.com)
    UUID: example@gjs.guide
@@ -51,7 +51,7 @@ $ gnome-extensions create --interactive
 
 4. **Choose the starting template:**
 
-   ```sh
+   ```sh:no-line-numbers
    Choose one of the available templates:
    1) Plain       –  An empty extension
    2) Indicator   –  Add an icon to the top bar
@@ -60,7 +60,7 @@ $ gnome-extensions create --interactive
 
 The whole process looks like this on the command line:
 
-```sh
+```sh:no-line-numbers
 $ gnome-extensions create --interactive
 Name should be a very short (ideally descriptive) string.
 Examples are: “Click To Focus”, “Adblock”, “Shell Window Shrinker”
@@ -85,92 +85,96 @@ in an editor.
 
 ## Manual Creation
 
-Start by creating an extension directory, then open the two required files in
-`gedit` or another editor:
+::: tip
+The directory name of the extension **must** match the UUID of the extension.
+:::
 
-```sh
+Start by creating an extension directory, and the two required files:
+
+```sh:no-line-numbers
 $ mkdir -p ~/.local/share/gnome-shell/extensions/example@gjs.guide
 $ cd ~/.local/share/gnome-shell/extensions/example@gjs.guide
-$ gedit extension.js metadata.json &
+$ touch extension.js metadata.json
 ```
 
-Populate `extension.js` and `metadata.json` with the basic requirements,
-remembering that `uuid` MUST match the directory name of your extension:
+Open `extension.js` and `metadata.json` with an IDE like [GNOME Builder], or a
+simple editor like [GNOME Text Editor], then populate them with the minimum
+requirements.
+
+[GNOME Builder]: https://flathub.org/apps/org.gnome.Builder
+[GNOME Text Editor]: https://flathub.org/apps/org.gnome.TextEditor
 
 ### `metadata.json`
 
-@[code json](@src/extensions/overview/anatomy/metadataRequired.json)
+@[code json](@src/extensions/development/creating/metadata.json)
 
 ### `extension.js`
 
-Notice that in the example below, we are using three top-level functions instead
-of class like in the example above.
-
-@[code js](@src/extensions/overview/anatomy/extension.js)
-
-## Enabling the Extension
-
-Depending on whether you are running a Wayland session or an X11 session, we
-will prepare a simple debugging environment. For more information about
-debugging GNOME Shell extensions, see the [Debugging](debugging.html) page.
-
-For either session type, start by opening a new terminal, such as GNOME Terminal
-or GNOME Console.
-
-- **Wayland Sessions**
-
-    Execute the following command, which will start a nested instance of GNOME
-    Shell:
-
-    ```sh
-    dbus-run-session -- gnome-shell --nested --wayland
-    ```
-    
-    Once the new process start, any output from the nested session will be
-    printed in the same terminal.
-
-- **X11 Sessions**
-
-    Start by executing the following command, which will monitor the output of
-    GNOME Shell:
-
-    ```sh
-    $ journalctl -f -o cat /usr/bin/gnome-shell
-    ```
-    
-    Then press `Alt`+`F2` to open the *Run a Command* dialog, then run the
-    built-in command `restart` to have GNOME Shell load your extension.
-
-Now that you're prepared to debug any problems with your extension, use the
-`gnome-extensions` tool to enable your extension by running the following command:
-
-```sh
-$ gnome-extensions enable example@gjs.guide
-```
-
-In case of Wayland, execute the above command in a terminal started from within
-the nested Gnome Shell instance. The extension will not be visible in a shell
-started from your host session, unless you log out and log in first.
-
-After this is done you should see something like the following in the log:
-
-```sh
-GNOME Shell started at Sat Aug 22 2020 07:14:35 GMT-0800 (PST)
-initializing Example Extension version 1
-enabling Example Extension version 1
-```
-
-Note that there might be lots of other logs from Gnome Shell as well, and the
-messages from your extension might be buried within them.
-
-## A Working Extension
-
-As a simple example, let's add a panel button to show what a working extension
-might look like:
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-extension] for previous versions.
+:::
 
 @[code js](@src/extensions/development/creating/extension.js)
 
-Now, save the `extension.js` file and reload the extension, by repeating the
-steps in the [Enabling the Extension](#enabling-the-extension) section.
+[legacy-extension]: ../upgrading/legacy-documentation.md#extension
 
-You should see a new button in the panel.
+## Testing the Extension
+
+::: tip
+For detailed information about loading and debugging GNOME Shell extensions,
+see the [Debugging](debugging.html) page.
+:::
+
+Depending on whether you are running a Wayland session or an X11 session, we
+will prepare a simple debugging environment. For either session type, start by
+opening a new terminal, such as GNOME Terminal or GNOME Console.
+
+Note that GNOME Shell will log many messages unrelated to your extension, and
+[proper logging](debugging.md#logging) will help when developing your extension.
+
+### Wayland Sessions
+
+Wayland sessions support running GNOME Shell in window, so an extension can be
+tested without disrupting the current session.
+
+1. **Start a nested GNOME Shell session**
+
+    ```sh:no-line-numbers
+    $ dbus-run-session -- gnome-shell --nested --wayland
+    ```
+
+2. **Open a terminal *inside* the new session and enable the extension**
+
+    ```sh:no-line-numbers
+    $ gnome-extensions enable example@gjs.guide
+    ```
+
+### X11 Sessions
+
+X11 does not support running nested sessions, so we will enable the extension
+and then restart GNOME Shell to reload extensions.
+
+1. **Enable the extension**
+
+    ```sh:no-line-numbers
+    $ gnome-extensions enable example@gjs.guide
+    ```
+
+2. **Monitor the output of GNOME Shell**
+
+    ```sh:no-line-numbers
+    $ journalctl -f -o cat /usr/bin/gnome-shell
+    ```
+
+3. **Press <kbd>Alt</kbd>+<kbd>F2</kbd> and run the built-in `restart` command**
+
+    <img :src="$withBase('/assets/img/gnome-shell-run-dialog.png')" />
+
+## Next Steps
+
+Now that your extension is enabled and you have a basic development environment,
+you can make changes to the source code and repeat the process to test them.
+
+Next you can prepare your extension for [Translation](translations.md) into
+other languages, making it available to more users and potential contributors.

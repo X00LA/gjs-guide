@@ -88,13 +88,13 @@ the old shell versions and only use `45` in `shell-version`.
 The good news is that [e.g.o][ego] supports multi versioning. So you can still
 send multiple packages with different shell versions.
 
-## extension.js
+## `extension.js`
 
 `extension.js` **MUST** export a default class containing `enable()` and `disable()` methods:
 
 @[code js](@src/extensions/upgrading/gnome-shell-45/simpleExtension.js)
 
-## extensionUtils
+## `extensionUtils`
 
 `extensionUtils` no longer contains helper functions extensions usually use.
 Instead, you can use `Extension` and `ExtensionBase` properties and methods.
@@ -117,7 +117,7 @@ The properties and methods you can use:
 | `dir` | `Gio.File` | Extension directory |
 | `path` | `string` | Extension path |
 
-## prefs.js
+## `prefs.js`
 
 If your extension is using `prefs.js`, you should export a default class
 extending `ExtensionPreferences` from the `prefs` module with
@@ -130,7 +130,7 @@ translation functions.
 
 @[code js](@src/extensions/upgrading/gnome-shell-45/prefs.js)
 
-## misc.animationUtils
+## `misc.animationUtils`
 
 [misc.animationUtils][animation-utils] is a new module in GNOME Shell 45
 that offers some animation convenience tools.
@@ -138,7 +138,7 @@ that offers some animation convenience tools.
 For example, `wiggle()` can animate an actor (ie. `St.Entry`) in X axis or
 `adjustAnimationTime()` can change the animation time.
 
-## BackgroundAppMenuItem
+## `BackgroundAppMenuItem`
 
 `BackgroundAppMenuItem` is using spinner animation that can start spinning
 on quitting the app.
@@ -148,7 +148,7 @@ on quitting the app.
 | Created In  | `/ui/status/backgroundApps.js/BackgroundAppMenuItem._init()` |
 | Style Class | `.spinner`                                                   |
 
-## Backlight
+## `Backlight`
 
 [ui.status.backlight][backlight] is a new section in quick settings
 that allows you to control the keyboard backlight.
@@ -159,7 +159,7 @@ that allows you to control the keyboard backlight.
 | Created In     | `/ui/main.js/panel.QuickSettings._init()`               |
 | Style Class    | `.keyboard-brightness-item`                             |
 
-## Camera
+## `Camera`
 
 [ui.status.camera][camera] is a new indicator to show the camera device is in use.
 
@@ -169,42 +169,42 @@ that allows you to control the keyboard backlight.
 | Created In     | `/ui/main.js/panel.QuickSettings._init()`            |
 | Style Class    | `.privacy-indicator`                                 |
 
-## DND
+## `DND`
 
 `addClickAction()` is a new method for [draggable][draggable] that allows you to add
 [click action][click-action] to your draggable actor.
 
-## Math.clamp
+## `Math.clamp`
 
 GNOME Shell 45 is offering [Math.clamp()][clamp] function and you can clamp numbers
 between a min and a max. This is only available in `extension.js`, not `prefs.js`.
 
-## MprisPlayer.app
+## `MprisPlayer.app`
 
 There is a new `app` property in `MprisPlayer` that gives you
 [Shell.App][shell-app] or `null`. It can be used to get the current player app.
 
-## searchController
+## `searchController`
 
 You can now get the `searchController` instance by
 `ui.main.overview.searchController`.
 
-## SearchController Provider
+## `SearchController` Provider
 
 `SearchController` now offers `addProvider()` and `removeProvider()` so you can
 add and remove the search provider object easier.
 
-## Panel.toggleQuickSettings
+## `Panel.toggleQuickSettings`
 
 GNOME Shell 45 added `toggleQuickSettings()` to the panel. You can toggle
 quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 
-## Panel.toggleAppMenu
+## `Panel.toggleAppMenu`
 
 GNOME Shell 45 removed `Panel.toggleAppMenu()` since the keyboard shortcut
 for app menu has been removed.
 
-## Clutter.Event.button
+## `Clutter.Event.button`
 
 If you are using `Clutter.Event.button` in your code you should use
 `Clutter.Event.get_button()` instead.

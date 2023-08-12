@@ -9,39 +9,58 @@ title: Port Extensions to GNOME Shell 45
 GNOME Shell 45 moved to ESM (ECMAScript modules). That means you **MUST** use
 the standard `import` instead of using old `imports`.
 
-For example:
+For example, you can see the difference between the old way and the new ESM way:
 
-```js
-// const GLib = imports.gi.GLib;
-import GLib from 'gi://GLib';
-```
+-
+    ```js
+    const GLib = imports.gi.GLib;
+    ```
 
-```js
-// imports.gi.versions.Soup = '3.0';
-// const Soup = imports.gi.Soup;
-import Soup from 'gi://Soup?version=3.0';
-```
+    ```js
+    import GLib from 'gi://GLib';
+    ```
+-
+    ```js
+    imports.gi.versions.Soup = '3.0';
+    const Soup = imports.gi.Soup;
+    ```
 
-```js
-// const Main = imports.ui.main;
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-```
+    ```js
+    import Soup from 'gi://Soup?version=3.0';
+    ```
+-
+    ```js
+    const Main = imports.ui.main;
+    ```
 
-```js
-// const {panel, wm} = imports.ui.main;
-import {panel, wm} from 'resource:///org/gnome/shell/ui/main.js';
-```
+    ```js
+    import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+    ```
+-
+    ```js
+    const {panel, wm} = imports.ui.main;
+    ```
 
-```js
-// const Util = imports.misc.util;
-import * as Util from 'resource:///org/gnome/shell/misc/util.js';
-```
+    ```js
+    import {panel, wm} from 'resource:///org/gnome/shell/ui/main.js';
+    ```
+-
+    ```js
+    const Util = imports.misc.util;
+    ```
 
-```js
-// const Me = imports.misc.extensionUtils.getCurrentExtension();
-// const MyModule = Me.imports.MyModule;
-import * as MyModule from './MyModule.js';
-```
+    ```js
+    import * as Util from 'resource:///org/gnome/shell/misc/util.js';
+    ```
+-
+    ```js
+    const Me = imports.misc.extensionUtils.getCurrentExtension();
+    const MyModule = Me.imports.MyModule;
+    ```
+
+    ```js
+    import * as MyModule from './MyModule.js';
+    ```
 
 The GNOME Shell resource path in `prefs.js` is a little bit different from
 `extension.js`.

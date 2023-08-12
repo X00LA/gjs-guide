@@ -124,31 +124,31 @@ For example, `wiggle()` can animate an actor (ie. `St.Entry`) in X axis or
 `BackgroundAppMenuItem` is using spinner animation that can start spinning
 on quitting the app.
 
-| Type        | Where                                                    |
-| ----------- | -------------------------------------------------------- |
-| Created In  | `ui.status.backgroundApps.BackgroundAppMenuItem._init()` |
-| Style Class | `.spinner`                                               |
+| Type        | Where                                                        |
+| ----------- | ------------------------------------------------------------ |
+| Created In  | `/ui/status/backgroundApps.js/BackgroundAppMenuItem._init()` |
+| Style Class | `.spinner`                                                   |
 
 ## Backlight
 
 [ui.status.backlight][backlight] is a new section in quick settings
 that allows you to control the keyboard backlight.
 
-| Type           | Where                                               |
-| -------------- | --------------------------------------------------- |
-| Direct Access  | `ui.main.panel.statusArea.quickSettings._backlight` |
-| Created In     | `ui.panel.QuickSettings._init()`                    |
-| Style Class    | `.keyboard-brightness-item`                         |
+| Type           | Where                                                   |
+| -------------- | ------------------------------------------------------- |
+| Direct Access  | `/ui/main.js/panel.statusArea.quickSettings._backlight` |
+| Created In     | `/ui/main.js/panel.QuickSettings._init()`               |
+| Style Class    | `.keyboard-brightness-item`                             |
 
 ## Camera
 
 [ui.status.camera][camera] is a new indicator to show the camera device is in use.
 
-| Type           | Where                                            |
-| -------------- | ------------------------------------------------ |
-| Direct Access  | `ui.main.panel.statusArea.quickSettings._camera` |
-| Created In     | `ui.panel.QuickSettings._init()`                 |
-| Style Class    | `.privacy-indicator`                             |
+| Type           | Where                                                |
+| -------------- | ---------------------------------------------------- |
+| Direct Access  | `/ui/main.js/panel.statusArea.quickSettings._camera` |
+| Created In     | `/ui/main.js/panel.QuickSettings._init()`            |
+| Style Class    | `.privacy-indicator`                                 |
 
 ## DND
 

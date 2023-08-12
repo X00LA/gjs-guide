@@ -60,7 +60,7 @@ and in `prefs.js` (please note the path is case sensitive):
 import * as Config from 'resource:///org/gnome/Shell/Extensions/js/misc/config.js';
 ```
 
-### shell-version
+### `shell-version`
 
 Since ESM files contain `import` and `export` keywords, your extension modules
 won't be compatible with older GNOME Shell versions. So you should remove

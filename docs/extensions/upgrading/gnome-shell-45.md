@@ -71,7 +71,7 @@ send multiple packages with different shell versions.
 
 ## extension.js
 
-`extension.js` should export a default class with `enable` and `disable` methods:
+`extension.js` **MUST** export a default class containing `enable()` and `disable()` methods:
 
 @[code js](@src/extensions/upgrading/simpleExtension45.js)
 

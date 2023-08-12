@@ -73,7 +73,7 @@ send multiple packages with different shell versions.
 
 `extension.js` **MUST** export a default class containing `enable()` and `disable()` methods:
 
-@[code js](@src/extensions/upgrading/simpleExtension45.js)
+@[code js](@src/extensions/upgrading/gnome-shell-45/simpleExtension.js)
 
 ## extensionUtils
 
@@ -83,9 +83,9 @@ Instead, you can use `Extension` and `ExtensionBase` properties and methods.
 Also `extension` module is offering translation functions (`gettext`, `ngettext`
 and `pgettext`).
 
-For example, here we use `getSettings` and `gettext`:
+For example, here we use `getSettings()` and `gettext()`:
 
-@[code js](@src/extensions/upgrading/extension45.js)
+@[code js](@src/extensions/upgrading/gnome-shell-45/extension.js)
 
 The properties and methods you can use:
 
@@ -109,7 +109,7 @@ All `ExtensionBase`'s properties and methods mentioned before can be used here.
 Just like the `extension` module, the `prefs` module is also offering
 translation functions.
 
-@[code js](@src/extensions/upgrading/prefs45.js)
+@[code js](@src/extensions/upgrading/gnome-shell-45/prefs.js)
 
 ## misc.animationUtils
 

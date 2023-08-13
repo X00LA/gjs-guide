@@ -176,5 +176,5 @@ and then restart GNOME Shell to reload extensions.
 Now that your extension is enabled and you have a basic development environment,
 you can make changes to the source code and repeat the process to test them.
 
-Next you can prepare your extension for [Translation](translations.md) into
+Next, you can prepare your extension for [Translation](translations.md) into
 other languages, making it available to more users and potential contributors.

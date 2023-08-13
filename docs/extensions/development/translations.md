@@ -1,167 +1,142 @@
 ---
 title: Translations
 ---
+
 # Translations
 
-[Gettext][gettext] is a localization framework for writing multi-lingual applications that can also be used in GNOME Shell extensions.
+Preparing your extension for translation into other languages makes it available
+to more users, and potentially more contributors. Inviting others to submit
+translations is a great way to get people involved in your project.
 
-Preparing your extension for Gettext allows your users to contribute localized translations. More information and guides to translating can be found on the [GNOME Translation Project](https://wiki.gnome.org/TranslationProject) wiki.
+[Gettext] is a localization framework for writing multi-lingual applications
+that is also used by GNOME Shell extensions.
 
-- [Preparing an Extension](#preparing-an-extension)
-- [Initializing Translations](#initializing-translations)
-- [Marking Strings for Translation](#marking-strings-for-translation)
-- [Packing an Extension with Translations](#packing-an-extension-with-translations)
-  
-  
+[Gettext]: https://www.gnu.org/software/gettext/
+
+#### See Also
+
+* [GNOME Translation Project](https://wiki.gnome.org/TranslationProject)
+* [GNOME Developer Documentation](https://developer.gnome.org/documentation/guidelines/localization.html)
+
 ## Preparing an Extension
 
-Start by creating a `po` directory for the translation template and translated languages:
+### Initializing Translations
 
-```sh
-$ cd ~/.local/share/gnome-shell/extensions
-$ mkdir example@shell.gnome.org/po
-```
+The recommended method for initializing translations is by defining the
+[`gettext-domain`] key in `metadata.json`. This allows GNOME Shell to
+automatically initialize translations when your extension is loaded.
 
-## Initializing Translations
+@[code json{7}](@src/extensions/development/translations/metadata.json)
 
-Your extension must be configured to initialize translations when it's loaded. This only has to be done once, so the `init()` function in `extension.js` (and `prefs.js`) is the perfect place to do this:
+Otherwise, you should call `ExtensionBase.prototype.initTranslations()` in the
+`constructor()` of your `Extension` and `ExtensionPreferences` subclasses.
 
-```js
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
+::: details <code>initTranslations()</code> in <code>extension.js</code>
+@[code js{8}](@src/extensions/development/translations/initTranslationsExtension.js)
+:::
 
-function init() {
-    // ExtensionUtils has a convenient function for doing this
-    ExtensionUtils.initTranslations(Me.metadata.uuid);
-    
-    return new Extension();
-}
-```
+::: details <code>initTranslations()</code> in <code>prefs.js</code>
+@[code js{10}](@src/extensions/development/translations/initTranslationsPreferences.js)
+:::
 
-## Marking Strings for Translation
+[`gettext-domain`]: ../overview/anatomy.md#gettext-domain
 
-You also need to tell Gettext what strings need to be translated. Gettext functions retrieve the translation during run-time, but also mark strings as translatable for the scanner.
+### Marking Strings for Translation
+
+::: tip
+The `format()` function (see [`printf`]) is available for all strings, but
+should only be used with `ngettext()`. In all other cases you should use
+JavaScript's [Template Literals].
+:::
+
+There are three Gettext functions used by extensions. These functions are used
+during run-time to retrieve the translation for string, but also identify
+strings for the `xgettext` scanner.
 
 * **`gettext()`**
 
-  This function is the most commonly used function, and is passed a single string.
+  This function is the most commonly used function, and is passed a single
+  string. It is usually aliased to `_()`.
 
 * **`ngettext()`**
 
-  This function is the other function you are likely to use, and is meant for strings that may or may not be plural like *"1 Apple"* and *"2 Apples"*.
+  This function is meant for strings that may or may not be plural like
+  *"1 Apple"* and *"2 Apples"*. This is important, because different languages
+  handle plural forms in unique ways.
 
-  The `format()` function (see [`printf`][printf]) is available for all strings, but should only be used with `ngettext()`. In all other cases you should use JavaScript's [Template Literals][template-literals].
+* **`pgettext()`**
 
-```js
-const Gettext = imports.gettext;
-const St = imports.gi.St;
+  This function is used when the translator may require context for the string.
+  For example, irregular verbs like *"Read"* in English, or two elements like a
+  window title and a button which use the same word (e.g. *"Restart"*).
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
-const Main = imports.ui.main;
-const PanelMenu = imports.ui.panelMenu;
+The translation functions are imported from the same module as the `Extension`
+base class, and `gettext()` can be aliased to `_()` at the same time.
 
+@[code js{3,23-36}](@src/extensions/development/translations/extension.js)
 
-// This creates an object with functions for marking strings as translatable.
-// You must pass the same domain as `ExtensionUtils.initTranslations()`.
-const Domain = Gettext.domain(Me.metadata.uuid);
+[`printf`]: https://wikipedia.org/wiki/Printf_format_string
+[Template Literals]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Template_literals
 
-// These are the two most commonly used Gettext functions. The `gettext()`
-// function is often aliased as `_()`
-const _ = Domain.gettext;
-const ngettext = Domain.ngettext;
+## Preparing Translations
 
+Your extension will provide a template file (e.g. `example@gjs.guide.pot`) that
+contains a list of all the translatable strings in your project. Translators
+will use this template to create a translation file (e.g. `fr.po` for French).
 
-class Extension {
-    constructor() {
-        this._indicator = null;
-        this._count = 0;
-    }
-    
-    _showNotification() {
-        this._count += 1;
-        
-        // A regular translatable string is marked with the `_()` function
-        let title = _('A Notification');
-        
-        // A "countable" string is marked with the `ngettext()` function
-        let body = ngettext(
-            'You have been notified %d time',
-            'You have been notified %d times',
-            this._count
-        ).format(this._count);
-        
-        Main.notify(title, body);
-    }
-    
-    enable() {
-        let indicatorName = `${Me.metadata.name} Indicator`;
-        
-        // Create a panel button
-        this._indicator = new PanelMenu.Button(0.0, indicatorName, false);
-        
-        // Add an icon
-        let icon = new St.Icon({
-            icon_name: 'face-laugh-symbolic',
-            style_class: 'system-status-icon'
-        });
-        this._indicator.add_child(icon);
-        
-        // Add a menu item that shows a notification.
-        this._indicator.menu.addAction(
-            _('Show Notification'),
-            this._showNotification.bind(this)
-        );
+Start by creating a `po/` subdirectory to hold the translation source files:
 
-        // Add the indicator to the panel
-        Main.panel.addToStatusArea(indicatorName, this._indicator);
-    }
-    
-    disable() {
-        log(`disabling ${Me.metadata.name}`);
-
-        this._indicator.destroy();
-        this._indicator = null;
-    }
-}
-
-
-function init() {
-    log(`initializing ${Me.metadata.name}`);
-    
-    // ExtensionUtils has a convenient function for doing this
-    ExtensionUtils.initTranslations(Me.metadata.uuid);
-    
-    return new Extension();
-}
+```sh:no-line-numbers
+$ mdkir -p ~/.local/share/gnome-shell/extensions/example@gjs.guide/po
 ```
 
+### Scanning for Translatable Strings
 
-## Scanning for Translatable Strings
+::: tip
+Whenever translatable strings are added or removed from a project, you must
+regenerate the POT file.
+:::
 
-Gettext uses a POT file (portable object template) to store a list of all the translatable strings. You can generate the POT file by scanning your extension's source code with `xgettext`:
+Gettext uses a POT file (portable object template) to store a list of all the
+translatable strings. You can generate the POT file by scanning your extension's
+source code with `xgettext`:
 
-```sh
-$ cd ~/.local/share/gnome-shell/extensions/example@shell.gnome.org
-$ xgettext --from-code=UTF-8 --output=po/example.pot *.js
+```sh:no-line-numbers
+$ cd ~/.local/share/gnome-shell/extensions/example@gjs.guide
+$ xgettext --from-code=UTF-8 --output=po/example@gjs.guide.pot *.js
 ```
 
-Translators can use the `.pot` file to create a `.po` file translated for their language with a program like [Gtranslator][gtranslator] or [POEdit][poedit].
+::: details Generated <code>example@gjs.guide.pot</code>
+@[code sh](@src/extensions/development/translations/po/example@gjs.guide.pot)
+:::
 
-## Packing an Extension with Translations
+Translators can use the `.pot` file to create a `.po` file translated for their
+language with a program like [Gtranslator] or [POEdit].
 
-Using the `gnome-extensions` tool makes it easy to compile and include the translations with your extension. Simply pass the relative directory `po` to the `--podir` option when packing your extension:
+[Gtranslator]: https://flathub.org/apps/details/org.gnome.Gtranslator
+[POEdit]: https://flathub.org/apps/details/net.poedit.Poedit
 
-```sh
-$ gnome-extensions pack --podir=po example@shell.gnome.org
+### Compiling Translations
+
+Using the `gnome-extensions` tool makes it easy to compile and include the
+translations with your extension. Simply pass the relative directory `po` to
+the `--podir` option when packing your extension:
+
+```sh:no-line-numbers
+$ gnome-extensions pack --podir=po example@gjs.guide
 ```
 
-
-[gettext]: https://en.wikipedia.org/wiki/Gettext
 [format-module]: https://gitlab.gnome.org/GNOME/gjs/blob/master/doc/Modules.md#format
-[printf]: https://wikipedia.org/wiki/Printf_format_string
-[template-literals]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Template_literals
 
-[gtranslator]: https://flathub.org/apps/details/org.gnome.Gtranslator
-[poedit]: https://flathub.org/apps/details/net.poedit.Poedit
+## Next Steps
 
+While developing the user interface, keep in mind that your extension may now be
+used in a language written from left-to-right or right-to-left. You may also
+want to consider registering your project with a translation service like
+[Weblate] or [Crowdin].
+
+Next you can create [Preferences](preferences.md) for your extension, allowing
+users to configure the appearance and behavior of the extension.
+
+[Weblate]: https://weblate.org
+[Crowdin]: https://crowdin.com

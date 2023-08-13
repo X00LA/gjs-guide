@@ -28,6 +28,8 @@ eslint:
     reports:
       junit: ${LINT_LOG}
     when: always
+  rules:
+    - when: always
 
 
 build:

@@ -133,10 +133,10 @@ const development = {
 
     children: [
         '/extensions/development/creating.md',
+        '/extensions/development/translations.md',
+        '/extensions/development/preferences.md',
         '/extensions/development/accessibility.md',
         '/extensions/development/debugging.md',
-        '/extensions/development/preferences.md',
-        '/extensions/development/translations.md',
         '/extensions/development/targeting-older-gnome.md',
     ],
 }
@@ -165,6 +165,7 @@ const topics = {
     collapsible: true,
 
     children: [
+        '/extensions/topics/extension.md',
         '/extensions/topics/extension-utils.md',
         '/extensions/topics/dialogs.md',
         '/extensions/topics/notifications.md',
@@ -189,6 +190,7 @@ const upgrading = {
         '/extensions/upgrading/gnome-shell-43.md',
         '/extensions/upgrading/gnome-shell-42.md',
         '/extensions/upgrading/gnome-shell-40.md',
+        '/extensions/upgrading/legacy-documentation.md',
     ],
 }
 

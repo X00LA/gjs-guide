@@ -4,6 +4,11 @@ title: ExtensionUtils
 
 # ExtensionUtils
 
+::: tip
+This documentation is for GNOME Shell 44 and earlier. See
+[Extension (ESModule)](extension.html) for GNOME Shell 45 and later.
+:::
+
 The [`ExtensionUtils`][misc-extensionutils] module contains convenience
 functions for GNOME Shell extensions, used to get metadata about the current
 extension and utilities for Gettext translations and GSettings.

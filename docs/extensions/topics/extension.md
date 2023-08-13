@@ -85,7 +85,7 @@ for Gettext functions, that return translations for the current extension.
        extension's directory
     * `str` (`String`) — The string to translate
     * Returns (`String`) — The translated string
-* `ngettext(str, strPlural, n)` — Translate `str` and choose plural form
+* `ngettext(str, strPlural, n)` — Translate `str` and choose the plural form
     * `str` (`String`) — The string to translate
     * `strPlural` (`String`) — The plural form of the string
     * `n` (`Number`) — The quantity for which translation is needed
@@ -132,7 +132,7 @@ argument must be passed to the parent class.
        extension's directory
     * `str` (`String`) — The string to translate
     * Returns (`String`) — The translated string
-* `ngettext(str, strPlural, n)` — Translate `str` and choose plural form
+* `ngettext(str, strPlural, n)` — Translate `str` and choose the plural form
     * `str` (`String`) — The string to translate
     * `strPlural` (`String`) — The plural form of the string
     * `n` (`Number`) — The quantity for which translation is needed

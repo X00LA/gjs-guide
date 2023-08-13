@@ -89,7 +89,7 @@ can be stored with GSettings.
 GSettings is supported by a backend, which allows different processes to share
 read-write access to the same settings values. This means that while
 `extension.js` is reading and applying settings, `prefs.js` can be reading and
-modify them.
+modifying them.
 
 Usually this is a one-way relationship, but it is possible to change settings
 from `extension.js` as well, if necessary.

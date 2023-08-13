@@ -1,5 +1,3 @@
-imports.gi.versions.Gdk = '3.0';
-imports.gi.versions.Gtk = '3.0';
 const {Gtk} = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;

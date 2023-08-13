@@ -1,12 +1,12 @@
 {
     "uuid": "example@gjs.guide",
     "name": "Example Extension",
-    "description": "This is an example extension.",
-    "shell-version": [ "3.38", "40" ],
-    "url": "https://gitlab.gnome.org/ewlsh/gjs-guide",
+    "description": "An example extension",
+    "shell-version": [ "3.38", "45" ],
+    "url": "https://gjs.guide/extensions",
     "gettext-domain": "example@gjs.guide",
-    "session-modes": ["user", "unlock-dialog"],
     "settings-schema": "org.gnome.shell.extensions.example",
+    "session-modes": ["user", "unlock-dialog"],
     "donations": {
         "github": "john_doe",
         "custom": ["https://example.com/1/", "https://example.com/2/"]

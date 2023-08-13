@@ -107,6 +107,8 @@ How to work with session modes in GNOME Shell
 
 ## Upgrading
 
+### Porting Guides
+
 How to upgrade extensions across Shell versions
 
 - [GNOME Shell 45](upgrading/gnome-shell-45.md)
@@ -114,6 +116,10 @@ How to upgrade extensions across Shell versions
 - [GNOME Shell 43](upgrading/gnome-shell-43.md)
 - [GNOME Shell 42](upgrading/gnome-shell-42.md)
 - [GNOME Shell 40](upgrading/gnome-shell-40.md)
+
+### [Legacy Documentation](upgrading/legacy-documentation.md)
+
+Archived documentation and examples
 
 ## Review Guidelines
 

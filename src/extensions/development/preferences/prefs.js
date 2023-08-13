@@ -1,41 +1,34 @@
-const {Adw, Gio, Gtk} = imports.gi;
+import Gio from 'gi://Gio';
+import Adw from 'gi://Adw';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
-
-const _ = ExtensionUtils.gettext;
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 
-function init() {
-    ExtensionUtils.initTranslations();
-}
+export default class ExamplePreferences extends ExtensionPreferences {
+    fillPreferencesWindow(window) {
+        // Create a preferences page, with a single group
+        const page = new Adw.PreferencesPage({
+            title: _('General'),
+            icon_name: 'dialog-information-symbolic',
+        });
+        window.add(page);
 
-function fillPreferencesWindow(window) {
-    const settings = ExtensionUtils.getSettings();
+        const group = new Adw.PreferencesGroup({
+            title: _('Appearance'),
+            description: _('Configure the appearance of the extension'),
+        });
+        page.add(group);
 
-    // Create a preferences page, with a single group
-    const page = new Adw.PreferencesPage();
-    window.add(page);
+        // Create a new preferences row
+        const row = new Adw.SwitchRow({
+            title: _('Show Indicator'),
+            subtitle: _('Whether to show the panel indicator'),
+        });
+        group.add(row);
 
-    const group = new Adw.PreferencesGroup();
-    page.add(group);
-
-    // Create a new preferences row
-    const row = new Adw.ActionRow({title: _('Show Extension Indicator')});
-    group.add(row);
-
-    // Create a switch and bind its value to the `show-indicator` key
-    const toggle = new Gtk.Switch({
-        active: settings.get_boolean('show-indicator'),
-        valign: Gtk.Align.CENTER,
-    });
-    settings.bind('show-indicator', toggle, 'active',
-        Gio.SettingsBindFlags.DEFAULT);
-
-    // Add the switch to the row
-    row.add_suffix(toggle);
-    row.activatable_widget = toggle;
-
-    // Make sure the window doesn't outlive the settings object
-    window._settings = settings;
+        // Create a settings object and bind the row to the `show-indicator` key
+        window._settings = this.getSettings();
+        window._settings.bind('show-indicator', row, 'active',
+            Gio.SettingsBindFlags.DEFAULT);
+    }
 }

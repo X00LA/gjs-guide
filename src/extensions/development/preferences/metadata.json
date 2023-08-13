@@ -1,8 +1,9 @@
 {
     "uuid": "example@gjs.guide",
     "name": "Example Extension",
-    "description": "This is an example extension.",
-    "shell-version": [ "3.38", "40" ],
-    "url": "https://gitlab.gnome.org/ewlsh/gjs-guide",
+    "description": "An example extension with preferences",
+    "shell-version": [ "45" ],
+    "url": "https://gjs.guide/extensions",
+    "gettext-domain": "example@gjs.guide",
     "settings-schema": "org.gnome.shell.extensions.example"
 }

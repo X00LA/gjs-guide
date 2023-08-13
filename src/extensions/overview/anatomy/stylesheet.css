@@ -13,7 +13,7 @@ StLabel.example-style {
     color: blue;
 }
 
-/* This will change the color of your StLabel subclass with the custom CssName */
+/* This will change the color of your StLabel subclass with the custom GTypeName */
 ExampleLabel {
     color: yellow;
 }

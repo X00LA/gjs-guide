@@ -10,8 +10,8 @@ documentation on how to create and develop your first extension, see the
 ## Extension ZIP
 
 Whether you're downloading from a repository (e.g. GitHub, GitLab) or installing
-from the [GNOME Extensions Website][ego], extensions are distributed as Zip
-files with only two required files: `metadata.json` and `extension.js`.
+from the [GNOME Extensions Website], extensions are distributed as Zip files
+with only two required files: `metadata.json` and `extension.js`.
 
 Once unpacked and installed, the extension will be in one of two places:
 
@@ -123,9 +123,8 @@ a valid URL.
 
 #### `gettext-domain`
 
-This field is a Gettext translation domain, used by the
-`ExtensionUtils.initTranslations()` convenience method to create an object with
-methods for marking and retrieving string translations in an extension.
+This field is a Gettext translation domain, used by GNOME Shell to
+automatically initialize translations when an extension is loaded.
 
 The domain should be unique to your extension and the easiest choice is to use
 the UUID from your extension, such as `example@gjs.guide`.
@@ -135,9 +134,9 @@ Use of this field is optional and documented in the
 
 #### `settings-schema`
 
-This field is a [`Gio.SettingsSchema`][gsettingsschema] ID, used by the
-`ExtensionUtils.getSettings()` convenience method to create a
-[`Gio.Settings`][gsettings] object for an extension.
+This field is a [`Gio.SettingsSchema`] ID, used by `Extension.getSettings()`
+and `ExtensionPreferences.getSettings()` methods to create a [`Gio.Settings`]
+object for an extension.
 
 By convention, the schema ID for extensions all start with the string
 `org.gnome.shell.extensions` with the extension ID as a unique identifier, such
@@ -145,9 +144,6 @@ as `org.gnome.shell.extensions.example`.
 
 Use of this field is optional and documented in the
 [Preferences](../development/preferences.html) page.
-
-[gsettings]: https://gjs-docs.gnome.org/gio20/gio.settings
-[gsettingsschema]: https://gjs-docs.gnome.org/gio20/gio.settingsschema
 
 #### `session-modes`
 
@@ -195,12 +191,12 @@ release versions with this.
 
 This field is an object including donation links with these possible keys:
 
-- buymeacoffee
-- custom
-- github
-- kofi
-- patreon
-- paypal
+- `buymeacoffee`
+- `custom`
+- `github`
+- `kofi`
+- `patreon`
+- `paypal`
 
 Value of each element can be string or array of strings (maximum array
 length is 3).
@@ -211,55 +207,36 @@ the user handle (for example, `"paypal": "john_doe"` points to the
 
 ## `extension.js` (Required)
 
-`extension.js` is a required file of every extension. It is the core of your
-extension and contains the function hooks `init()`, `enable()` and `disable()`
-used by GNOME Shell to load, enable and disable your extension.
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-extension] for previous versions.
+:::
 
-There are two ways `extension.js` can be implemented. The first requires a
-top-level `init()` function that returns an object with with `enable()` and
-`disable()` methods.
+`extension.js` is a required file of every extension. It must export a subclass
+of the base `Extension` and implement the `enable()` and `disable()` methods. If
+your subclass overrides the `constructor()` method, it must also call `super()`
+and pass the `metadata` argument to the parent class.
 
 @[code js](@src/extensions/overview/anatomy/extension.js)
 
-The second approach requires `init()`, `enable()` and `disable()` as top-level
-functions. You are welcome use whichever pattern best suits you.
-
-@[code js](@src/extensions/overview/anatomy/extensionModule.js)
+[legacy-extension]: ../upgrading/legacy-documentation.md#extension
 
 ### Extension Meta Object
 
-::: warning
-Some properties may only be available in some versions of GNOME Shell, while
-others may not be meant for extension authors to use. All properties should be
-considered read-only.
-:::
-
 An object describing the extension and various properties is available for
-extensions to use. This is passed to the `init()` function when an extension is
-loaded and can be retrieved by calling `ExtensionUtils.getCurrentExtension()`.
+extensions to use. This is passed to the extension `constructor()` when an
+extension is loaded and available as a property afterwards.
 
-```js
-/**
- * @typedef ExtensionMeta
- * @type {object}
- * @property {object} metadata - the metadata.json file, parsed as JSON
- * @property {string} uuid - the extension UUID
- * @property {number} type - the extension type; `1` for system, `2` for user
- * @property {Gio.File} dir - the extension directory
- * @property {string} path - the extension directory path
- * @property {string} error - an error message or an empty string if no error
- * @property {boolean} hasPrefs - whether the extension has a preferences dialog
- * @property {boolean} hasUpdate - whether the extension has a pending update
- * @property {boolean} canChange - whether the extension can be enabled/disabled
- * @property {string[]} sessionModes - a list of supported session modes
- */
-```
+@[code js](@src/extensions/overview/anatomy/extensionMeta.js)
+
+In addition to the properties above, the object will have any other members of
+the `metadata.json` file for the extension.
 
 ## `prefs.js`
 
-::: tip
-As of GNOME 40, extension preferences depend on GTK4 and will not work with
-GTK3 or libraries that depend on it like libhandy.
+::: warning
+GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
+[Legacy Documentation][legacy-preferences] for previous versions.
 :::
 
 `prefs.js` is used to build the preferences for an extensions. If this file is
@@ -274,14 +251,13 @@ Something that's important to understand:
  
   Here you **will** have access to live code running in GNOME Shell, but fatal
   errors or mistakes will affect the stability of the desktop. It also means you
-  will be using the [Clutter][clutter] and [St][st] toolkits, although you may
-  still use utility functions and classes from Gtk.
+  will be using the [Clutter] and [St] toolkits.
   
 * The code in `prefs.js` will be executed in a separate Gtk process
 
   Here you **will not** have access to code running in GNOME Shell, but fatal
   errors or mistakes will be contained within that process. In this process you
-  will be using the [Gtk][gtk] toolkit, not Clutter.
+  will be using the [GTK4] and [Adwaita] toolkits.
 
 You can open the preferences dialog for your extension manually with
 `gnome-extensions prefs`:
@@ -289,6 +265,8 @@ You can open the preferences dialog for your extension manually with
 ```sh
 $ gnome-extensions prefs example@gjs.guide
 ```
+
+[legacy-preferences]: ../upgrading/legacy-documentation.md#preferences
 
 ## `stylesheet.css`
 
@@ -307,9 +285,11 @@ You could have this in your `stylesheet.css`:
 
 @[code css](@src/extensions/overview/anatomy/stylesheet.css)
 
-[ego]: https://extensions.gnome.org
+[GNOME Extensions Website]: https://extensions.gnome.org
+[`Gio.Settings`]: https://gjs-docs.gnome.org/gio20/gio.settings
+[`Gio.SettingsSchema`]: https://gjs-docs.gnome.org/gio20/gio.settingsschema
+[Clutter]: https://gjs-docs.gnome.org/#q=clutter
+[St]: https://gjs-docs.gnome.org/#q=st
+[GTK4]: https://gjs-docs.gnome.org/gtk40
+[Adwaita]: https://gjs-docs.gnome.org/adw1
 
-[clutter]: https://gjs-docs.gnome.org/#q=clutter
-[st]: https://gjs-docs.gnome.org/st10/
-[gtk]: https://gjs-docs.gnome.org/gtk30/
-[adwpreferenceswindow]: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/class.PreferencesWindow.html

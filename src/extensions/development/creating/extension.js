@@ -1,25 +1,14 @@
-const St = imports.gi.St;
+import St from 'gi://St';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Me = ExtensionUtils.getCurrentExtension();
-const Main = imports.ui.main;
-const PanelMenu = imports.ui.panelMenu;
-
-const _ = ExtensionUtils.gettext;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 
-class Extension {
-    constructor() {
-        this._indicator = null;
-    }
-
+export default class ExampleExtension extends Extension {
     enable() {
-        console.debug(`enabling ${Me.metadata.name}`);
-
-        const indicatorName = _('%s Indicator').format(Me.metadata.name);
-
         // Create a panel button
-        this._indicator = new PanelMenu.Button(0.0, indicatorName, false);
+        this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
 
         // Add an icon
         const icon = new St.Icon({
@@ -28,26 +17,12 @@ class Extension {
         });
         this._indicator.add_child(icon);
 
-        // `Main.panel` is the actual panel you see at the top of the screen,
-        // not a class constructor.
-        Main.panel.addToStatusArea(indicatorName, this._indicator);
+        // Add the indicator to the panel
+        Main.panel.addToStatusArea(this.uuid, this._indicator);
     }
 
-    // REMINDER: It's required for extensions to clean up after themselves when
-    // they are disabled. This is required for approval during review!
     disable() {
-        console.debug(`disabling ${Me.metadata.name}`);
-
-        this._indicator.destroy();
+        this._indicator?.destroy();
         this._indicator = null;
     }
-}
-
-
-function init() {
-    console.debug(`initializing ${Me.metadata.name}`);
-
-    ExtensionUtils.initTranslations();
-
-    return new Extension();
 }

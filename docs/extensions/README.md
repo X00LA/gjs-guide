@@ -115,6 +115,10 @@ How to upgrade extensions across Shell versions
 - [GNOME Shell 42](upgrading/gnome-shell-42.md)
 - [GNOME Shell 40](upgrading/gnome-shell-40.md)
 
+### [Legacy Documentation](upgrading/legacy-documentation.md)
+
+Archived documentation and examples
+
 ## Review Guidelines
 
 > Guidelines for developers who would like their extensions distributed on [ego][ego]

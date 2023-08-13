@@ -4,22 +4,35 @@ title: Preferences
 
 # Preferences
 
-Our preferences dialog will be written in [Gtk][gtk], which gives us a lot of
-options for how we present settings to the user. You may consider looking
+::: warning
+This documentation is for GNOME 45 and later. Please see the
+[Legacy Documentation][legacy-preferences] for previous versions.
+:::
+
+Creating a preferences window for your extension allows users to configure the
+appearance and behavior of the extension. It can also contain documentation,
+a changelog and other information.
+
+The user interface will be created with [GTK4] and [Adwaita], which has many
+elements specifically for settings and configuration. You may consider looking
 through the GNOME Human Interface Guidelines, or widget galleries for ideas.
+
+[legacy-preferences]: ../upgrading/legacy-documentation.md#preferences
+[GTK4]: https://gjs-docs.gnome.org/gtk40/
+[Adwaita]: https://gjs-docs.gnome.org/adw1/
 
 #### See Also
 
 * [GNOME HIG](https://developer.gnome.org/hig)
 * [GTK4 Widget Gallery](https://docs.gtk.org/gtk4/visual_index.html)
-* [libadwaita Widget Gallery](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/widget-gallery.html)
+* [Adwaita Widget Gallery](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/widget-gallery.html)
 
 ## GSettings
 
-[GSettings][gsettings] provides a simple, extremely fast API for storing
+[GSettings] provides a simple, extremely fast API for storing
 application settings, that can also be used by GNOME Shell extensions.
 
-[gsettings]: https://gjs-docs.gnome.org/gio20/gio.settings
+[GSettings]: https://gjs-docs.gnome.org/gio20/gio.settings
 
 ### Creating a Schema
 
@@ -29,125 +42,149 @@ with the prefix `/org/gnome/shell/extensions` is the standard for extensions.
 :::
 
 Schema files describe the types and default values of a particular group of
-settings, using the same type format as [GVariant][gvariant-format]. The first
-thing to do is create a subdirectory for your settings schema and open the
-schema file in your editor:
+settings, using the same type format as [GVariant]. The basename of the schema
+file should be the same as the schema ID.
 
-```sh
-$ cd ~/.local/share/gnome-shell/extensions/example@gjs.guide/
-$ mkdir schemas/
-$ gedit schemas/org.gnome.shell.extensions.example.gschema.xml
+Start by creating a `schemas/` subdirectory to hold the GSettings schema:
+
+```sh:no-line-numbers
+$ mkdir -p ~/.local/share/gnome-shell/extensions/example@gjs.guide/schemas
+$ cd ~/.local/share/gnome-shell/extensions/example@gjs.guide
+$ touch schemas/org.gnome.shell.extensions.example.gschema.xml
 ```
 
-Then using your edit, create a schema describing the settings for your extension:
+Then using your editor, create a schema describing the keys and type of values
+they can hold:
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
-  <schema id="org.gnome.shell.extensions.example" path="/org/gnome/shell/extensions/example/">
-    <!-- See also: https://docs.gtk.org/glib/gvariant-format-strings.html -->
-    <key name="show-indicator" type="b">
-      <default>true</default>
-    </key>
-  </schema>
-</schemalist>
-```
+@[code xml](@src/extensions/development/preferences/schemas/org.gnome.shell.extensions.example.gschema.xml)
+
+[GVariant]: https://docs.gtk.org/glib/gvariant-format-strings.html
 
 ### Compiling a Schema
 
 ::: tip
 As of GNOME 44, settings schemas are compiled automatically for extensions
-installed with the `gnome-extensions` tool, [GNOME Extensions][ego] website, or
-a compatible application like [Extension Manager][extension-manager].
+installed with the `gnome-extensions` tool, [GNOME Extensions] website, or a
+compatible application like [Extension Manager].
 :::
 
 Before it can be used, a GSettings schema must be compiled. If not using the
 `gnome-extensions` tool, `glib-compile-schemas` can be used to compile schemas:
 
-```sh
+```sh:no-line-numbers
+$ cd ~/.local/share/gnome-shell/extensions/example@gjs.guide
 $ glib-compile-schemas schemas/
-$ ls schemas/
-org.gnome.shell.extensions.example.gschema.xml  gschemas.compiled
 ```
 
-[ego]: https://extensions.gnome.org
-[extension-manager]: https://flathub.org/apps/com.mattjakeman.ExtensionManager
+[GNOME Extensions]: https://extensions.gnome.org
+[Extension Manager]: https://flathub.org/apps/com.mattjakeman.ExtensionManager
 
-### Integrating GSettings
+## Integrating Settings
 
 ::: tip
-For complex settings, see the [`GVariant Guide`][gvariant-guide] for examples of
-what data types can be stored with GSettings.
+For complex settings, see the [GVariant Guide] for examples of what data types
+can be stored with GSettings.
 :::
 
-To make using GSettings easier in an extension, set the
-[`settings-schema`](../overview/anatomy.md#settings-schema) field in
-[`metadata.json`](../overview/anatomy.md#metadata-json-required):
+GSettings is supported by a backend, which allows different processes to share
+read-write access to the same settings values. This means that while
+`extension.js` is reading and applying settings, `prefs.js` can be reading and
+modify them.
 
-@[code json](@src/extensions/development/preferences/metadata.json)
+Usually this is a one-way relationship, but it is possible to change settings
+from `extension.js` as well, if necessary.
 
-With this field set, [`ExtensionUtils.getSettings()`][utils-getsettings] can be
-called with no arguments. Otherwise you may pass any valid GSettings schema ID.
+### `metadata.json`
 
-Methods like [`Gio.Settings.get_boolean()`][gsettings-getboolean] are used for
-native values, or methods like [`Gio.Settings.set_value()`][gsettings-setvalue]
-can be used to work with `GLib.Variant` directly.
+The recommended method for defining the schema ID for an extension is by
+defining the [`settings-schema`](../overview/anatomy.md#settings-schema) key in
+`metadata.json`. This allows GNOME Shell to automatically use the correct
+schema ID when `ExtensionsBase.prototype.getSettings()` is called.
 
-For simple types like `Boolean`, [`Gio.Settings.bind()`][gsettings-bind] can
-bind to a [GObject Property](../../guides/gobject/basics.md#gobject-properties).
-For JavaScript properties and other use cases, `Gio.Settings` emits
-[`Gio.Settings::changed`][gsettings-changed] with the property name as the
-signal detail (e.g. `changed::show-indicator`).
+@[code json{8}](@src/extensions/development/preferences/metadata.json)
 
-@[code js](@src/extensions/development/preferences/extension.js)
+Otherwise, you should call `ExtensionBase.prototype.getSettings()` with a
+valid GSettings schema ID.
+
+::: details <code>getSettings()</code> in <code>extension.js</code>
+@[code js{6}](@src/extensions/development/preferences/getSettingsExtension.js)
+:::
+
+::: details <code>getSettings()</code> in <code>prefs.js</code>
+@[code js{6}](@src/extensions/development/preferences/getSettingsPreferences.js)
+:::
+
+### `extension.js`
+
+Methods like [`Gio.Settings.get_boolean()`] are used for native values, while
+methods like [`Gio.Settings.set_value()`] can be used to work with
+`GLib.Variant` values directly.
+
+Simple types like `Boolean` can be bound directly to a [GObject Property] with
+[`Gio.Settings.bind()`]. For JavaScript properties and other use cases, you can
+connect to [`Gio.Settings::changed`] with the property name as the signal detail
+(e.g. `changed::show-indicator`).
+
+@[code js{24-37,43}](@src/extensions/development/preferences/extension.js)
 
 
-[gvariant-guide]: ../../guides/glib/gvariant.md
-[gsettings]: https://gjs-docs.gnome.org/gio20/gio.settings
-[gsettings-bind]: https://gjs-docs.gnome.org/gio20/gio.settings#method-bind
-[gsettings-getboolean]: https://gjs-docs.gnome.org/gio20/gio.settings#method-get_boolean
-[gsettings-setvalue]: https://gjs-docs.gnome.org/gio20/gio.settings#method-set_value
-[gsettings-changed]: https://gjs-docs.gnome.org/gio20/gio.settings#signal-changed
-[utils-getsettings]: ../topics/extension-utils.md#extensionutils-getsettings-schema
+[GVariant Guide]: ../../guides/glib/gvariant.md
+[GObject Property]: ../../guides/gobject/basics.md#gobject-properties
+[`Gio.Settings.bind()`]: https://gjs-docs.gnome.org/gio20/gio.settings#method-bind
+[`Gio.Settings.get_boolean()`]: https://gjs-docs.gnome.org/gio20/gio.settings#method-get_boolean
+[`Gio.Settings.set_value()`]: https://gjs-docs.gnome.org/gio20/gio.settings#method-set_value
+[`Gio.Settings::changed`]: https://gjs-docs.gnome.org/gio20/gio.settings#signal-changed
 
-## Preferences Window
+### `prefs.js`
 
 ::: tip
 Extension preferences run in a separate process, without access to code in
-GNOME Shell, and are written with [GTK][gtk] and [libadwaita][adw].
+GNOME Shell, and are written with [GTK4] and [Adwaita].
 :::
 
-Extensions should implement `fillPreferencesWindow()`, which is passed a new
-instance of [`Adw.PreferencesWindow`][adw-preferenceswindow] before it is
-displayed to the user.
+The [Adwaita Widget Gallery] has screenshots of the many widgets it includes
+that make building a preferences dialog easier. You may also use any of the
+[GNOME APIs](https://gjs-docs.gnome.org) that are compatible with [GTK4]
+(notable exceptions include `Meta`, `Clutter`, `Shell` and `St`).
 
-libadwaita has many widgets that make building a preferences dialog easier, with
-screenshots available in the [Widget Gallery][adw-widget-gallery]. You may also
-use any of the [other APIs](https://gjs-docs.gnome.org) that are compatible with
-GTK4 (notable exceptions include `Meta`, `Clutter`, `Shell` and `St`).
+Extensions should implement `fillPreferencesWindow()`, which is passed a new
+instance of [`Adw.PreferencesWindow`] before it is displayed to the user.
 
 @[code js](@src/extensions/development/preferences/prefs.js)
+
+[`Adw.PreferencesWindow`]: https://gjs-docs.gnome.org/adw1/adw.preferenceswindow
+[Adwaita Widget Gallery]: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/widget-gallery.html
+
+## Testing the Preferences
 
 The preference dialog can be opened with `gnome-extensions prefs`, or any other
 tool for managing extensions:
 
 <img :src="$withBase('/assets/img/gnome-extensions-example-prefs.png')" />
 
-[gtk]: https://gjs-docs.gnome.org/gtk40/
-[adw]: https://gjs-docs.gnome.org/adw1/
-[adw-preferenceswindow]: https://gjs-docs.gnome.org/adw1/adw.preferenceswindow
-[adw-widget-gallery]: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/widget-gallery.html
-
-
-## Debugging
+### Debugging `prefs.js`
 
 Because preferences are not run within `gnome-shell` but in a separate process,
 the logs will appear in the `gjs` process:
 
-```sh
-journalctl -f -o cat /usr/bin/gjs
+```sh:no-line-numbers
+$ journalctl -f -o cat /usr/bin/gjs
 ```
 
+### Debugging GSettings
 
-[gsettings]: https://gjs-docs.gnome.org/gio20-settings/
-[gvariant-format]: https://docs.gtk.org/glib/gvariant-format-strings.html
+To help debug the changes made by `prefs.js` to GSettings values, you can use
+`dconf` to watch the path for your settings:
+
+```sh:no-line-numbers
+$ dconf watch /org/gnome/shell/extensions/example
+```
+
+## Next Steps
+
+By now you should have a simple extension, ready to accept translations into
+other languages, with basic preferences.
+
+As your extension evolves you may want to customize the user interface by
+creating your own widgets. If so, you should familiarize yourself with basic
+[Accessibility](accessibility.md) concepts.

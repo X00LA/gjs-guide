@@ -1,0 +1,74 @@
+{
+    "version": "0.2",
+    "language": "en_US",
+    "words": [
+        "gettext",
+        "ngettext",
+        "pgettext",
+        "vfunc",
+        "activatable",
+        "bluez",
+        "dconf",
+        "failable",
+        "freedesktop",
+        "keyfiles",
+        "mozjs",
+        "paren",
+        "sandboxing",
+        "skillset",
+        "subclassing",
+        "toolkits",
+        "uncollectable"
+    ],
+    "flagWords": [
+        "hte"
+    ],
+    "ignorePaths": [
+        "docs/extensions/upgrading/gnome-shell-*.md",
+        "docs/guides/gtk/**/*.md"
+    ],
+    "patterns": [
+		{
+			"name": "htmlCode",
+			"pattern": "/<code>[^<]*<\\/code>/gi"
+        },
+        {
+            "name": "htmlMiscellaneous",
+            "pattern": "/<[^>]*>/g"
+        },
+		{
+			"name": "markdownCodeBlock",
+			"pattern": "/```[\\s\\S]*?```(?=\\n|$)/gi"
+		},
+		{
+			"name": "markdownInlineCode",
+			"pattern": "/`[^`]*`/gi"
+		},
+		{
+			"name": "nounAbbreviation",
+			"pattern": "/\\b([A-Z]+)\\b/g"
+		},
+		{
+			"name": "nounLibrary",
+			"pattern": "/\\b(lib[a-z]+)\\b/g"
+		},
+		{
+			"name": "nounProper",
+			"pattern": "/(?:\\s*\\b([A-Z][a-z]+)\\b)+/g"
+		}
+	],
+    "languageSettings": [
+        {
+            "languageId": "markdown",
+            "ignoreRegExpList": [
+                "htmlCode",
+                "htmlMiscellaneous",
+                "markdownCodeBlock",
+                "markdownInlineCode",
+                "nounAbbreviation",
+                "nounLibrary",
+                "nounProper"
+            ]
+        }
+    ]
+}

@@ -7,7 +7,7 @@ sidebar: false
 
 ## What is GJS?
 
-GJS (**G**NOME **J**ava**S**cript) is a programming environment comparable to Node.js. It provides an extensive set of bindings to libraries in the [GNOME](https://gnome.org) ecosystem, enabling developers to build fast and feature-rich applications with a recognizable look and feel.
+GJS (GNOME JavaScript) is a programming environment comparable to Node.js. It provides an extensive set of bindings to libraries in the [GNOME](https://gnome.org) ecosystem, enabling developers to build fast and feature-rich applications with a recognizable look and feel.
 
 ## Cool! What is under the hood?
 

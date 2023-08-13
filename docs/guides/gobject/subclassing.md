@@ -86,7 +86,7 @@ Basic usage of GObject properties is covered in the [GObject Basics](basics.md#p
 
 ### Declaring Properties
 
-When defining properties of a GObject subclass, the properties must be declared in the `Properties` dictionary of the class definition. Each entry contains a [`GObject.ParamSpec`][gparamspec] defining the attributes and behaviour of the property, while the `get` and `set` accessors control the value.
+When defining properties of a GObject subclass, the properties must be declared in the `Properties` dictionary of the class definition. Each entry contains a [`GObject.ParamSpec`][gparamspec] defining the attributes and behavior of the property, while the `get` and `set` accessors control the value.
 
 ```js
 const GObject = imports.gi.GObject;
@@ -251,7 +251,7 @@ const pspec = GObject.ParamSpec.jsobject(
 
 ### Property Flags
 
-GObject properties are not only strictly typed, but also have with restrictions on if they are read-only, write-only, read-write or changeable after construction. This behaviour is controlled by the [`GObject.ParamFlags`][gparamflags]. Below are the most commonly used flags:
+GObject properties are not only strictly typed, but also have with restrictions on if they are read-only, write-only, read-write or changeable after construction. This behavior is controlled by the [`GObject.ParamFlags`][gparamflags]. Below are the most commonly used flags:
 
 * `GObject.ParamFlags.READABLE`
 
@@ -320,7 +320,7 @@ Basic usage of GObject signals is covered in the [GObject Basics](basics.md#sign
 
 ### Declaring Signals
 
-When defining signals of a GObject subclass, the signals must be declared in the `Signals` dictionary of the class definition. The simplest signals with the default behaviour only require a name.
+When defining signals of a GObject subclass, the signals must be declared in the `Signals` dictionary of the class definition. The simplest signals with the default behavior only require a name.
 
 ```js
 const GObject = imports.gi.GObject;
@@ -356,10 +356,10 @@ the following attributes can also be changed in the signal declaration.
 
 | Key           | Default                         | Description                |
 |---------------|---------------------------------|----------------------------|
-| `flags`       | `GObject.SignalFlags.RUN_FIRST` | Emission behaviour         |
+| `flags`       | `GObject.SignalFlags.RUN_FIRST` | Emission behavior          |
 | `param_types` | `[]` (No arguments)             | List of `GType` arguments  |
 | `return_type` | `GObject.TYPE_NONE`             | Return type of callbacks   |
-| `accumulator` | `GObject.AccumulatorType.NONE`  | Return value behaviour     |
+| `accumulator` | `GObject.AccumulatorType.NONE`  | Return value behavior      |
 
 ### Default Handler
 

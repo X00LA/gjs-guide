@@ -22,7 +22,7 @@ Implementing an interface involves providing working implementations for class m
 
 Interfaces that require methods to be implemented must have the corresponding virtual function defined in the class. For example, the virtual function for the `Gio.ListModel` method `get_item()` is `vfunc_get_item()`. When a caller invokes `Gio.ListModel.get_item()` on an object it will defer to the virtual function of the implementation.
 
-This is different from overriding a function in native JavaScript classes and interfaces, where the method should be overriden using the original member name.
+This is different from overriding a function in native JavaScript classes and interfaces, where the method should be overridden using the original member name.
 
 Below is an example implementation of the [`Gio.ListModel`][glistmodel] interface which only requires implementing three methods:
 

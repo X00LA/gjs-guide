@@ -116,7 +116,7 @@ use to spawn processes. You can set the flags at construction, then just call
 spawn a process.
 
 It also allows you to designate files for input and output, change the working
-directory and set or modify environment variables, which is expecially useful
+directory and set or modify environment variables, which is especially useful
 for spawning shell scripts.
 
 In every other way, the returned object is a regular `Gio.Subprocess` object

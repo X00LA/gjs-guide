@@ -21,7 +21,7 @@ function init(meta) {
  * done in GNOME Extensions, when you log in or when the screen is unlocked.
  *
  * This is when you should setup any UI for your extension, change existing
- * widgets, connect signals or modify GNOME Shell's behaviour.
+ * widgets, connect signals or modify GNOME Shell's behavior.
  */
 function enable() {
     console.debug(`enabling ${Me.metadata.name}`);

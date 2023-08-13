@@ -90,7 +90,7 @@ let labelId = myLabel.connect('notify::label', (obj) => {
 
 ### Property Bindings
 
-GObject provides a simple way to bind a property between objects, which can be used to link the state of two objects. The direction and behaviour can be controlled by the [`GObject.BindingFlags`][gobject-binding-flags] passed when the binding is created.
+GObject provides a simple way to bind a property between objects, which can be used to link the state of two objects. The direction and behavior can be controlled by the [`GObject.BindingFlags`][gobject-binding-flags] passed when the binding is created.
 
 ```js
 const {GObject, Gtk} = imports.gi;

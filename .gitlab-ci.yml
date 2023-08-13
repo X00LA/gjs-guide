@@ -32,6 +32,16 @@ eslint:
     - when: always
 
 
+cspell:
+  stage: review
+  script:
+    - export NODE_PATH=$(npm root -g)
+    - npm install -g cspell@^7.0.0
+    - cspell docs/*
+  rules:
+    - when: always
+
+
 build:
   stage: build
   allow_failure: false

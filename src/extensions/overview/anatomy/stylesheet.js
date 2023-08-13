@@ -1,4 +1,5 @@
-const {GObject, St} = imports.gi;
+import GObject from 'gi://GObject';
+import St from 'gi://St';
 
 
 // A standard StLabel
@@ -7,10 +8,9 @@ const label = new St.Label({
     style_class: 'example-style',
 });
 
-// An StLabel subclass with `CssName` set to "ExampleLabel"
+// An StLabel subclass with `GTypeName` set to "ExampleLabel"
 const ExampleLabel = GObject.registerClass({
     GTypeName: 'ExampleLabel',
-    CssName: 'ExampleLabel',
 }, class ExampleLabel extends St.Label {
 });
 

@@ -290,6 +290,11 @@ overrides:
       no-useless-constructor: off
       jsdoc/require-jsdoc: off
 
+  - files: extensions/upgrading/legacy-documentation/importsModulesExporting.js
+    rules:
+      func-style: off
+      jsdoc/require-jsdoc: off
+
   # FIXME: these are errors to be fixed
   - files:
       - guides/gio/file-operations/gfileEnumerator.js
@@ -300,7 +305,6 @@ overrides:
   # TODO: these are temporary exceptions to get the CI working
   - files:
       - extensions/development/accessibility/popupMenuPopupSwitchMenuItem.js
-      - extensions/overview/imports-and-modules/exportingModules.js
       - extensions/topics/quick-settings/extension.js
       - extensions/topics/quick-settings/quickSettingsSystemIndicator.js
       - extensions/topics/search-provider/extension.js

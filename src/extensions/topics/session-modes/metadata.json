@@ -4,5 +4,5 @@
     "description": "This is an example of using session modes in an extension.",
     "shell-version": [ "42" ],
     "session-modes": ["user", "unlock-dialog"],
-    "url": "https://gitlab.gnome.org/ewlsh/gjs-guide"
+    "url": "https://gjs.guide/extensions"
 }

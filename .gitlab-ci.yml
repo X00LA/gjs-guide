@@ -16,7 +16,6 @@ stages:
 
 variables:
   LINT_LOG: "eslint-report.xml"
-  LINT_MR_LOG: "eslint-mr-report.xml"
 
 
 eslint:
@@ -25,26 +24,9 @@ eslint:
     - export NODE_PATH=$(npm root -g)
     - npm install -g eslint@^8.0.0 eslint-plugin-jsdoc@^46.0.0
     - ./.gitlab-ci/run-eslint --output-file ${LINT_LOG} --format junit --stdout
-  when: manual
   artifacts:
     reports:
       junit: ${LINT_LOG}
-    when: always
-
-
-eslint_mr:
-  stage: review
-  script:
-    - export NODE_PATH=$(npm root -g)
-    - npm install -g eslint@^8.0.0 eslint-plugin-jsdoc@^46.0.0
-    - ./.gitlab-ci/run-eslint --output-file ${LINT_MR_LOG} --format junit --stdout
-      --remote ${CI_MERGE_REQUEST_PROJECT_URL}.git
-      --branch ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}
-  only:
-    - merge_requests
-  artifacts:
-    reports:
-      junit: ${LINT_MR_LOG}
     when: always
 
 

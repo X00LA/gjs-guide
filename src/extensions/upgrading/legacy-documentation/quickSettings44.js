@@ -38,7 +38,7 @@ class ExampleToggle extends QuickSettings.QuickToggle {
 
         // Binding the toggle to a GSettings key
         this._settings = new Gio.Settings({
-            schema_id: 'org.gnome.shell.extensions.example',
+            schema_id: 'org.gnome.shell.extensions.quick-settings',
         });
 
         this._settings.bind('feature-enabled',
@@ -91,7 +91,7 @@ class ExampleSlider extends QuickSettings.QuickSlider {
 
         // Binding the slider to a GSettings key
         this._settings = new Gio.Settings({
-            schema_id: 'org.gnome.shell.extensions.example',
+            schema_id: 'org.gnome.shell.extensions.quick-settings',
         });
 
         this._settings.connect('changed::feature-range',
@@ -146,7 +146,7 @@ class ExampleIndicator extends QuickSettings.SystemIndicator {
 
         // Showing the indicator when the feature is enabled
         this._settings = new Gio.Settings({
-            schema_id: 'org.gnome.shell.extensions.example',
+            schema_id: 'org.gnome.shell.extensions.quick-settings',
         });
 
         this._settings.bind('feature-enabled',

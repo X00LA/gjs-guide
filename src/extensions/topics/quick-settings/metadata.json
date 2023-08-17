@@ -1,0 +1,9 @@
+{
+    "uuid": "quick-settings@gjs.guide",
+    "name": "Quick Settings Example",
+    "description": "An example extension with quick settings",
+    "shell-version": [ "45" ],
+    "url": "https://gjs.guide/extensions/topics/quick-settings",
+    "gettext-domain": "quick-settings@gjs.guide",
+    "settings-schema": "org.gnome.shell.extensions.quick-settings"
+}

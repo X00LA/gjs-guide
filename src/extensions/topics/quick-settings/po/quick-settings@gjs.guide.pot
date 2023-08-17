@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-08-17 00:53-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js:13 extension.js:31 extension.js:39
+msgid "Example Title"
+msgstr ""
+
+#: extension.js:14 extension.js:32
+msgid "Example Subtitle"
+msgstr ""
+
+#: extension.js:40
+msgid "Optional Subtitle"
+msgstr ""
+
+#: extension.js:50
+msgid "Menu Item 1"
+msgstr ""
+
+#: extension.js:52
+msgid "Menu Item 2"
+msgstr ""
+
+#: extension.js:72
+msgid "Icon Accessible Name"
+msgstr ""
+
+#: extension.js:78
+msgid "Example Slider"
+msgstr ""
+
+#: extension.js:114
+msgid "Example Action"
+msgstr ""

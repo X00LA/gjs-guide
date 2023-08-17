@@ -157,3 +157,94 @@ accurate for all previous versions of GNOME Shell.
 :::
 
 @[code js{10-19,37-50,65-67}](@src/extensions/upgrading/legacy-documentation/translations40.js)
+
+## Quick Settings
+
+::: tip
+This documentation covers Quick Settings for GNOME 43 to GNOME 44, since the
+changes between these releases were minor.
+:::
+
+There are many complete examples of Quick Settings in GNOME Shell, which can be
+referenced in the [`js/ui/status/`] directory.
+
+[`js/ui/status/`]: https://gitlab.gnome.org/GNOME/gnome-shell/tree/44.0/js/ui/status
+
+#### Imports
+
+These are the relevant imports and class instances for Quick Settings:
+
+@[code{3-9} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+#### Basic Toggle
+
+::: warning
+Note that in GNOME 44, the `label` property was renamed to `title`. The `label`
+property will continue to work, except as a construct property.
+:::
+
+Here is an example of a simple on/off toggle, similar to what the Night Light
+uses in GNOME Shell:
+
+@[code{26-48} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+You may also want your extension to show a panel indicator when the feature is
+enabled. The `QuickSettings.SystemIndicator` class is used to display an icon
+and also manages quick setting items:
+
+@[code{138-168} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+Since the code for adding the indicator and toggle item is contained in the
+`FeatureIndicator` class, the code for the extension is quite simple:
+
+@[code{171-184} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+#### Toggle Menu
+
+::: warning
+Note that in GNOME 44, the `label` property was renamed to `title`. The `label`
+property will continue to work, except as a construct property.
+:::
+
+For features with a few more settings or options, you may want to add a submenu
+to the toggle. The `QuickSettings.QuickMenuToggle` includes a built-in
+[Popup Menu](../topics/popup-menu.md), that supports the standard menu functions:
+
+@[code{50-80} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+#### Slider
+
+The quick settings API also comes with a new class for sliders, for settings
+like brightness or volume. The `QuickSettings.QuickSlider` class is fairly
+straight forward to use:
+
+@[code{82-119} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+When adding the slider to the menu, you will usually want it to span two
+columns, like the default volume slider:
+
+```js
+// Add the slider to the menu, this time passing `2` as the second
+// argument to ensure the slider spans both columns of the menu
+QuickSettingsMenu._addItems([new FeatureSlider()], 2);
+```
+
+#### Action Button
+
+It's also possible to add action buttons to the top of the quick settings, such
+as the *Lock Screen* or *Settings* button. Note that this is a very prominent
+location in the UI with limited space, so you should consider carefully before
+adding more buttons here.
+
+@[code{121-136} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+#### Menu Placement
+
+GNOME Shell 44 features a new *Background Apps* menu in the quick settings menu,
+which looks different from the other tiles. If you want your toggle placed above
+the *Background Apps* menu (or any other widget), you can move it after adding
+it with the built-in function:
+
+@[code{14-23} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+
+

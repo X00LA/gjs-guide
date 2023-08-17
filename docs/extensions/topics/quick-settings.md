@@ -4,103 +4,118 @@ title: Quick Settings
 
 # Quick Settings
 
-Quick settings is a new user-interface pattern for the GNOME Shell
-[System Menu][shell-systemmenu], available in GNOME 43 and later.
+::: warning
+This documentation is for GNOME 45 and later. Please see the
+[Legacy Documentation][legacy-quicksettings] for previous versions.
+:::
 
-This provides a simple, but flexible method that extensions can use to add
-indicators, toggles and entry points for settings to the System Menu.
+Quick settings is a user-interface pattern for the GNOME Shell [System Menu]. It
+provides a simple, but flexible method for extensions to add indicators, toggles
+and entry points for preferences to the System Menu.
 
-[shell-systemmenu]: https://help.gnome.org/users/gnome-help/stable/shell-introduction.html#systemmenu
+[System Menu]: https://help.gnome.org/users/gnome-help/stable/shell-introduction.html#systemmenu
+[legacy-quicksettings]: ../upgrading/legacy-documentation.md#quick-settings
 
+## Imports
+
+The following imports should be all most developers need for Quick Settings:
+
+@[code{4-6} js](@src/extensions/topics/quick-settings/extension.js)
 
 ## Example Usage
 
 This page will demonstrate a few simple examples of how quick settings can be
 used in extensions. There are many complete examples of this UI pattern in GNOME
-Shell, which can be referenced in the [`js/ui/status/`][gs-status] directory.
+Shell, which can be referenced in the [`js/ui/status/`] directory.
 
-[gs-status]: https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/main/js/ui/status
+[`js/ui/status/`]: https://gitlab.gnome.org/GNOME/gnome-shell/tree/main/js/ui/status
 
+### System Indicator
+
+::: tip
+All extensions with quick settings should have an instance of this class, even
+if they choose not to add an icon.
+:::
+
+The `QuickSettings.SystemIndicator` class is used to manage quick settings
+items, and may also be used to display an icon:
+
+@[code{121-136} js](@src/extensions/topics/quick-settings/extension.js)
+
+Add any quick settings items to the `quickSettingsItems` array, then call
+`Panel.addExternalIndicator()` to have your indicator and items added to
+an appropriate place:
+
+@[code{139-152} js](@src/extensions/topics/quick-settings/extension.js)
 
 ### Basic Toggle
 
-::: warning
-Note that in GNOME 44, the `label` property was renamed to `title`. The `label`
-property will continue to work, except as a construct property.
+::: tip
+See the [`NightLightToggle`] for an example in GNOME Shell.
 :::
 
-Here is an example of a simple on/off toggle, similar to what the Night Light
-uses in GNOME Shell:
+The most basic quick settings item is a simple toggle button. Examples in
+GNOME Shell include *Dark Style*, *Night Light* and *Airplane Mode*.
 
-@[code js](@src/extensions/topics/quick-settings/quickSettingsQuickToggle.js)
+@[code{9-25} js](@src/extensions/topics/quick-settings/extension.js)
 
-You may also want your extension to show a panel indicator when the feature is
-enabled. The [`QuickSettings.SystemIndicator`][js-systemindicator] class is used
-to display an icon and also manages quick setting items:
-
-@[code js](@src/extensions/topics/quick-settings/quickSettingsSystemIndicator.js)
-
-Since the code for adding the indicator and toggle item is contained in the
-`FeatureIndicator` class, the code for the extension is quite simple:
-
-@[code js](@src/extensions/topics/quick-settings/extension.js)
-
-[js-systemindicator]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/quickSettings.js
-
+[`NightLightToggle`]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/status/nightLight.js
 
 ### Toggle Menu
 
-::: warning
-Note that in GNOME 44, the `label` property was renamed to `title`. The `label`
-property will continue to work, except as a construct property.
+::: tip
+See the [`BluetoothToggle`] for an example in GNOME Shell.
 :::
 
 For features with a few more settings or options, you may want to add a submenu
-to the toggle. The [`QuickSettings.QuickMenuToggle`][js-quickmenutoggle]
-includes a built-in [Popup Menu](popup-menu.md), that supports the standard menu
-functions:
+to the toggle. The `QuickSettings.QuickMenuToggle` includes a built-in
+[Popup Menu](popup-menu.md), that supports the standard menu functions:
 
-@[code js](@src/extensions/topics/quick-settings/quickSettingsQuickMenuToggle.js)
+@[code{27-65} js](@src/extensions/topics/quick-settings/extension.js)
 
-[js-quickmenutoggle]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/quickSettings.js
-
+[`BluetoothToggle`]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/status/bluetooth.js
 
 ### Slider
 
-The quick settings API also comes with a new class for sliders, for settings
-like brightness or volume. The [`QuickSettings.QuickSlider`][js-quickslider]
-class is fairly straight forward to use:
+::: tip
+See the [`BrightnessSlider`] for an example in GNOME Shell.
+:::
 
-@[code js](@src/extensions/topics/quick-settings/quickSettingsQuickSlider.js)
+The quick settings API also comes with a new class for sliders, for settings
+like brightness or volume. The `QuickSettings.QuickSlider` class has a number
+of features available, demonstrated below:
+
+@[code{67-105} js](@src/extensions/topics/quick-settings/extension.js)
 
 When adding the slider to the menu, you will usually want it to span two
 columns, like the default volume slider:
 
 ```js
-// Add the slider to the menu, this time passing `2` as the second
-// argument to ensure the slider spans both columns of the menu
-QuickSettingsMenu._addItems([new FeatureSlider()], 2);
+const myIndicator = new QuickSettings.SystemIndicator();
+myIndicator.quickSettingsItems.push(new ExampleSlider());
+
+Main.panel.statusArea.quickSettings.addExternalIndicator(myIndicator, 2);
 ```
 
-[js-quickslider]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/quickSettings.js
-
+[`BrightnessSlider`]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/status/brightness.js
 
 ### Action Button
 
+::: warning
+The action button area is a prominent location in the UI with limited space,
+so consider carefully before adding more items.
+:::
+
 It's also possible to add action buttons to the top of the quick settings, such
-as the *Lock Screen* or *Settings* button. Note that this is a very prominent
-location in the UI with limited space, so you should consider carefully before
-adding more buttons here.
+as the *Lock Screen* or *Settings* button.
 
-@[code js](@src/extensions/topics/quick-settings/quickSettingsActionButton.js)
+@[code{107-119} js](@src/extensions/topics/quick-settings/extension.js)
 
-## Extra Tips
+Unlike other quick settings items, action buttons must be added manually:
 
-### Menu Placement
+```js
+const QuickSettingsMenu = Main.panel.statusArea.quickSettings;
+const QuickSettingsActions = QuickSettingsMenu._system._indicator.child;
 
-GNOME Shell 44 features a new *Background Apps* menu in the quick settings menu,
-which looks different from the other tiles. If you want your toggle placed above
-the *Background Apps* menu (or any other widget), you can move it after adding
-it with the built-in function:
-
-@[code js](@src/extensions/topics/quick-settings/quickSettingsMenuPlacement.js)
+QuickSettingsActions.add_child(new ExampleButton());
+```

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.quick-settings" path="/org/gnome/shell/extensions/quick-settings/">
+    <key name="feature-enabled" type="b">
+      <default>true</default>
+    </key>
+    <key name="slider-value" type="u">
+      <default>50</default>
+      <range min="0" max="100"/>
+    </key>
+  </schema>
+</schemalist>

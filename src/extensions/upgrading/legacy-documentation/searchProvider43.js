@@ -1,7 +1,27 @@
 const {St} = imports.gi;
 
+const Main = imports.ui.main;
+
+// This is the live instance of the Search Results view
+const SearchResults = Main.overview._overview._controls._searchController._searchResults;
+
+
+/**
+ * @typedef ResultMeta
+ * @type {object}
+ * @property {string} id - the unique identifier of the result
+ * @property {string} name - the name of the result
+ * @property {string} [description] - optional description of the result
+ * @property {string} [clipboardText] - optional clipboard content
+ * @property {Function} createIcon - creates an icon for the result
+ */
+
 
 class SearchProvider {
+    constructor(extension) {
+        this._extension = extension;
+    }
+
     /**
      * The application of the provider.
      *
@@ -35,7 +55,7 @@ class SearchProvider {
      * @type {string}
      */
     get id() {
-        return imports.misc.extensionUtils.getCurrentExtension().uuid;
+        return this._extension.uuid;
     }
 
     /**
@@ -75,7 +95,7 @@ class SearchProvider {
      * result, or `null` for the default implementation.
      *
      * @param {ResultMeta} meta - A result metadata object
-     * @returns {Clutter.Actor} An actor for the result
+     * @returns {Clutter.Actor|null} An actor for the result
      */
     createResultObject(meta) {
         console.debug(`createResultObject(${meta.id})`);
@@ -88,19 +108,25 @@ class SearchProvider {
      *
      * This method is called to get a `ResultMeta` for each identifier.
      *
+     * If @cancellable is triggered, this method should throw an error.
+     *
+     * @async
      * @param {string[]} results - The result identifiers
-     * @param {Gio.Cancellable} [cancellable] - A cancellable for the operation
+     * @param {Gio.Cancellable} cancellable - A cancellable for the operation
      * @returns {Promise<ResultMeta[]>} A list of result metadata objects
      */
-    getResultMetas(results, cancellable = null) {
+    getResultMetas(results, cancellable) {
         console.debug(`getResultMetas([${results}])`);
 
         const {scaleFactor} = St.ThemeContext.get_for_stage(global.stage);
 
-        return new Promise((resolve, _reject) => {
+        return new Promise((resolve, reject) => {
+            const cancelledId = cancellable.connect(
+                () => reject(Error('Operation Cancelled')));
+
             const resultMetas = [];
 
-            for (let identifier of results) {
+            for (const identifier of results) {
                 const meta = {
                     id: identifier,
                     name: 'Result Name',
@@ -108,7 +134,7 @@ class SearchProvider {
                     clipboardText: 'Content for the clipboard',
                     createIcon: size => {
                         return new St.Icon({
-                            icon_name: 'dialog-question',
+                            icon_name: 'dialog-information',
                             width: size * scaleFactor,
                             height: size * scaleFactor,
                         });
@@ -118,7 +144,9 @@ class SearchProvider {
                 resultMetas.push(meta);
             }
 
-            resolve(resultMetas);
+            cancellable.disconnect(cancelledId);
+            if (!cancellable.is_cancelled())
+                resolve(resultMetas);
         });
     }
 
@@ -128,21 +156,29 @@ class SearchProvider {
      * This method is called to start a new search and should return a list of
      * unique identifiers for the results.
      *
+     * If @cancellable is triggered, this method should throw an error.
+     *
+     * @async
      * @param {string[]} terms - The search terms
-     * @param {Gio.Cancellable} [cancellable] - A cancellable for the operation
+     * @param {Gio.Cancellable} cancellable - A cancellable for the operation
      * @returns {Promise<string[]>} A list of result identifiers
      */
-    getInitialResultSet(terms, cancellable = null) {
+    getInitialResultSet(terms, cancellable) {
         console.debug(`getInitialResultSet([${terms}])`);
 
-        return new Promise((resolve, _reject) => {
+        return new Promise((resolve, reject) => {
+            const cancelledId = cancellable.connect(
+                () => reject(Error('Search Cancelled')));
+
             const identifiers = [
                 'result-01',
                 'result-02',
                 'result-03',
             ];
 
-            resolve(identifiers);
+            cancellable.disconnect(cancelledId);
+            if (!cancellable.is_cancelled())
+                resolve(identifiers);
         });
     }
 
@@ -156,13 +192,19 @@ class SearchProvider {
      * efficiently than running a new search, or simply pass the terms to the
      * implementation of `getInitialResultSet()`.
      *
+     * If @cancellable is triggered, this method should throw an error.
+     *
+     * @async
      * @param {string[]} results - The original result set
      * @param {string[]} terms - The search terms
-     * @param {Gio.Cancellable} [cancellable] - A cancellable for the operation
+     * @param {Gio.Cancellable} cancellable - A cancellable for the operation
      * @returns {Promise<string[]>}
      */
-    getSubsearchResultSet(results, terms, cancellable = null) {
+    getSubsearchResultSet(results, terms, cancellable) {
         console.debug(`getSubsearchResultSet([${results}], [${terms}])`);
+
+        if (cancellable.is_cancelled())
+            throw Error('Search Cancelled');
 
         return this.getInitialResultSet(terms, cancellable);
     }
@@ -187,4 +229,24 @@ class SearchProvider {
 
         return results.slice(0, maxResults);
     }
+}
+
+
+class Extension {
+    enable() {
+        this._provider = new SearchProvider();
+        SearchResults._registerProvider(this._provider);
+    }
+
+    disable() {
+        if (this._provider) {
+            SearchResults._unregisterProvider(this._provider);
+            this._provider = null;
+        }
+    }
+}
+
+/** */
+function init() {
+    return new Extension();
 }

@@ -5,7 +5,8 @@ title: Search Provider
 # Search Provider
 
 ::: warning
-This documentation is for GNOME Shell 43 and later.
+This documentation is for GNOME 45 and later. Please see the
+[Legacy Documentation][legacy-searchprovider] for previous versions.
 :::
 
 A search provider is a mechanism by which an application can expose its search
@@ -14,6 +15,18 @@ search providers, which may each return a set of search results.
 
 Applications must register search providers by exporting a D-Bus service, while
 GNOME Shell extensions can register search providers directly.
+
+[legacy-searchprovider]: ../upgrading/legacy-documentation.md#search-provider
+
+#### See Also
+
+* [GNOME Developer Documentation](https://developer.gnome.org/documentation/tutorials/search-provider.html)
+
+## Imports
+
+The following imports should be all most developers need for Search Providers:
+
+@[code{1-4} js](@src/extensions/topics/search-provider/extension.js)
 
 ## Example Usage
 
@@ -28,27 +41,32 @@ used by GNOME Shell to populate the results displayed to the user.
 Search providers are constructed and then [registered](#registration) with GNOME
 Shell, before they start receiving search requests.
 
+### `CreateIcon`
+
+The `CreateIcon` callback is a property of a [`ResultMeta`](#resultmeta), used
+to return a [`Clutter.Actor`] to represent a search result. Usually this will
+be an [`St.Icon`], and the scale factor should be accounted for.
+
+Implementations can call [`St.ThemeContext.get_for_stage()`] on [`global.stage`]
+to get the current scale and use it as a multiplier for the `size` argument.
+
+@[code{7-15} js](@src/extensions/topics/search-provider/extension.js)
+
+[`Clutter.Actor`]: https://gjs-docs.gnome.org/clutter13/clutter.actor
+[`St.Icon`]: https://gjs-docs.gnome.org/st13/st.icon
+[`St.ThemeContext.get_for_stage()`]: https://gjs-docs.gnome.org/st13/st.themecontext#method-get_for_stage
+[`global.stage`]: https://gjs-docs.gnome.org/shell13/shell.global#property-stage
+
 ### `ResultMeta`
 
 The `ResultMeta` object is a light-weight metadata object, used to represent a
 search result in the search view. Search providers must return objects of this
 type when `SearchProvider.prototype.getResultMetas()` is called.
 
-```js
-/**
- * @typedef ResultMeta
- * @type {object}
- * @property {string} id - the unique identifier of the result
- * @property {string} name - the name of the result
- * @property {string} [description] - optional description of the result
- * @property {string} [clipboardText] - optional clipboard content
- * @property {function} createIcon - creates an icon for the result
- */
-```
+@[code{18-26} js](@src/extensions/topics/search-provider/extension.js)
 
-The `id` is the result identifier, as returned by the provider.
-
-The `name` property holds a name or short description of the result.
+The `id` is a unique ID for the result identifier, that may be passed as an
+argument to `SearchProvider.prototype.activateResult()`.
 
 The `description` property is optional, holding a longer description of the
 result that is only displayed in the list view.
@@ -56,40 +74,18 @@ result that is only displayed in the list view.
 The `clipboardText` property is optional, holding text that will be copied to
 the clipboard if the result is activated.
 
-The `createIcon` property holds a function that takes a size argument and
-returns a `Clutter.Actor`, usually an `St.Icon`:
-
-```js
-/**
- * Create an icon for a search result.
- *
- * Implementations may want to take scaling into consideration.
- *
- * @param {number} size - The requested size of the icon
- * @returns {Clutter.Actor} An icon
- */
-function createIcon(size) {
-    const { scaleFactor } = St.ThemeContext.get_for_stage(global.stage);
-    
-    return new St.Icon({
-        icon_name: 'dialog-question',
-        width: size * scaleFactor,
-        height: size * scaleFactor,
-    });
-}
-```
-
 ### `SearchProvider`
 
-Below is the scaffolding for a search provider, with all properties and methods
-documented.
+Below is a fully documented implementation of a search provider class. An
+extension may implement this interface as part of its default export, so long
+as it still implements `enable()` and `disable()`.
 
-@[code js](@src/extensions/topics/search-provider/searchProvider.js)
+@[code{35-247} js](@src/extensions/topics/search-provider/extension.js)
 
 ### Registration
 
 Search providers from GNOME Shell extensions must be registered before they
-become active. Registration should be performed in the `enable()` function and
-then later unregistered in `disable()`.
+will receive search queries. Registration should be performed in the extension's
+`enable()` method and unregistered in `disable()`.
 
-@[code js](@src/extensions/topics/search-provider/extension.js)
+@[code{250-260} js](@src/extensions/topics/search-provider/extension.js)

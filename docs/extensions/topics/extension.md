@@ -146,6 +146,8 @@ argument must be passed to the parent class.
 
 * `dir` ([`Gio.File`]) — Gets the extension's directory
     (JavaScript: read-only)
+* `metadata` ([`ExtensionMetadata`]) — The instance metadata object
+    (JavaScript: read-only)
 * `path` (`String`) — Gets the path to the extension's directory
     (JavaScript: read-only)
 * `uuid` (`String`) — Gets the extension's UUID

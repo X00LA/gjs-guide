@@ -215,7 +215,7 @@ will place the widget it returns in an appropriate parent widget like
 * `new ExtensionPreferences(metadata)` — Constructor
     * metadata ([`ExtensionMetadata`]) — The instance metadata object
 * `getPreferencesWidget()` — Called to create a
-    * Returns `(Gtk.Widget)` A preferences widget
+    * Returns (`Gtk.Widget`) A preferences widget
 * `fillPreferencesWindow(window)` — Called to setup the preferences window
     * `window` (`Adw.PreferencesWindow`) — The preferences window that will be
         presented to the user.
@@ -228,8 +228,51 @@ See the properties inherited from [`ExtensionBase`](#properties-2).
 
 @[code js](@src/extensions/development/preferences/prefs.js)
 
+### `InjectionManager`
 
+> Parent Class: `Object`
+([Source](https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/extensions/sharedInternals.js))
+
+The `InjectionManager` class is a convenience for patching class methods in
+GNOME Shell. Methods are usually overridden in the `enable()` method of an
+[`Extension`](#extension), and restored in `disable()`.
+
+#### `CreateOverrideFunc`
+
+::: warning
+Whether a [function expression] or an [arrow function] is returned changes the
+`this` object.
+:::
+
+This is the callback passed to `overrideMethod()`. It receives the original
+method as its only argument, and should return a new method to replace it.
+
+* `CreateOverrideFunc(originalMethod)`
+    * `originalMethod` (`Function`|`undefined`) — The original method if it exists
+    * Returns (`Function`) — A function to be used as override
+
+#### Methods
+
+* `new InjectionManager()` — Constructor
+* `overrideMethod(prototype, methodName, createOverrideFunc)` — Modify, replace
+    or inject a method
+    * `prototype` (`Object`) — The object (or prototype) that is modified
+    * `methodName` (`String`) — The name of the overwritten method
+    * `createOverrideFunc` ([`CreateOverrideFunc`]) — A function to call to
+        create the override
+* `restoreMethod(prototype, methodName)` — Restore the original method
+    * `prototype` (`Object`) — The object (or prototype) that is modified
+    * `methodName` (`String`) — The name of the overwritten method
+* `clear()` — Restore all original methods and clear overrides
+
+#### Example
+
+@[code{3-40} js](@src/extensions/topics/extension/injectionManager.js)
+
+[`CreateOverrideFunc`]: #createoverridefunc
 [`ExtensionMetadata`]: #extensionmetadata
 [`ExtensionState`]: #extensionstate
 [`ExtensionType`]: #extensiontype
 [`Gio.File`]: https://gjs-docs.gnome.org/gio20/gio.file
+[arrow function]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+[function expression]: https://developer.mozilla.org/docs/web/JavaScript/Reference/Operators/function

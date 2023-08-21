@@ -236,7 +236,7 @@ getting changed:
 | Implementation Path | `/ui/panel.js/WorkspaceDot`                          |
 | Style Class         | `.workspace-dot` (`#panelActivities .workspace-dot`) |
 
-We also have `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for
+There is also `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for
 inactive workspace dots.
 
 [ego]: https://extensions.gnome.org/

@@ -210,10 +210,19 @@ for app menu has been removed.
 If you are using `Clutter.Event.button` in your code you should use
 `Clutter.Event.get_button()` instead.
 
-## `log()` and `logError()`
+## Logging
 
-`log()` is an alias for `console.log()` now.
-Also, `logError()` has been removed and you should use `console.error()` instead.
+`log()` is just an alias for `console.log()` now and you no longer can filter
+`journald` by `GNOME_SHELL_EXTENSION_UUID` and `GNOME_SHELL_EXTENSION_NAME`.
+
+`console.log()` isn't new in GNOME Shell 45 but if you are still using `log()`
+for different log levels, you can use `console` instead:
+
+- `console.debug()`
+- `console.error()`
+- `console.info()`
+- `console.log()`
+- `console.warn()`
 
 ## `WorkspaceIndicators`
 

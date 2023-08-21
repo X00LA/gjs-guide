@@ -227,9 +227,9 @@ as its child.
 | Created In          | `/ui/panel.js/ActivitiesButton._init()`                     |
 | Style Class         | `#panelActivities StBoxLayout`                              |
 
-Dots inside `WorkspaceIndicators` called `WorkspaceDot` and it uses `.scaleIn()`
-and `.scaleOutAndDestroy()` to animate the dots when the workspace is
-getting changed:
+The dots inside `WorkspaceIndicators` are instance of `WorkspaceDot`.
+`WorkspaceDot` uses `.scaleIn()` and `.scaleOutAndDestroy()` to animate the dots
+when the workspace is getting changed:
 
 | Type                | Where                                                |
 | ------------------- | ---------------------------------------------------- |

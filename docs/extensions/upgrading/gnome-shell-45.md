@@ -214,6 +214,30 @@ If you are using `Clutter.Event.button` in your code you should use
 `log()` is an alias for `console.log()` now.
 Also, `logError()` has been removed and you should use `console.error()` instead.
 
+## `WorkspaceIndicators`
+
+`ActivitiesButton` no longer has a label. Instead, it uses `WorkspaceIndicators`
+as its child.
+
+| Type                | Where                                                       |
+| ------------------- | ----------------------------------------------------------- |
+| Implementation Path | `/ui/main.js/panel.WorkspaceIndicators`                     |
+| Direct Access       | `/ui/main.js/panel.statusArea.activities.get_first_child()` |
+| Created In          | `/ui/main.js/panel.ActivitiesButton._init()`                |
+| Style Class         | `#panelActivities StBoxLayout`                              |
+
+Dots inside `WorkspaceIndicators` called `WorkspaceDot` and it uses `.scaleIn()`
+and `.scaleOutAndDestroy()` to animate the dots when the workspace is
+getting changed:
+
+| Type                | Where                                                |
+| ------------------- | ---------------------------------------------------- |
+| Implementation Path | `/ui/main.js/panel.WorkspaceDot`                     |
+| Style Class         | `.workspace-dot` (`#panelActivities .workspace-dot`) |
+
+We also have `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for
+inactive workspace dots.
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js

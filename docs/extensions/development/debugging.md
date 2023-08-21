@@ -96,23 +96,6 @@ The best practice is to keep logging to a minimum, focusing on unexpected events
 and failures. All logged messages are included in the system log, so excessive
 logging can even make debugging other applications more difficult.
 
-### Filtering by Extension
-
-::: warning
-This feature has limited usefulness, because it silences other messages from
-GNOME Shell and only works with the built-in [`log()`][logging-log] function
-(not [`console.log()`][console-log]).
-:::
-
-GNOME Shell extensions have a special feature available that can be used with
-`journald`. When the `GNOME_SHELL_EXTENSION_UUID` variable is set to your
-extension's UUID, it will filter out all messages except those logged by your
-extension with the global [`log()`][logging-log] function:
-
-```sh
-$ journalctl -f -o cat GNOME_SHELL_EXTENSION_UUID=example@gjs.guide
-```
-
 ## Looking Glass
 
 Looking Glass is a debugger and inspector, built into GNOME Shell. Note that it

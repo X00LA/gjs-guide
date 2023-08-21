@@ -157,7 +157,7 @@ that allows you to control the keyboard backlight.
 | Type           | Where                                                   |
 | -------------- | ------------------------------------------------------- |
 | Direct Access  | `/ui/main.js/panel.statusArea.quickSettings._backlight` |
-| Created In     | `/ui/main.js/panel.QuickSettings._init()`               |
+| Created In     | `/ui/panel.js/QuickSettings._init()`                    |
 | Style Class    | `.keyboard-brightness-item`                             |
 
 ## `Camera`
@@ -167,7 +167,7 @@ that allows you to control the keyboard backlight.
 | Type           | Where                                                |
 | -------------- | ---------------------------------------------------- |
 | Direct Access  | `/ui/main.js/panel.statusArea.quickSettings._camera` |
-| Created In     | `/ui/main.js/panel.QuickSettings._init()`            |
+| Created In     | `/ui/panel.js/QuickSettings._init()`                 |
 | Style Class    | `.privacy-indicator`                                 |
 
 ## `DND`
@@ -222,9 +222,9 @@ as its child.
 
 | Type                | Where                                                       |
 | ------------------- | ----------------------------------------------------------- |
-| Implementation Path | `/ui/main.js/panel.WorkspaceIndicators`                     |
+| Implementation Path | `/ui/panel.js/WorkspaceIndicators`                          |
 | Direct Access       | `/ui/main.js/panel.statusArea.activities.get_first_child()` |
-| Created In          | `/ui/main.js/panel.ActivitiesButton._init()`                |
+| Created In          | `/ui/panel.js/ActivitiesButton._init()`                     |
 | Style Class         | `#panelActivities StBoxLayout`                              |
 
 Dots inside `WorkspaceIndicators` called `WorkspaceDot` and it uses `.scaleIn()`
@@ -233,7 +233,7 @@ getting changed:
 
 | Type                | Where                                                |
 | ------------------- | ---------------------------------------------------- |
-| Implementation Path | `/ui/main.js/panel.WorkspaceDot`                     |
+| Implementation Path | `/ui/panel.js/WorkspaceDot`                          |
 | Style Class         | `.workspace-dot` (`#panelActivities .workspace-dot`) |
 
 We also have `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for

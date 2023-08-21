@@ -174,7 +174,7 @@ that allows you to control the keyboard backlight.
 `addClickAction()` is a new method for [draggable][draggable] that allows you to add
 [click action][click-action] to your draggable actor.
 
-## `Math.clamp`
+## `Math.clamp()`
 
 GNOME Shell 45 is offering [Math.clamp()][clamp] function and you can clamp numbers
 between a min and a max. This is only available in `extension.js`, not `prefs.js`.
@@ -187,19 +187,19 @@ There is a new `app` property in `MprisPlayer` that gives you
 ## `searchController`
 
 You can now get the `searchController` instance by
-`ui.main.overview.searchController`.
+`/ui/main.js/overview.searchController`.
 
-## `SearchController` Provider
+### `SearchController` Provider
 
 `SearchController` now offers `addProvider()` and `removeProvider()` so you can
 add and remove the search provider object easier.
 
-## `Panel.toggleQuickSettings`
+## `Panel.toggleQuickSettings()`
 
 GNOME Shell 45 added `toggleQuickSettings()` to the panel. You can toggle
 quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 
-## `Panel.toggleAppMenu`
+## `Panel.toggleAppMenu()`
 
 GNOME Shell 45 removed `Panel.toggleAppMenu()` since the keyboard shortcut
 for app menu has been removed.
@@ -208,6 +208,11 @@ for app menu has been removed.
 
 If you are using `Clutter.Event.button` in your code you should use
 `Clutter.Event.get_button()` instead.
+
+## `log()` and `logError()`
+
+`log()` is an alias for `console.log()` now.
+Also, `logError()` has been removed and you should use `console.error()` instead.
 
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js

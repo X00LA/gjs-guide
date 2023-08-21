@@ -116,6 +116,7 @@ The properties and methods you can use:
 | `uuid` | `string` | uuid value |
 | `dir` | `Gio.File` | Extension directory |
 | `path` | `string` | Extension path |
+| `metadata` | `object` | metadata object from `metadata.json` |
 
 ## `prefs.js`
 
@@ -156,7 +157,7 @@ that allows you to control the keyboard backlight.
 | Type           | Where                                                   |
 | -------------- | ------------------------------------------------------- |
 | Direct Access  | `/ui/main.js/panel.statusArea.quickSettings._backlight` |
-| Created In     | `/ui/main.js/panel.QuickSettings._init()`               |
+| Created In     | `/ui/panel.js/QuickSettings._init()`                    |
 | Style Class    | `.keyboard-brightness-item`                             |
 
 ## `Camera`
@@ -166,7 +167,7 @@ that allows you to control the keyboard backlight.
 | Type           | Where                                                |
 | -------------- | ---------------------------------------------------- |
 | Direct Access  | `/ui/main.js/panel.statusArea.quickSettings._camera` |
-| Created In     | `/ui/main.js/panel.QuickSettings._init()`            |
+| Created In     | `/ui/panel.js/QuickSettings._init()`                 |
 | Style Class    | `.privacy-indicator`                                 |
 
 ## `DND`
@@ -174,7 +175,7 @@ that allows you to control the keyboard backlight.
 `addClickAction()` is a new method for [draggable][draggable] that allows you to add
 [click action][click-action] to your draggable actor.
 
-## `Math.clamp`
+## `Math.clamp()`
 
 GNOME Shell 45 is offering [Math.clamp()][clamp] function and you can clamp numbers
 between a min and a max. This is only available in `extension.js`, not `prefs.js`.
@@ -187,19 +188,19 @@ There is a new `app` property in `MprisPlayer` that gives you
 ## `searchController`
 
 You can now get the `searchController` instance by
-`ui.main.overview.searchController`.
+`/ui/main.js/overview.searchController`.
 
-## `SearchController` Provider
+### `SearchController` Provider
 
 `SearchController` now offers `addProvider()` and `removeProvider()` so you can
 add and remove the search provider object easier.
 
-## `Panel.toggleQuickSettings`
+## `Panel.toggleQuickSettings()`
 
 GNOME Shell 45 added `toggleQuickSettings()` to the panel. You can toggle
 quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 
-## `Panel.toggleAppMenu`
+## `Panel.toggleAppMenu()`
 
 GNOME Shell 45 removed `Panel.toggleAppMenu()` since the keyboard shortcut
 for app menu has been removed.
@@ -208,6 +209,44 @@ for app menu has been removed.
 
 If you are using `Clutter.Event.button` in your code you should use
 `Clutter.Event.get_button()` instead.
+
+## Logging
+
+`log()` is just an alias for `console.log()` now and you no longer can filter
+`journald` by `GNOME_SHELL_EXTENSION_UUID` and `GNOME_SHELL_EXTENSION_NAME`.
+
+`console.log()` isn't new in GNOME Shell 45 but if you are still using `log()`
+for different log levels, you can use `console` instead:
+
+- `console.debug()`
+- `console.error()`
+- `console.info()`
+- `console.log()`
+- `console.warn()`
+
+## `WorkspaceIndicators`
+
+`ActivitiesButton` no longer has a label. Instead, it uses `WorkspaceIndicators`
+as its child.
+
+| Type                | Where                                                       |
+| ------------------- | ----------------------------------------------------------- |
+| Implementation Path | `/ui/panel.js/WorkspaceIndicators`                          |
+| Direct Access       | `/ui/main.js/panel.statusArea.activities.get_first_child()` |
+| Created In          | `/ui/panel.js/ActivitiesButton._init()`                     |
+| Style Class         | `#panelActivities StBoxLayout`                              |
+
+The dots inside `WorkspaceIndicators` are instance of `WorkspaceDot`.
+`WorkspaceDot` uses `.scaleIn()` and `.scaleOutAndDestroy()` to animate the dots
+when the workspace is getting changed:
+
+| Type                | Where                                                |
+| ------------------- | ---------------------------------------------------- |
+| Implementation Path | `/ui/panel.js/WorkspaceDot`                          |
+| Style Class         | `.workspace-dot` (`#panelActivities .workspace-dot`) |
+
+There is also `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for
+inactive workspace dots.
 
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js

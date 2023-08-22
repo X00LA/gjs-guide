@@ -7,86 +7,105 @@ title: Port Extensions to GNOME Shell 45
 ## ESM
 
 GNOME Shell 45 moved to ESM (ECMAScript modules). That means you **MUST** use
-the standard `import` instead of using old `imports`.
+the standard `import` declaration instead of relying on the previous `imports.*`
+approach.
 
-For example, you can see the difference between the old way and the new ESM way:
+Here're some examples of importing modules in the old and the new way:
 
--
-    ```js
+- importing GObject-Introspection generated (gi) libraries
+
+    ```js:no-line-numbers
+    // Before GNOME 45
     const GLib = imports.gi.GLib;
-    ```
 
-    ```js
+    // GNOME 45
     import GLib from 'gi://GLib';
     ```
--
-    ```js
+
+- importing versioned gi libraries
+
+    ```js:no-line-numbers
+    // Before GNOME 45
     imports.gi.versions.Soup = '3.0';
     const Soup = imports.gi.Soup;
-    ```
 
-    ```js
+    // GNOME 45
     import Soup from 'gi://Soup?version=3.0';
     ```
--
-    ```js
-    const Main = imports.ui.main;
-    ```
 
-    ```js
+- importing native GNOME Shell modules (e.g., from the [ui
+  directory](https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/main/js/ui))
+
+    ```js:no-line-numbers
+    // Before GNOME 45
+    const Main = imports.ui.main;
+
+    // GNOME 45
     import * as Main from 'resource:///org/gnome/shell/ui/main.js';
     ```
--
-    ```js
-    const {panel, wm} = imports.ui.main;
-    ```
 
-    ```js
-    import {panel, wm} from 'resource:///org/gnome/shell/ui/main.js';
-    ```
--
-    ```js
+- importing native GNOME Shell modules (e.g., from the [misc
+  directory](https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/main/js/misc))
+
+
+    ```js:no-line-numbers
+    // Before GNOME 45
     const Util = imports.misc.util;
-    ```
 
-    ```js
+    // GNOME 45
     import * as Util from 'resource:///org/gnome/shell/misc/util.js';
     ```
--
-    ```js
-    const Me = imports.misc.extensionUtils.getCurrentExtension();
-    const MyModule = Me.imports.MyModule;
+
+- importing parts of a module
+
+    ```js:no-line-numbers
+    // Before GNOME 45
+    const {panel, wm} = imports.ui.main;
+
+    // GNOME 45
+    import {panel, wm} from 'resource:///org/gnome/shell/ui/main.js';
     ```
 
-    ```js
+- importing your own modules that are part of your extension's code base
+
+    ```js:no-line-numbers
+    // Before GNOME 45
+    const Me = imports.misc.extensionUtils.getCurrentExtension();
+    const MyModule = Me.imports.MyModule;
+
+    // GNOME 45
     import * as MyModule from './MyModule.js';
     ```
 
-The GNOME Shell resource path in `prefs.js` is a little bit different from
-`extension.js`.
+::: warning <code>extension.js</code> vs <code>prefs.js</code>
+The GNOME Shell resource path to be used while importing from within `prefs.js`
+is a bit different compared to imports in `extension.js`. In `prefs.js`, resource
+paths start with `resource:///org/gnome/Shell/Extensions/js/`, while in the `extension.js`
+case, they start with `resource:///org/gnome/shell/`.
 
-For example, here we get the `misc.config` module:
+For example, here's how you'd import the `misc/config` module:
 
-In `extension.js`:
+- In `extension.js`:
 
-```js
-import * as Config from 'resource:///org/gnome/shell/misc/config.js';
-```
+    ```js:no-line-numbers
+    import * as Config from 'resource:///org/gnome/shell/misc/config.js';
+    ```
 
-and in `prefs.js` (please note the path is case sensitive):
+-  in `prefs.js` (please note the path is case sensitive):
 
-```js
-import * as Config from 'resource:///org/gnome/Shell/Extensions/js/misc/config.js';
-```
+    ```js:no-line-numbers
+    import * as Config from 'resource:///org/gnome/Shell/Extensions/js/misc/config.js';
+    ```
+:::
 
 ### `shell-version`
 
 Since ESM files contain `import` and `export` keywords, your extension modules
-won't be compatible with older GNOME Shell versions. So you should remove
-the old shell versions and only use `45` in `shell-version`.
+won't be compatible with older GNOME Shell versions. You should remove the old
+shell versions and only use `45` in `shell-version` in your `metadata.json`!
 
-The good news is that [e.g.o][ego] supports multi versioning. So you can still
-send multiple packages with different shell versions.
+The good news is that [e.g.o][ego] supports multi versioning - you can still
+submit multiple packages with different shell versions.
 
 ## `extension.js`
 
@@ -97,10 +116,10 @@ send multiple packages with different shell versions.
 ## `extensionUtils`
 
 `extensionUtils` no longer contains helper functions extensions usually use.
-Instead, you can use `Extension` and `ExtensionBase` properties and methods.
+Instead, you can use `Extension`'s and `ExtensionBase`'s properties and methods.
 
-Also `extension` module is offering translation functions (`gettext`, `ngettext`
-and `pgettext`).
+Additionally, the `extension` module is offering translation functions (`gettext`,
+`ngettext` and `pgettext`).
 
 For example, here we use `getSettings()` and `gettext()`:
 
@@ -110,13 +129,13 @@ The properties and methods you can use:
 
 | Property/Method | Output | Description |
 | - | - | - |
-| `initTranslations()` | `null` | Don't use this method anymore. Only specify `gettext-domain` in `metadata.json`. GNOME Shell can automatically initiate the translation for you when it sees the `gettext-domain` key in `metadata.json`. |
+| `initTranslations()` | `null` | Consider this method deprecated. Only specify `gettext-domain` in `metadata.json`. GNOME Shell can automatically initiate the translation for you when it sees the `gettext-domain` key in `metadata.json`. |
 | `getSettings()` | `Gio.Settings` | Still can read `settings-schema` from `metadata.json`. |
 | `openPreferences()` | `null` | Opens the preferences window if your extension has one. |
-| `uuid` | `string` | uuid value |
-| `dir` | `Gio.File` | Extension directory |
-| `path` | `string` | Extension path |
-| `metadata` | `object` | metadata object from `metadata.json` |
+| `uuid` | `string` | Extension's UUID value |
+| `dir` | `Gio.File` | Extension's directory path as an instance of `Gio.File` |
+| `path` | `string` | Extension's directory path as a string |
+| `metadata` | `object` | Metadata object built from `metadata.json` |
 
 ## `prefs.js`
 
@@ -124,7 +143,8 @@ If your extension is using `prefs.js`, you should export a default class
 extending `ExtensionPreferences` from the `prefs` module with
 `fillPreferencesWindow` method.
 
-All `ExtensionBase`'s properties and methods mentioned before can be used here.
+All `ExtensionBase`'s properties and methods mentioned before can be used here
+as well.
 
 Just like the `extension` module, the `prefs` module is also offering
 translation functions.
@@ -136,13 +156,16 @@ translation functions.
 [misc.animationUtils][animation-utils] is a new module in GNOME Shell 45
 that offers some animation convenience tools.
 
-For example, `wiggle()` can animate an actor (ie. `St.Entry`) in X axis or
-`adjustAnimationTime()` can change the animation time.
+Examples include:
+
+- `wiggle()` - can animate an actor (e.g., `St.Entry`) in X axis
+- `adjustAnimationTime()` - can change the animation time
+- [and more...][animation-utils]
 
 ## `BackgroundAppMenuItem`
 
-`BackgroundAppMenuItem` is using spinner animation that can start spinning
-on quitting the app.
+`BackgroundAppMenuItem` uses spinner animation that can start spinning
+when quitting the app represented by the `BackgroundAppMenuItem` instance.
 
 | Type        | Where                                                        |
 | ----------- | ------------------------------------------------------------ |
@@ -162,7 +185,8 @@ that allows you to control the keyboard backlight.
 
 ## `Camera`
 
-[ui.status.camera][camera] is a new indicator to show the camera device is in use.
+[ui.status.camera][camera] is a new indicator to show when user's camera device is
+in use.
 
 | Type           | Where                                                |
 | -------------- | ---------------------------------------------------- |
@@ -172,13 +196,14 @@ that allows you to control the keyboard backlight.
 
 ## `DND`
 
-`addClickAction()` is a new method for [draggable][draggable] that allows you to add
-[click action][click-action] to your draggable actor.
+`addClickAction()` is a new method for [draggable][draggable]. It allows you to
+add [click action][click-action] to your draggable actor.
 
 ## `Math.clamp()`
 
-GNOME Shell 45 is offering [Math.clamp()][clamp] function and you can clamp numbers
-between a min and a max. This is only available in `extension.js`, not `prefs.js`.
+GNOME Shell 45 adds [Math.clamp()][clamp] function. You can clamp numbers
+between some min and max values. This is only available in `extension.js`, and
+not in `prefs.js`.
 
 ## `MprisPlayer.app`
 
@@ -193,22 +218,22 @@ You can now get the `searchController` instance by
 ### `SearchController` Provider
 
 `SearchController` now offers `addProvider()` and `removeProvider()` so you can
-add and remove the search provider object easier.
+add and remove the search provider objects easier.
 
-## `Panel.toggleQuickSettings()`
+## `Panel.toggleQuickSettings()` addition
 
-GNOME Shell 45 added `toggleQuickSettings()` to the panel. You can toggle
+GNOME Shell 45 adds `toggleQuickSettings()` to the panel. You can toggle
 quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 
-## `Panel.toggleAppMenu()`
+## `Panel.toggleAppMenu()` removal
 
-GNOME Shell 45 removed `Panel.toggleAppMenu()` since the keyboard shortcut
+GNOME Shell 45 removs `Panel.toggleAppMenu()` since the keyboard shortcut
 for app menu has been removed.
 
-## `Clutter.Event.button`
+## `Clutter.Event.get_button()`
 
-If you are using `Clutter.Event.button` in your code you should use
-`Clutter.Event.get_button()` instead.
+If you are using `Clutter.Event.button` property in your code, you should use
+the new `Clutter.Event.get_button()` method instead.
 
 ## Logging
 
@@ -216,7 +241,7 @@ If you are using `Clutter.Event.button` in your code you should use
 `journald` by `GNOME_SHELL_EXTENSION_UUID` and `GNOME_SHELL_EXTENSION_NAME`.
 
 `console.log()` isn't new in GNOME Shell 45 but if you are still using `log()`
-for different log levels, you can use `console` instead:
+for different log levels, you should use `console.*` functions instead:
 
 - `console.debug()`
 - `console.error()`
@@ -236,9 +261,9 @@ as its child.
 | Created In          | `/ui/panel.js/ActivitiesButton._init()`                     |
 | Style Class         | `#panelActivities StBoxLayout`                              |
 
-The dots inside `WorkspaceIndicators` are instance of `WorkspaceDot`.
+The dots inside `WorkspaceIndicators` are instances of `WorkspaceDot`.
 `WorkspaceDot` uses `.scaleIn()` and `.scaleOutAndDestroy()` to animate the dots
-when the workspace is getting changed:
+when workspaces are being added or removed:
 
 | Type                | Where                                                |
 | ------------------- | ---------------------------------------------------- |

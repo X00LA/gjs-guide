@@ -1,3 +1,5 @@
+/* eslint-disable no-await-in-loop */
+
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 

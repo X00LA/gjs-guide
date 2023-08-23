@@ -277,43 +277,9 @@ overrides:
         - varsIgnorePattern: (.*)
           argsIgnorePattern: ^(unused|_)
       # JSDoc comments are checked, but not required
-      jsdoc/require-jsdoc: warn
-
-  # GNOME Shell won't use ESM until GNOME 45
-  - files: guides/**
-    parserOptions:
-      sourceType: module
+      jsdoc/require-jsdoc: off
 
   # Review Guidelines contain intentional errors/warnings
   - files: extensions/review-guidelines/**
     rules:
       no-useless-constructor: off
-      jsdoc/require-jsdoc: off
-
-  - files: extensions/upgrading/legacy-documentation/importsModulesExporting.js
-    rules:
-      func-style: off
-      jsdoc/require-jsdoc: off
-
-  # FIXME: these are errors to be fixed
-  - files:
-      - guides/gio/file-operations/gfileEnumerator.js
-      - guides/gjs/asynchronous-programming/promiseAwait.js
-    rules:
-      no-await-in-loop: warn
-
-  # TODO: these are temporary exceptions to get the CI working
-  - files:
-      - extensions/development/accessibility/popupMenuPopupSwitchMenuItem.js
-      - extensions/topics/quick-settings/extension.js
-      - extensions/topics/quick-settings/quickSettingsSystemIndicator.js
-      - extensions/topics/search-provider/extension.js
-      - extensions/topics/search-provider/searchProvider.js
-      - guides/gio/dbus/gdbusGActionExport.js
-      - guides/gio/dbus/gdbusProxyWrapper.js
-      - guides/gio/dbus/gdbusProxyWrapperConstructor.js
-      - guides/gio/dbus/gdbusServiceExport.js
-    rules:
-      func-style: off
-      no-undef: off
-      no-unused-vars: off

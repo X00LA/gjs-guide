@@ -248,7 +248,7 @@ very straight-forward:
 The only benefit to enumerating files manually, is the ability to query
 multiple files in a single call, which may have better performance:
 
-@[code js](@src/guides/gio/file-operations/gfileEnumerator.js)
+@[code{3-} js](@src/guides/gio/file-operations/gfileEnumerator.js)
 
 [gfilegetchild]: https://gjs-docs.gnome.org/gio20/gio.file#method-get_child
 [gfilegetparent]: https://gjs-docs.gnome.org/gio20/gio.file#method-get_parent

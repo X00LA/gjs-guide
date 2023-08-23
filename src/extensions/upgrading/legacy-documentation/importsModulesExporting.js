@@ -1,3 +1,4 @@
+/* eslint-disable func-style */
 /* exported: exportedFunction, exportedFunctionWrapper, ExportedClass */
 
 // Any imports this module needs itself must also be imported here

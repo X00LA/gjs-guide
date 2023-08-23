@@ -277,7 +277,7 @@ proxies.
 
 Below is an example of how a proxy wrapper is created from an XML interface:
 
-@[code js](@src/guides/gio/dbus/gdbusProxyWrapperCreation.js)
+@[code{4-23} js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
 
 Now that we have created a reusable class, we can easily create client proxies
 for an interface. The proxy will be created synchronously or asynchronously
@@ -300,7 +300,7 @@ The arguments passed to the `asyncCallback` are as follows:
 
 Here are examples for both synchronous and asynchronous construction:
 
-@[code js](@src/guides/gio/dbus/gdbusProxyWrapperConstructor.js)
+@[code{26-44} js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
 
 #### Using a Proxy Wrapper
 
@@ -308,7 +308,7 @@ With our proxy wrapper class, we can create a `Gio.DBusProxy` that has methods,
 properties and signals all set up for us. Below are some examples of how to use
 a proxy created from a wrapper:
 
-@[code js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
+@[code{47-106} js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
 
 
 ## Services
@@ -334,24 +334,7 @@ Now that we know how to own a well-known name, let's get to exporting our
 service interface. We'll use the same XML definition from the earlier example,
 since it has one of everything:
 
-```js
-const interfaceXml = `
-<node>
-  <interface name="guide.gjs.Test">
-    <method name="SimpleMethod"/>
-    <method name="ComplexMethod">
-      <arg type="s" direction="in" name="input"/>
-      <arg type="u" direction="out" name="length"/>
-    </method>
-    <signal name="TestSignal">
-      <arg name="type" type="s"/>
-      <arg name="value" type="b"/>
-    </signal>
-    <property name="ReadOnlyProperty" type="s" access="read"/>
-    <property name="ReadWriteProperty" type="b" access="readwrite"/>
-  </interface>
-</node>`;
-```
+@[code{5-20} js](@src/guides/gio/dbus/gdbusService.js)
 
 GJS provides a convenience function for creating a service, which takes an XML
 definition and a class instance. The function is called
@@ -362,7 +345,7 @@ The class can be either a plain JavaScript class or a GObject subclass, as long
 as it implements the defined methods and properties. Changes to property values
 and other signals must be emitted manually.
 
-@[code js](@src/guides/gio/dbus/gdbusServiceClass.js)
+@[code{23-61} js](@src/guides/gio/dbus/gdbusService.js)
 
 When a property is set by a client of your service, the setter will be passed
 the return value of [`GLib.Variant.deepUnpack()`][gjs-deepunpack]. When a client
@@ -377,7 +360,7 @@ and signals.
 If you choose to follow the same pattern, just be sure that is done before you
 export the service:
 
-@[code js](@src/guides/gio/dbus/gdbusServiceExport.js)
+@[code{64-93} js](@src/guides/gio/dbus/gdbusService.js)
 
 [gjs-deepunpack]: https://gjs.guide/guides/glib/gvariant.html#deepunpack
 [gjs-wrapjsobject]: https://gjs-docs.gnome.org/gjs/overrides.md#gio-dbusexportedobject-wrapjsobject
@@ -415,13 +398,13 @@ supports both of these.
 
 Below are a few examples of how to create each type of action:
 
-@[code js](@src/guides/gio/dbus/gdbusGAction.js)
+@[code{5-34} js](@src/guides/gio/dbus/gdbusGAction.js)
 
 Once you've created actions, you will want to add them to a group so that they
 can be exported over D-Bus. The exported actions will be playing the part of the
 "server" in this case.
 
-@[code js](@src/guides/gio/dbus/gdbusGActionExport.js)
+@[code{37-51} js](@src/guides/gio/dbus/gdbusGAction.js)
 
 Now any number of other processes can act as clients by using a
 [`Gio.DBusActionGroup`][gdbusactiongroup]. This class implements the

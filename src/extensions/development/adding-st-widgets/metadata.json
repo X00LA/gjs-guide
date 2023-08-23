@@ -1,8 +1,8 @@
 {
-    "name": "St widget Extension",
-    "description": "st widget extension serving as an example",
-    "uuid": "st_wgt_example@shell.gnome.org",
-    "shell-version": [
-      "44"
-    ]
-  }
+    
+  "uuid": "st_wgt_example@shell.gnome.org",
+  "name": "St widget Extension",
+  "description": "st widget extension serving as an example",
+  "shell-version": ["44"]
+
+}

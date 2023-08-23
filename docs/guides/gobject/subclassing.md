@@ -22,7 +22,7 @@ function takes a dictionary of GObject attributes as the first argument, and a
 JavaScript class declaration as its second argument.
 
 Below is an example of a GObject class declaration with a
-[`GTypeName`](#gtypename), [`Properties`](#properties) and [`Signals`](#signals)
+[`GTypeName`](#gtype-name), [`Properties`](#properties) and [`Signals`](#signals)
 defined.
 
 @[code js](@src/guides/gobject/subclassing/object.js)
@@ -30,7 +30,7 @@ defined.
 ## GTypeName
 
 ::: tip
-See the [`GType`](gtype.md#gtypename) guide for detailed information about the
+See the [`GType`](gtype.md#gtype-name) guide for detailed information about the
 value of this field.
 :::
 

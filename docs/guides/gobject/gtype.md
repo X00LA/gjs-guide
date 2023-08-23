@@ -4,96 +4,84 @@ title: GType
 
 # GType
 
-GType is the foundation of the GObject system. Although it is rarely necessary to interact with a GType directly in GJS, there are some situations where you may need to pass a GType as a function argument or in a class definition.
+GType is the foundation of the GObject system. Although it is rarely necessary
+to interact with a GType directly in GJS, there are some situations where you
+may need to pass a GType as a function argument or in a class definition.
 
 ## GType Object
 
-Every GObject class has a static `$gtype` property that gives a GType object for the given type. This is the proper way to find the GType given an object or a class. For a class, `GObject.type_from_name('GtkLabel')` would work too if you know the GType name, but only if you had previously constructed a `Gtk.Label` object.
+Every GObject class has a static `$gtype` property that holds a GType object for
+the given type. This is the proper way to find the GType for an object class or
+instance. If an instance of the class has been constructed, you could also call
+[`GObject.type_from_name()`].
 
-```js
-const GObject = imports.gi.GObject;
+@[code{5-11} js:no-line-numbers](@src/guides/gobject/gtype/object.js)
 
-let objectInstance = new GObject.Object();
+To check the GType of a class instance, you can use the [`instanceof`] operator
+to compare it to a constructor object. This will return `true` for any parent
+type, including interfaces like `Gio.Icon`.
 
-// Both of these calls return the same GType object
-// expected output: [object GType for 'GObject']
-log(GObject.Object.$gtype);
-log(objectInstance.constructor.$gtype);
-```
+@[code{14-18} js:no-line-numbers](@src/guides/gobject/gtype/object.js)
 
-[`instanceof`][mdn-instanceof] can be used to compare an object instance to a **constructor object**.
+In many cases, you can pass the constructor object instead of a GType, which is
+often more convenient and idiomatic in JavaScript.
 
-```js
-log(typeof objectInstance);
-// expected output: object
+@[code{21-28} js:no-line-numbers](@src/guides/gobject/gtype/object.js)
 
-log(objectInstance instanceof GObject.Object);
-// expected output: true
-```
+[`GObject.type_from_name()`]: https://gjs-docs.gnome.org/gobject20/gobject.type_from_name
+[`constructor`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object/constructor
+[`instanceof`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/instanceof
 
-[mdn-instanceof]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/instanceof
+## GType Name
 
-## GTypeName
+The `name` property of a GType object gives the GType name as a string (the same
+name passed to [`GObject.type_from_name()`]). This is the proper way to find the
+type name for an object class or instance. By default, the GType name of a
+subclass in GJS will be the JavaScript class name prefixed with `Gjs_`:
 
-The `name` property of a GType object gives the GType name as a string ('GObject' in the example above). This is the proper way to find the type name given an object or a class. By default, the GType name of a subclass in GJS will be the class name prefixed with `Gjs_`:
+@[code{8-21} js:no-line-numbers](@src/guides/gobject/gtype/name.js)
 
-```js
-const GObject = imports.gi.GObject;
+In most cases you will not need to specify your own name, however, this may be
+useful when creating a GtkBuilder template class. To set the GType name, pass
+it as the value for the `GTypeName` property to `GObject.registerClass()`.
 
-const MySubclass = GObject.registerClass({
-}, class MySubclass extends GObject.Object {
-});
-
-let obj = new GObject.Object();
-let myObject = new Subclass();
-
-// expected output: 'GObject'
-log(GObject.Object.$gtype.name);
-log(obj.constructor.$gtype.name);
-
-// expected output: 'Gjs_MySubclass'
-log(MySubclass.$gtype.name);
-log(myObject.constructor.$gtype.name);
-```
-
-In most cases you will not need to specify your own name, unless you are creating a GtkBuilder template class:
-
-```xml
+```xml:no-line-numbers
 <interface>
-  <template class="MyBox" parent="GtkBox">
+  <template class="Square" parent="GtkBox">
     <!-- Template Definition -->
   </template>
 </interface>
 ```
 
-To set the GType name, pass it as the value for the `GTypeName` property to `GObject.registerClass()`:
+@[code{27-37} js:no-line-numbers](@src/guides/gobject/gtype/name.js)
 
-```js
-const MyBox = GObject.registerClass({
-    GTypeName: 'MyBox',
-}, class MyBox extends Gtk.Box {
-});
 
-let box = new MyBox();
+## JavaScript Types
 
-// expected output: 'MyBox'
-log(MyBox.$gtype.name);
-log(box.constructor.$gtype.name);
-```
+::: warning
+`GObject.TYPE_JSOBJECT` is a boxed type, so it may not be used where a GObject
+is expected, such as with [`Gio.ListModel`].
+:::
+
+`GObject.TYPE_JSOBJECT` is a special `GType` in GJS, created so that JavaScript
+types that inherit from [`Object`] can be used with the GObject framework. This
+allows you to use them as [property types](subclassing.md#property-types) and
+in [signal parameters](subclassing.md#signal-parameters) in your GObject
+subclasses.
+
+This means that you may use `Object` and `Array` types, but also more complex
+types such as `Date` and `Function`. However, it will not allow you to use
+JavaScript [primitive data types] like `BigInt` or `Symbol`.
+
+@[code js](@src/guides/gobject/gtype/constants.js)
+
+[`Object`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+[`Gio.ListModel`]: https://gjs-docs.gnome.org/gio20/gio.listmodel
+[primitive data types]: https://developer.mozilla.org/docs/Glossary/Primitive
 
 ## Type Constants
 
-For convenience, GJS has predefined constants for a number of built-in types. Usually these will only be used when defining [properties](subclassing.md#properties) and [signals](subclassing.md#signals). These are equivalent to the `$gtype` property of a given object:
-
-```js
-if (GObject.Object.$gtype === GObject.TYPE_OBJECT)
-    log('equivalent');
-
-// All number types are based on JavaScript's Number
-if (GObject.TYPE_INT === Number.$gtype &&
-    GObject.TYPE_DOUBLE === Number.$gtype)
-    log('equivalent');
-```
+For convenience, GJS has predefined constants for most built-in types.
 
 | Constant                 | GLib             | JavaScript          |
 |--------------------------|------------------|---------------------|
@@ -117,56 +105,4 @@ if (GObject.TYPE_INT === Number.$gtype &&
 | `GObject.TYPE_VARIANT`   | `GVariant`       | `GLib.Variant`      |
 | `GObject.TYPE_GTYPE`     | `GType`          | `GObject.Type`      |
 | `GObject.TYPE_JSOBJECT`  | `GBoxed`         | `Object`            |
-
-
-### JavaScript Types
-
-`GObject.TYPE_JSOBJECT` is a special `GType` in GJS, created so that JavaScript types that inherit from [`Object`][js-object] can be used with the GObject framework. This allows you to use them as [properties][gobject-properties] and in [signal parameters][gobject-signals] in your GObject subclasses, and in some cases pass it to functions that take a `GType`.
-
-In particular, this means that you may use `Object` (ie. `{}`) and `Array` (ie. `[]`) types, but also more complex types such as `Date` and `Function`. Note that `GObject.TYPE_JSOBJECT` is a boxed type (`GObject.TYPE_BOXED`), so it may not be used where a GObject (`GObject.TYPE_OBJECT`) is expected such as with [`Gio.ListModel`][glistmodel].
-
-```js
-// A GObject subclass with JavaScript Object properties and signals
-const Example = GObject.registerClass({
-    Properties: {
-        'example-property': GObject.ParamSpec.jsobject(
-            'example-property',
-            'Example Property',
-            'A property that holds a JavaScript Object',
-            GObject.ParamFlags.READWRITE,
-            ''
-        ),
-    },
-    Signals: {
-        'example-signal': {
-            param_types: [GObject.TYPE_JSOBJECT],
-        },
-    },
-}, class Example extends GObject.Object {
-    get example_property() {
-        if (this._example_property === undefined)
-            this._example_property = {};
-            
-        return this._example_property;
-    }
-    
-    set example_property(obj) {
-        if (this.example_property === obj)
-            return;
-            
-        this._example_property = obj;
-        this.notify('example-object');
-    }
-    
-    emitExampleSignal(obj) {
-        this.emit('example-signal', obj);
-    }
-});
-```
-
-
-[js-object]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-[glistmodel]: https://gjs-docs.gnome.org/gio20/gio.listmodel
-[gobject-properties]: https://gjs.guide/guides/gobject/subclassing.html#properties
-[gobject-signals]: https://gjs.guide/guides/gobject/subclassing.html#signal-parameters
 

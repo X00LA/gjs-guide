@@ -4,202 +4,114 @@ title: The Basics
 
 # The Basics of GObject
 
-GObject is the base upon which most of the GNOME platform is built. This is a gentle introduction to using GObject in GJS, including constructing object, using properties and connecting to signals.
+GObject is the base upon which most of the GNOME platform is built. This is a
+gentle introduction to using GObject in GJS, including constructing objects,
+using properties and connecting to signals.
 
 ## GObject Construction
 
-The most common way to create a new GObject is using the `new` keyword. When constructing a GObject this way, you can pass a dictionary of properties:
+::: tip
+In rare cases, like the [`Gio.File`] interface, objects can not be constructed
+with the `new` operator and a constructor method must always be used.
+:::
 
-```js
-const Gtk = imports.gi.Gtk;
+The most common way to create a new GObject is using the [`new`] operator. When
+constructing a GObject this way, you can pass a dictionary of properties:
 
-let myLabel = new Gtk.Label({
-    label: 'Example',
-    visible: true,
-});
-```
+@[code{6-9} js:no-line-numbers](@src/guides/gobject/basics/construction.js)
 
-Many classes also have **constructor methods** you can use directly:
+Many classes also have static constructor methods you can use directly:
 
-```js
-const Gtk = imports.gi.Gtk;
+@[code{11-11} js:no-line-numbers](@src/guides/gobject/basics/construction.js)
 
-let myLabel = Gtk.Label.new('Example');
-```
+[`new`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/new
+[`Gio.File`]: https://gjs-docs.gnome.org/gio20/gio.file
 
 ## Properties
 
-GObject supports a property system that is slightly more powerful than native JavaScript properties.
+GObject supports a property system that is slightly more powerful than native
+JavaScript properties.
 
 ### Accessing Properties
 
-GObject properties may be retrieved and set using native property style access or GObject get/set methods.
+GObject properties may be retrieved and set using native property style access
+or GObject get and set methods.
 
-```js
-const Gtk = imports.gi.Gtk;
+@[code{8-20} js:no-line-numbers](@src/guides/gobject/basics/properties.js)
 
-let myLabel = Gtk.Label.new('Example');
-let value;
+GObject property names have a canonical form that is `kebab-cased`, however they
+are accessed differently depending on the situation:
 
-// Three different ways to get or set properties
-value = myLabel.visible;
-value = myLabel['visible'];
-value = myLabel.get_visible();
-
-myLabel.visible = true;
-myLabel['visible'] = true;
-myLabel.set_visible(true);
-```
-
-GObject property names have a canonical form that is `kebab-cased`, however they are accessed differently depending on the situation:
-
-```js
-const Gtk = imports.gi.Gtk;
-
-let myLabel = Gtk.Label.new('Example');
-let value;
-
-// If using native accessors, you can use `underscore_case` or `camelCase`
-value = myLabel.use_markup;
-value = myLabel.useMarkup;
-
-// Anywhere the property name is a string, you must use `kebab-case`
-myLabel['use-markup'] = true;
-myLabel.connect('notify::use-markup', () => {});
-
-// Getter and setter functions are always case sensitive
-value = myLabel.get_use_markup();
-myLabel.set_use_markup(true);
-```
+@[code{23-39} js:no-line-numbers](@src/guides/gobject/basics/properties.js)
 
 ### Property Change Notification
 
-Most GObject properties will emit the [`notify`][gobject-notify] signal when they are changed (more on [signals](#signals) below). You can connect to this signal in the form of `notify::property-name` to invoke a callback when it changes:
+Most GObject properties will emit [`GObject.Object::notify`] when the value is
+changed (more on [signals](#signals) below). You can connect to this signal in
+the form of `notify::property-name` to invoke a callback when it changes:
 
-```js
-const Gtk = imports.gi.Gtk;
+@[code{42-46} js:no-line-numbers](@src/guides/gobject/basics/properties.js)
 
-let myLabel = Gtk.Label.new('Example');
-
-let labelId = myLabel.connect('notify::label', (obj) => {
-    log(`New label is "${obj.label}"`);
-});
-```
-
-[gobject-notify]: https://gjs-docs.gnome.org/gobject20/gobject.object#signal-notify
+[`GObject.Object::notify`]: https://gjs-docs.gnome.org/gobject20/gobject.object#signal-notify
 
 ### Property Bindings
 
-GObject provides a simple way to bind a property between objects, which can be used to link the state of two objects. The direction and behavior can be controlled by the [`GObject.BindingFlags`][gobject-binding-flags] passed when the binding is created.
+GObject provides a simple way to bind a property between objects, which can be
+used to link the state of two objects. The direction and behavior can be
+controlled by the [`GObject.BindingFlags`] passed when the binding is created.
 
-```js
-const {GObject, Gtk} = imports.gi;
+@[code{49-63} js:no-line-numbers](@src/guides/gobject/basics/properties.js)
 
-let myBox = new Gtk.Box();
-let myLabel = Gtk.Label.new('Example');
+If you need to transform the value between the source and target, you can use
+[`GObject.Object.bind_property_full()`].
 
-// Bind the visibility of the box and label
-myBox.bind_property('visible', myLabel, 'visible',
-    GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL);
+@[code{66-74} js:no-line-numbers](@src/guides/gobject/basics/properties.js)
 
-// Try to make the properties different
-myBox.visible = !myLabel.visible;
-
-if (myBox.visible === myLabel.visible)
-    log('properties are equal!');
-```
-
-If you need to transform the value between the source and target, you can use [`bind_property_full`][bind-property-full].
-
-```js
-const {GObject, Gtk} = imports.gi;
-
-let button = new Gtk.Button({
-    label: 'go';
-});
-let entry = new Gtk.Entry({});
-
-entry.bind_property_full(
-    "text",
-    button,
-    "sensitive",
-    GObject.BindingFlags.DEFAULT,
-    (binding, value) => [true, !!value],
-    null,
-);
-```
-
-[gobject-binding-flags]: https://gjs-docs.gnome.org/gobject20/gobject.bindingflags
-[bind-property-full]: https://gjs-docs.gnome.org/gobject20/gobject.object#method-bind_property_with_closures
+[`GObject.BindingFlags`]: https://gjs-docs.gnome.org/gobject20/gobject.bindingflags
+[`GObject.Object.bind_property_full()`]: https://gjs-docs.gnome.org/gobject20/gobject.object#method-bind_property_with_closures
 
 ## Signals
 
-GObjects support a signaling system, similar to events and EventListeners in the JavaScript Web API. Here we will cover the basics of connecting and disconnection signals, as well as using callbacks.
+GObjects support a signaling system, similar to events and EventListeners in the
+JavaScript Web API. Here we will cover the basics of connecting and
+disconnection signals, as well as using callbacks.
 
 ### Connecting Signals
 
-Signals are connected by calling the `connect()` method, which returns a handler ID that is always truthy. Signals are disconnected by passing that ID to `disconnect()`:
+::: tip
+When a GObject is destroyed, all signal connections are destroyed with it.
+:::
 
-```js
-const Gtk = imports.gi.Gtk;
+Signals are connected by calling [`GObject.Object.prototype.connect()`], which
+returns a handler ID that is always truthy. Signals are disconnected by passing
+that ID to [`GObject.Object.prototype.disconnect()`]:
 
-let myLabel = Gtk.Label.new('Example');
+@[code{7-16} js:no-line-numbers](@src/guides/gobject/basics/signals.js)
 
-// Connecting a signal
-let handlerId = myLabel.connect('copy-clipboard', (label) => {
-    log('copy-clipboard emitted!');
-});
-
-// Disconnecting a signal
-if (handlerId)
-    myLabel.disconnect(handlerId);
-```
+[`GObject.Object.prototype.connect()`]: https://gjs-docs.gnome.org/gjs/overrides.md#gobject-object-connect
+[`GObject.Object.prototype.disconnect()`]: https://gjs-docs.gnome.org/gjs/overrides.md#gobject-object-disconnect
 
 ### Callback Arguments
 
-Signals often have multiple callback arguments, but the first is always the emitting object:
+Signals often have multiple callback arguments, but the first is always the
+emitting object:
 
-```js
-const Gtk = imports.gi.Gtk;
-
-let myLabel = Gtk.Label.new('Example');
-
-myLabel.connect('populate-popup', (label, menu) => {
-    log('populate-popup emitted!');
-
-    if (myLabel === label)
-        log('myLabel emitted the signal!');
-
-    if (menu instanceof Gtk.Menu)
-        log('it emitted it with a GtkMenu argument!');
-});
-```
+@[code{19-30} js:no-line-numbers](@src/guides/gobject/basics/signals.js)
 
 ### Callback Return Values
 
-In some cases, signals expect a return value (usually a `boolean`). The effect of the return value will be described in the documentation for the signal.
+::: warning
+A callback with no return value will implicitly return `undefined`, while
+an `async` function will implicitly return a `Promise`.
+:::
 
-```js
-const {Gdk, Gtk} = imports.gi;
+Some signals expect a return value, usually a `boolean`. The type and behavior
+of the return value will be described in the documentation for the signal.
 
-let myLabel = new Gtk.Label({
-    label: '<a href="https://www.gnome.org">GNOME</a>',
-    use_markup: true,
-});
+@[code{33-45} js:no-line-numbers](@src/guides/gobject/basics/signals.js)
 
-// The `activate-link` signal expects a boolean return value: true if the link
-// activation was handled by the callback or false if not
-myLabel.connect('activate-link', (label, uri) => {
-    log(`activate-link emitted for ${uri}`);
+Using an `async` function as a signal handler will return an implicit `Promise`,
+which will be coerced to a truthy value. If necessary, use a traditional
+`Promise` chain and return the expected value type explicitly.
 
-    // We'll return the success boolean returned by `Gtk.show_uri_on_window()`
-    if (uri.includes('gnome.org')) {
-        return Gtk.show_uri_on_window(label.get_toplevel(), uri,
-            Gdk.CURRENT_TIME);
-    }
-
-    // If we're not trying handling this link at all, we'll just return `false`
-    return false;
-});
-```
-
+@[code{47-52} js:no-line-numbers](@src/guides/gobject/basics/signals.js)

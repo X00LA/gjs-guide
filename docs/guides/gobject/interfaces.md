@@ -4,116 +4,65 @@ title: Interfaces
 
 # GObject Interfaces
 
-In plain JavaScript interfaces are usually informal and simply fulfilled by the presence of certain methods and properties on an object. However, you may recognize interfaces from TypeScript, where an object's type includes information about its capabilities. GObject interfaces are a way of ensuring that objects passed to C code have the right capabilities.
+In plain JavaScript interfaces are usually informal and simply fulfilled by the
+presence of certain methods and properties on an object. However, you may
+recognize interfaces from TypeScript, where an object's type includes
+information about its capabilities. GObject interfaces are a way of ensuring
+that objects passed to C code have the right capabilities.
 
-Take for example the [`GIcon`][gicon] interface, which is implemented by [`GFileIcon`][gfileicon] for file-based icons and [`GThemedIcon`][gthemedicon] for themed icons, among others. Any class implementing the interface can then be passed to objects like [`GtkImage`][gtkimage] which can display them in a user interface.
+For example, the [`Gio.Icon`] interface is implemented by [`Gio.FileIcon`] for
+file-based icons and [`Gio.ThemedIcon`] for themed icons. Instances of these
+classes, or a custom JavaScript implementation, can be passed to [`Gtk.Image`].
 
-
-[gicon]: https://gjs-docs.gnome.org/gio20/gio.icon
-[gfileicon]: https://gjs-docs.gnome.org/gio20/gio.fileicon
-[gthemedicon]: https://gjs-docs.gnome.org/gio20/gio.themedicon
-[gtkimage]: https://gjs-docs.gnome.org/gtk30/gtk.image
+[`Gio.Icon`]: https://gjs-docs.gnome.org/gio20/gio.icon
+[`Gio.FileIcon`]: https://gjs-docs.gnome.org/gio20/gio.fileicon
+[`Gio.ThemedIcon`]: https://gjs-docs.gnome.org/gio20/gio.themedicon
+[`Gtk.Image`]: https://gjs-docs.gnome.org/gtk40/gtk.image
 
 ## Implementing Interfaces
 
-Implementing an interface involves providing working implementations for class methods and properties defined by the interface.
+Implementing an interface involves providing working implementations for class
+methods and properties defined by the interface.
 
 ### Methods
 
-Interfaces that require methods to be implemented must have the corresponding virtual function defined in the class. For example, the virtual function for the `Gio.ListModel` method `get_item()` is `vfunc_get_item()`. When a caller invokes `Gio.ListModel.get_item()` on an object it will defer to the virtual function of the implementation.
+Interfaces that require methods to be implemented must have the corresponding
+virtual function defined in the class. For example, the virtual function for
+the `Gio.ListModel` method `get_item()` is `vfunc_get_item()`. When a caller
+invokes `Gio.ListModel.get_item()` on an object it will defer to the virtual
+function of the implementation.
 
-This is different from overriding a function in native JavaScript classes and interfaces, where the method should be overridden using the original member name.
+This is different from overriding a function in native JavaScript classes and
+interfaces, where the method should be overridden using the original member
+name.
 
-Below is an example implementation of the [`Gio.ListModel`][glistmodel] interface which only requires implementing three methods:
+Below is an example implementation of the [`Gio.ListModel`] interface which
+only requires implementing three methods:
 
-@[code js](@src/guides/gobject/interfaces/arrayStore.js)
-
-[glistmodel]: https://gjs-docs.gnome.org/gio20/gio.listmodel
+@[code{6-64} js](@src/guides/gobject/interfaces/implementation.js)
 
 ### Properties
 
-Interfaces that require properties to be implemented must have the GParamSpec overridden in the class registration, as well as the JavaScript getter and/or setter implemented.
+Interfaces that require properties to be implemented must have the GParamSpec
+overridden in the class registration, as well as the JavaScript getter and/or
+setter implemented.
 
-Below is an example of implementing the [`GtkOrientable`][gtkorientable] interface from Gtk3, which only requires implementing one property. The `orientation` property is a read-write property, so we implement both `get` and `set` functions and register it in the properties dictionary.
+Below is an example of implementing the [`GtkOrientable`] interface from GTK,
+which only requires implementing one property. The `orientation` property is a
+read-write property, so we implement both `get` and `set` functions and register
+it in the properties dictionary.
 
-```js
-imports.gi.versions.Gtk = '3.0';
-const {GObject, Gtk} = imports.gi;
+@[code{67-88} js](@src/guides/gobject/interfaces/implementation.js)
 
-
-var ExampleOrientable = GObject.registerClass({
-    Implements: [Gtk.Orientable],
-    Properties: {
-        'orientation': GObject.ParamSpec.override('orientation', Gtk.Orientable),
-    },
-}, class ExampleOrientable extends GObject.Object {
-
-    get orientation() {
-        if (this._orientation === undefined)
-            this._orientation = Gtk.Orientation.HORIZONTAL;
-
-        return this._orientation;
-    }
-
-    set orientation(value) {
-        if (this.orientation === value)
-            return;
-
-        this._orientation = value;
-        this.notify('orientation');
-    }
-});
-```
-
-[gtkorientable]: https://gjs-docs.gnome.org/gtk30/gtk.orientable
+[`GtkOrientable`]: https://gjs-docs.gnome.org/gtk40/gtk.orientable
 
 ### Multiple Interfaces
 
-It is also possible for a class to implement multiple interfaces. The example below is an incomplete example of a container widget implementing both `Gtk.Orientable` and `Gio.ListModel`:
+It is also possible for a class to implement multiple interfaces. The example
+below is an incomplete example of a container widget implementing both
+`Gtk.Orientable` and `Gio.ListModel`:
 
-```js
-const {Gio, GObject, Gtk} = imports.gi;
-
-var ListWidget = GObject.registerClass({
-    Implements: [Gio.ListModel, Gtk.Orientable],
-    Properties: {
-        'orientation': GObject.ParamSpec.override('orientation', Gtk.Orientable),
-    },
-}, class ListWidget extends Gtk.Widget {
-    constructor(params = {}) {
-        super(params);
-
-        this._children = [];
-    }
-
-    get orientation() {
-        if (this._orientation === undefined)
-            this._orientation = Gtk.Orientation.HORIZONTAL;
-
-        return this._orientation;
-    }
-
-    set orientation(value) {
-        if (this.orientation === value)
-            return;
-
-        this._orientation = value;
-        this.notify('orientation');
-    }
-
-    vfunc_get_item_type() {
-        return Gtk.Widget.$gtype;
-    }
-
-    vfunc_get_item(position) {
-        return this._children[position] || null;
-    }
-
-    vfunc_get_n_items() {
-        return this._children.length;
-    }
-});
-```
+@[code{91-130} js](@src/guides/gobject/interfaces/implementation.js)
 
 ## Defining Interfaces
 
@@ -130,9 +79,7 @@ The `Requires` field may also contain multiple other interfaces that are either
 implemented by the base type, or that the implementation is expected to. For
 example, `Requires: [GObject.Object, Gio.Action]` indicates that an
 implementation must provide methods, properties and emit signals from the
-[`Gio.Action`][gaction] interface, or be derived from a base type that does.
-
-[gaction]: https://gjs-docs.gnome.org/gio20/gio.action
+[`Gio.Action`] interface, or be derived from a base type that does.
 
 #### Defining Methods
 
@@ -149,115 +96,35 @@ overriding `vfunc_requiredMethod()`, you should override `requiredMethod()`.
 Properties defined on an interface must always be implemented, using
 `GObject.ParamSpec.override()` in the `Properties` class definition property.
 The implementation should also provide `get` and `set` methods for the
-property, as indicated by the [GObject Property Flags][gproperty-flags].
+property, as indicated by the [GObject Property Flags].
 
-[gproperty-flags]: subclassing.html#property-flags
+[GObject Property Flags]: subclassing.html#property-flags
 
 #### Defining Signals
 
 Signals defined on an interface do not need to be implemented. Typically
 interface definitions will provide emitter methods, such as with
-[`Gio.ListModel.items_changed()`][glistmodel-itemschanged], otherwise they can
-be emitted by calling [`GObject.Object.prototype.emit()`][gobject-emit] on an
-instance of the implementation.
-
-[gaction]: https://gjs-docs.gnome.org/gio20/gio.action
-[glistmodel-itemschanged]: https://gjs-docs.gnome.org/gio20/gio.listmodel#method-items_changed
-[gobject-emit]: https://gjs-docs.gnome.org/gjs/overrides.md#gobject-object-emit
+[`Gio.ListModel.items_changed()`], otherwise they can be emitted by calling
+[`GObject.Object.prototype.emit()`] on an instance of the implementation.
 
 ### A Simple Interface
 
 Below is a simple example of defining an interface that only requires
 `GObject.Object`:
 
-
-```js
-const GObject = imports.gi.GObject;
-
-const SimpleInterface = GObject.registerClass({
-    GTypeName: 'SimpleInterface',
-    Requires: [GObject.Object],
-    Properties: {
-        'simple-property': GObject.ParamSpec.boolean(
-            'simple-property',
-            'Simple property',
-            'A property that must be implemented',
-            GObject.ParamFlags.READABLE,
-            true
-        ),
-    },
-    Signals: {
-        'simple-signal': {},
-    },
-}, class SimpleInterface extends GObject.Interface {
-
-    /**
-     * By convention interfaces provide methods for emitting their signals, but
-     * you can always call `emit()` on the instance of an implementation.
-     */
-    emitSimple() {
-        this.emit('simple-signal');
-    }
-
-    /**
-     * Interfaces can define methods that MAY be implemented, by providing a
-     * default implementation.
-     */
-    optionalMethod() {
-        return true;
-    }
-
-    /**
-     * Interfaces can define methods that MUST be implemented, by throwing the
-     * special error `GObject.NotImplementedError()`.
-     */
-    requiredMethod() {
-        throw new GObject.NotImplementedError();
-    }
-});
-```
+@[code{5-44} js](@src/guides/gobject/interfaces/definition.js)
 
 Note that unlike with interfaces defined by C libraries, we override methods
 like `requiredMethod()` directly, not `vfunc_requiredMethod()`. Below is a
 minimal implementation of `SimpleInterface`:
 
-```js
-const GObject = imports.gi.GObject;
-
-const SimpleImplementation = GObject.registerClass({
-    Implements: [SimpleInterface],
-    Properties: {
-        'simple-property': GObject.ParamSpec.override('simple-property',
-            SimpleInterface),
-    },
-}, class SimpleImplementation extends GObject.Object {
-
-    get simple_property() {
-        return true;
-    }
-
-    requiredMethod() {
-        log('requiredMethod() implemented');
-    }
-});
-```
+@[code{47-61} js](@src/guides/gobject/interfaces/definition.js)
 
 Instances of the implementation can then be constructed like any class. The
 `instanceof` operator can be used to confirm the base class (i.e. `GObject`) and
 any interfaces it implements:
 
-```js
-const simpleInstance = new SimpleImplementation();
-
-if (simpleInstance instanceof GObject.Object)
-    log('An instance of a GObject');
-
-if (simpleInstance instanceof SimpleInterface)
-    log('An instance implementing SimpleInterface');
-
-if (!(simpleInstance instanceof Gio.ListModel))
-    log('Not an implementation of a list model');
-```
+@[code{110-119} js:no-line-numbers](@src/guides/gobject/interfaces/definition.js)
 
 ### A Complex Interface
 
@@ -265,84 +132,28 @@ More complex interfaces can also be defined that depend on other interfaces,
 including those defined in GJS. `ComplexInterface` depends on `Gio.ListModel`
 and `SimpleInterface`, while adding a property and a method.
 
-```js
-const {Gio, GObject} = imports.gi;
-
-const ComplexInterface = GObject.registerClass({
-    GTypeName: 'ComplexInterface',
-    Requires: [Gio.ListModel, SimpleInterface],
-    Properties: {
-        'complex-property': GObject.ParamSpec.boolean(
-            'complex-property',
-            'Complex property',
-            'A property that must be implemented',
-            GObject.ParamFlags.READABLE,
-            true
-        ),
-    },
-}, class ComplexInterface extends GObject.Interface {
-
-    complexMethod() {
-        throw new GObject.NotImplementedError();
-    }
-});
-```
+@[code{64-80} js](@src/guides/gobject/interfaces/definition.js)
 
 An implementation of this interface must then meet the requirements of
 `Gio.ListModel` and `SimpleInterface`, which both require `GObject.Object`. The
 following implementation of `ComplexInterface` will meet the requirements of:
 
-* `GObject.Object` by inheriting from [`Gio.ListStore`][gliststore], a subclass
-    of `GObject.Object` subclass
-* `Gio.ListModel` by inheriting from [`Gio.ListStore`][gliststore], which
-    implements `Gio.ListModel`
+* [`GObject.Object`] and [`Gio.ListModel`] by inheriting from [`Gio.ListStore`]
 * `SimpleInterface` by implementing its methods and properties
 * `ComplexInterface` by implementing its methods and properties
 
-```js
-const {Gio, GObject} = imports.gi;
-
-const ComplexImplementation = GObject.registerClass({
-    Implements: [Gio.ListModel, SimpleInterface, ComplexInterface],
-    Properties: {
-        'complex-property': GObject.ParamSpec.override('complex-property',
-            ComplexInterface),
-        'simple-property': GObject.ParamSpec.override('simple-property',
-            SimpleInterface),
-    },
-}, class ComplexImplementation extends Gio.ListStore {
-    get complex_property() {
-        return false;
-    }
-
-    get simple_property() {
-        return true;
-    }
-
-    complexMethod() {
-        log('complexMethod() implemented');
-    }
-
-    requiredMethod() {
-        log('requiredMethod() implemented');
-    }
-});
-```
+@[code{83-107} js](@src/guides/gobject/interfaces/definition.js)
 
 By using `instanceof`, we can confirm both the inheritance and interface support
 of the implementation:
 
-```js
-let complexInstance = new ComplexImplementation();
+@[code{122-131} js:no-line-numbers](@src/guides/gobject/interfaces/definition.js)
 
-if (complexInstance instanceof GObject.Object &&
-    complexInstance instanceof Gio.ListStore)
-    log('An instance with chained inheritance');
 
-if (complexInstance instanceof Gio.ListModel &&
-    complexInstance instanceof SimpleInterface &&
-    complexInstance instanceof ComplexInterface)
-    log('An instance implementing three interfaces');
-```
-
-[gliststore]: https://gjs-docs.gnome.org/gio20/gio.liststore
+[`GObject.Object`]: https://gjs-docs.gnome.org/gobject20/gobject.object
+[`GObject.Object.prototype.emit()`]: https://gjs-docs.gnome.org/gjs/overrides.md#gobject-object-emit
+[`Gio.Action`]: https://gjs-docs.gnome.org/gio20/gio.action
+[`Gio.ListModel`]: https://gjs-docs.gnome.org/gio20/gio.listmodel
+[`Gio.ListModel.get_item()`]: https://gjs-docs.gnome.org/gio20/gio.listmodel#method-get_item
+[`Gio.ListModel.items_changed()`]: https://gjs-docs.gnome.org/gio20/gio.listmodel#method-items_changed
+[`Gio.ListStore`]: https://gjs-docs.gnome.org/gio20/gio.liststore

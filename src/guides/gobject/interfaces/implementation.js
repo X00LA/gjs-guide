@@ -1,55 +1,24 @@
 import GObject from 'gi://GObject';
 import Gio from 'gi://Gio';
+import Gtk from 'gi://Gtk?version=4.0';
 
 
-var ArrayStore = GObject.registerClass({
+const ArrayStore = GObject.registerClass({
     Implements: [Gio.ListModel],
 }, class ArrayStore extends GObject.Object {
-    /* A native Array as internal storage for the list model */
     #items = [];
 
-    /**
-     * Gets the item at @position.
-     *
-     * If @position is greater than the number of items in the list, %null is
-     * returned. %null is never returned for a position that is smaller than
-     * the length of the list.
-     *
-     * @param {number} position - the position of the item to fetch
-     * @returns {GObject.Object|null} - the object at @position
-     */
     vfunc_get_item(position) {
         return this.#items[position] || null;
     }
 
-    /**
-     * Gets the item type of the list.
-     *
-     * All items in the model must of this type, or derived from it. If the
-     * type itself is an interface, the items must implement that interface.
-     *
-     * @returns {GObject.GType} the type of object in the list
-     */
     vfunc_get_item_type() {
         return GObject.Object;
     }
 
-    /**
-     * Gets the number of items in the list.
-     *
-     * Depending on the model implementation, calling this function may be
-     * less efficient than iterating the list with increasing values for
-     * position until `null` is returned.
-     *
-     * @returns {number} - a positive integer
-     */
     vfunc_get_n_items() {
         return this.#items.length;
     }
-
-    /*
-     * NOTE: The methods below are not part of the GListModel interface.
-     */
 
     /**
      * Insert an item in the list. If @position is greater than the number of
@@ -91,5 +60,71 @@ var ArrayStore = GObject.registerClass({
         // Remove the item and emit Gio.ListModel::items-changed
         this.#items.splice(position, 1);
         this.items_changed(position, 1, 0);
+    }
+});
+
+
+const OrientableObject = GObject.registerClass({
+    Implements: [Gtk.Orientable],
+    Properties: {
+        'orientation': GObject.ParamSpec.override('orientation',
+            Gtk.Orientable),
+    },
+}, class OrientableObject extends GObject.Object {
+    get orientation() {
+        if (this._orientation === undefined)
+            this._orientation = Gtk.Orientation.HORIZONTAL;
+
+        return this._orientation;
+    }
+
+    set orientation(value) {
+        if (this.orientation === value)
+            return;
+
+        this._orientation = value;
+        this.notify('orientation');
+    }
+});
+
+
+const OrientableWidget = GObject.registerClass({
+    Implements: [Gio.ListModel, Gtk.Orientable],
+    Properties: {
+        'orientation': GObject.ParamSpec.override('orientation',
+            Gtk.Orientable),
+    },
+}, class OrientableWidget extends Gtk.Widget {
+    constructor(params = {}) {
+        super(params);
+
+        this._children = [];
+    }
+
+    get orientation() {
+        if (this._orientation === undefined)
+            this._orientation = Gtk.Orientation.HORIZONTAL;
+
+        return this._orientation;
+    }
+
+    set orientation(value) {
+        if (this.orientation === value)
+            return;
+
+        this._orientation = value;
+        this.notify('orientation');
+    }
+
+    vfunc_get_item_type() {
+        return Gtk.Widget;
+    }
+
+    vfunc_get_item(position) {
+        return this._children[position] || null;
+    }
+
+    vfunc_get_n_items() {
+        return this._children.length;
     }
 });

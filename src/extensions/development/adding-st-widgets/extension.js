@@ -31,8 +31,8 @@ class Extension {
 
         // Add an icon
         const icon = new St.Icon({
-           icon_name: 'face-laugh-symbolic',
-           style_class: 'system-status-icon',
+            icon_name: 'face-laugh-symbolic',
+            style_class: 'system-status-icon',
         });
 
         this._indicator.add_child(icon);

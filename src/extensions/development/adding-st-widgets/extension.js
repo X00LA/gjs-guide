@@ -4,11 +4,11 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable no-undef */
 // eslint-disable-next-line no-unused-vars, no-undef
-const { GLib, Gio, Clutter } = imports.gi;
+const {GLib, Gio, Clutter} = imports.gi;
 // eslint-disable-next-line no-undef
 const Main = imports.ui.main;
-const { St } = imports.gi;
-const { GObject } = imports.gi;
+const {St} = imports.gi;
+const {GObject} = imports.gi;
 const PanelMenu = imports.ui.panelMenu;
 const PopupMenu = imports.ui.popupMenu;
 
@@ -16,9 +16,9 @@ const ExtensionUtils = imports.misc.extensionUtils;
 const Me = ExtensionUtils.getCurrentExtension();
 
 class Extension {
-  constructor() {
+    constructor() {
     // eslint-disable-next-line no-underscore-dangle
-    this._indicator = null;
+        this._indicator = null;
   }
 
   enable() {

@@ -1,11 +1,4 @@
-/* eslint-disable no-plusplus */
-/* eslint-disable no-underscore-dangle */
-/* eslint-disable no-console */
-/* eslint-disable no-unused-vars */
-/* eslint-disable no-undef */
-// eslint-disable-next-line no-unused-vars, no-undef
 const {GLib, Gio, Clutter} = imports.gi;
-// eslint-disable-next-line no-undef
 const Main = imports.ui.main;
 const {St} = imports.gi;
 const {GObject} = imports.gi;

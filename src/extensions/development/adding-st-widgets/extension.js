@@ -10,7 +10,7 @@ const Me = ExtensionUtils.getCurrentExtension();
 
 class Extension {
     constructor() {
-    // eslint-disable-next-line no-underscore-dangle
+    
         this._indicator = null;
     }
 

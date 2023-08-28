@@ -10,7 +10,6 @@ const Me = ExtensionUtils.getCurrentExtension();
 
 class Extension {
     constructor() {
-    
         this._indicator = null;
     }
 

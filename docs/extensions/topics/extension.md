@@ -32,48 +32,6 @@ using the `metadata` property.
 * `path` (`String`) — The extension directory as a path
     (JavaScript: read-only)
 
-### `ExtensionState`
-
-For each extension, GNOME Shell maintains an object that represents its state
-and metadata. This object can be retrieved using the static methods
-[`ExtensionBase.lookupByURL()`](#static-methods),
-[`Extension.lookupByUUID()`](#static-methods-1) and
-[`ExtensionPreferences.lookupByUUID()`](#static-methods-2)
-
-#### Properties
-
-* `metadata` (`Object`) — The contents of the `metadata.json` file
-    (JavaScript: read-only)
-* `uuid` (`String`) — The extension UUID
-    (JavaScript: read-only)
-* `type` ([`ExtensionType`]) — The extension type
-    (JavaScript: read-only)
-* `dir` ([`Gio.File`]) — The extension's directory as a `Gio.File`
-    (JavaScript: read-only)
-* `path` (`String`) — The extension's directory path as a string
-    (JavaScript: read-only)
-* `error` (`String`) — An error message or an empty string if no error is present
-    (JavaScript: read-only)
-* `hasPrefs` (`Boolean`) — Whether the extension has a preferences UI
-    (JavaScript: read-only)
-* `hasUpdate` (`Boolean`) — Whether the extension has a pending update
-    (JavaScript: read-only)
-* `canChange` (`Boolean`) — Whether the extension can be enabled/disabled
-    (JavaScript: read-only)
-* `sessionModes` (`Array(String)`) — A list of supported session modes
-    (JavaScript: read-only)
-
-### `ExtensionType`
-
-The `ExtensionType` usually just indicates whether it was installed in
-`~/.local/share/gnome-shell/extensions` by the user, or installed to
-`/usr/share/gnome-shell/extensions` by a package manager.
-
-#### Enumeration
-
-* `ExtensionType.SYSTEM` — A system extension
-* `ExtensionType.PER_USER` — A user extension
-
 ## Methods
 
 ### Gettext
@@ -113,7 +71,7 @@ argument must be passed to the parent class.
 
 * `lookupByURL(url)` — Lookup an extension by URL (i.e. `import.meta.url`)
     * `url` (`String`) — A `file://` URL
-    * Returns ([`ExtensionState`]|`null`) — The extension state object
+    * Returns ([`Extension`]|`null`) — The extension object instance
 
 #### Methods
 
@@ -169,7 +127,7 @@ The `Extension` class is a base class for extensions to inherit from.
 
 * `lookupByUUID(uuid)` — Lookup an extension by UUID (e.g. `example@gjs.guide`)
     * `uuid` (`String`) — An extension's UUID value
-    * Returns ([`ExtensionState`]|`null`) — The extension state object
+    * Returns ([`Extension`]|`null`) — The extension object instance
 
 #### Methods
 
@@ -211,7 +169,7 @@ will place the widget it returns in an appropriate parent widget like
 
 * `lookupByUUID(uuid)` — Lookup an extension by UUID (e.g. `example@gjs.guide`)
     * `uuid` (`String`) — An extension's UUID value
-    * Returns ([`ExtensionState`]|`null`) — The extension state object
+    * Returns ([`Extension`]|`null`) — The extension object instance
 
 #### Methods
 
@@ -276,7 +234,6 @@ method as its only argument, and should return a new method to replace it with.
 
 [`CreateOverrideFunc`]: #createoverridefunc
 [`ExtensionMetadata`]: #extensionmetadata
-[`ExtensionState`]: #extensionstate
 [`ExtensionType`]: #extensiontype
 [`Gio.File`]: https://gjs-docs.gnome.org/gio20/gio.file
 [arrow function]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions

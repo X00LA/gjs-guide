@@ -1,7 +1,5 @@
-const {GLib, Gio, Clutter} = imports.gi;
 const Main = imports.ui.main;
 const {St} = imports.gi;
-const {GObject} = imports.gi;
 const PanelMenu = imports.ui.panelMenu;
 const PopupMenu = imports.ui.popupMenu;
 

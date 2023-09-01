@@ -230,10 +230,9 @@ quick settings menu via `ui.main.panel.toggleQuickSettings()`.
 GNOME Shell 45 removs `Panel.toggleAppMenu()` since the keyboard shortcut
 for app menu has been removed.
 
-## `Clutter.Event.get_button()`
+## `Clutter.Event`
 
-If you are using `Clutter.Event.button` property in your code, you should use
-the new `Clutter.Event.get_button()` method instead.
+When using the event objects in vfuncs and signals, use the `Clutter.Event` [getters](https://gjs-docs.gnome.org/clutter13/clutter.event) instead of the fields directly. See merge request [`mutter!3163`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3163), which introduces the relevant changes, and merge request [`gnome-shell!2872`](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/2872), which adapts to the changes.
 
 ## Logging
 
@@ -272,6 +271,10 @@ when workspaces are being added or removed:
 
 There is also `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for
 inactive workspace dots.
+
+## Mutter
+
+`Meta.Rectangle` should be replaced with `Mtk.Rectangle`. See merge request [`mutter!3128`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3128) for background information. For compatibility, `Meta.Rectangle` has temporarily been aliased to a function, which returns a `Mtk.Rectangle` (See commit [`gnome-shell@f1317f07`](https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/f1317f07db8da49ad921473c5ccc9b31719b3aee)).
 
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js

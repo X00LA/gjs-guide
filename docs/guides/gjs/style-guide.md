@@ -12,8 +12,8 @@ for developers.
 
 ## ESLint
 
-[ESLint] is a well know linter for JavaScript, and very configurable. Although
-there other linters available, both GJS and GNOME Shell currently use ESLint
+[ESLint] is a well known linter for JavaScript, and very configurable. Although
+there are other linters available, both GJS and GNOME Shell currently use ESLint
 for static analysis and formatting.
 
 It is recommended that you use the [official `.eslintrc.yml`] available in

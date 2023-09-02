@@ -1,0 +1,11 @@
+overrides:
+  - files: ./**
+    rules:
+      # Official configuration does not require this
+      prefer-const: error
+      # Check JSDoc comments, but don't require them
+      jsdoc/require-jsdoc:
+        - off
+        - exemptEmptyFunctions: true
+          publicOnly:
+            esm: true

@@ -1,317 +1,196 @@
 ---
 title: Style Guide
 ---
-# GJS Style Guide
+# Style Guide
 
-This guide represents the official coding style of GJS and all official GNOME projects which utilize GJS.
+This guide documents how to use the official GJS ESlint configuration, as well
+as other preferred styles that can't be expressed by a linter configuration.
 
-The goal of this guide is to provide a flexible, balanced JavaScript syntax for all projects, GNOME or otherwise, which utilize our platform.
+It also includes a basic introduction to setting up a project to use
+`.eslintrc.yml` and `.editorconfig` files, to help reduce manual work
+for developers.
 
-In an amazing, dynamic language like JavaScript, a correct style guide (and unit tests) are critical or your codebase rapidly becomes a spaghetti-code mess.
+## ESLint
 
-## Rule List
-[[toc]]
+[ESLint] is a well know linter for JavaScript, and very configurable. Although
+there other linters available, both GJS and GNOME Shell currently use ESLint
+for static analysis and formatting.
 
-## Semicolons
+It is recommended that you use the [official `.eslintrc.yml`] available in
+the GJS repository. This includes rules for syntax specific to GJS, and warnings
+about deprecated features like `Lang`.
 
-While JavaScript allows omitting semicolons at the end of lines, we do not. Always end statements with a semicolon.
+[ESLint]: https://eslint.org
+[official `.eslintrc.yml`]: https://gitlab.gnome.org/GNOME/gjs/blob/master/.eslintrc.yml
 
-## Variable naming ##
+### Configuration
 
-- We use *CamelCase* variable names, with CamelCase for type names and lowerCamelCase for variable, property, and method names.
-- Private variables, whether object member variables or module-scoped variables, should begin with `_`.
-- Global variables (in the global or 'window' object) should be avoided whenever possible. If you do create them, the variable name should have a namespace.
-<!-- DISCUSS - If you are need to name a variable something weird to avoid a namespace collision, add a trailing `_` (not leading, leading `_` means private). -->
-
-## Imports
-
-1. Always use **CamelCase** when importing modules and classes to distinguish them from other variables.
-
-   ```js
-   const Lang = imports.lang;
-   ```
-2. Use quick object syntax when importing multiple classes from one source.
-
-   ```js
-   const { GLib, GObject } = imports.gi;
-   const Lang = imports.lang;
-   ``` 
-3. Always separate library imports from local imports.
-   
-   ```js
-   const { GLib, GObject } = imports.gi;
-   const Lang = imports.lang;
-
-   const LocalClass = imports.localClass;
-   ``` 
-
-## Variable declaration
-
-Always use one of `const`, `let`, or `var` when defining a variable. Always use `let` when block scope is intended; in particular, inside `for()` and `while()` loops, `let` or `const` is almost always correct.
-
-### `var`
-
-`var` declares variables at the beginning of the closest function, module, or script, regardless of where the declaration occurs.
-`var` should be used with caution and typically only when you need to export a variable to other modules. *Never use `var` in `while` or `for` loops.*
-
-### `const` vs. `let`
-
-`const` and `let` both ensure that variables are only accessible *after* they are declared in the code. `const` should always be used *unless* you absolutely need to change the variable value. This prevents bugs from accidental reassignments.
-
-Examples:
-
-```js
-
-
-/* Iterating over any iterable object (Array, etc)
- * This is valid because the logic of this loop is:
- * { const prop = someobj[0]; ~your code~ }
- * { const prop = someobj[1]; ~your code~ }
- */
-for (const prop of someobj) {
-  ...
-}
-
-// vs.
-
-/* Using an actual counter which logically functions as...
- *  let i = 0;
- *  if (i < 10) ~your code~
- *  i++;
- *  if (i < 10) ~your code~
- *  i++;
- */
-for (let i = 0; i < 10; i++) {
-  ...
-}
-
-```
-
-If you don't use `let`/`const` then the variable is added to function scope, not the for loop block scope.
-See [What's new in JavaScript 1.7][1]
-
-A common case where this matters is when you have a closure inside a loop:
-```js
-for (let i = 0; i < 10; ++i) {
-  mainloop.idle_add(() => {
-    log(`Printing i: ${i}`);
-  });
-}
-```
-
-If you used `var` instead of `let` it would print "10" numerous times.
-
-## GObject Properties
-
-::: warning
-These rules only apply to GObject properties!
+::: tip
+GNOME Shell includes one additional global variable called [`global`].
 :::
 
-GJS provides numerous ways to access properties on GObject classes.we recommend using `camelCase` for getting properties and utilizing the provided setter function instead of setting the property directly.
+If you decide to build your own, you can use the configuration below as a
+starting point. It includes restrictions for deprecated syntax in GJS and a
+list of all the global variables for the environment.
 
-1. ### Use **lowerCamelCase** when getting or setting a simple property
+@[code yml](@src/guides/gjs/style-guide/.eslintrc.yml)
 
-   #### Getting a property value
+[`global`]: https://gjs-docs.gnome.org/shell13/shell.global
 
-   ```js
-   /* incorrect */
-   let a = obj['property-name'];
+### Overrides
 
-   /* incorrect */
-   let b = obj.property_name;
+::: tip
+GNOME Shell includes a set of overrides in [`eslintrc-shell.yml`], which is
+merged with the GJS configuration.
+:::
 
-   /* correct */
-   let c = obj.propertyName;
-   ```
+It's not unexpected for developers to have their own preferences for code style,
+and adding a small `overrides` section below the official configuration let's
+you diverge as little as possible from official recommendations.
 
-   #### Setting a property value
+@[code yml](@src/guides/gjs/style-guide/.eslintrc.overrides.yml)
 
-   ```js
-   /* incorrect */
-   obj['property-name'] = 10;
+[`eslintrc-shell.yml`]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/lint/eslintrc-shell.yml
 
-   /* incorrect */
-   obj.property_name = 10;
+### Continuous Integration
 
-   /* correct */
-   obj.propertyName = 10;
-   ```
+In most projects, it is recommended practice to run tests on every pull request
+before merging into the main branch. Below are two example CI configurations
+for running ESLint with GitLab and GitHub.
 
-2. ### Use the `C` setter function when setting a property *that has side effects*
+::: details GitLab (<code>.gitlab-ci.yml</code>)
+@[code yml](@src/guides/gjs/style-guide/.gitlab-ci.yml)
+:::
 
-   If setting the property causes change beyond simply changing the value, prefer the setter function for clarity.
+::: details GitHub (<code>.github/workflows/eslint.yml</code>)
+@[code yml](@src/guides/gjs/style-guide/eslint.yml)
+:::
 
-   ```js
-   /* incorrect */
-   obj['property-name-has-side-effects'] = 10;
+## Prettier
 
-   /* incorrect */
-   obj.property_name_has_side_effects = 10;
+[Prettier] is another popular tool for JavaScript projects, renowned for its
+lack of options. It focuses specifically on formatting code, and won't catch
+logic errors or anti-patterns like ESLint.
 
-   /* incorrect */
-   obj.propertyNameHasSideEffects = 10;
+Below is a sample configuration (with almost all available options), set to
+resemble the style from the official ESLint configuration:
 
-   /* correct */
-   obj.set_property_name_has_side_effects(10);
-   ```
+@[code yml](@src/guides/gjs/style-guide/.prettierrc.yml)
 
-## JavaScript Properties
+[Prettier]: https://prettier.io
 
-Do not use JavaScript's getter and setter syntax if your code has side effects.
+## EditorConfig
 
-For example, the code `foo.bar = 10;` should not do anything other than set `foo.bar` to `10`. If the setting has side effects use a setter method:
+[EditorConfig] is a more general formatting tool, targeted directly at IDEs
+like GNOME Builder and VSCode. It's used to tell an editor to trim trailing
+whitespace, what indentation to use, and other similar preferences.
 
-```js
-function setBar(value) {
-  this._bar = value;
-}
+Below is the `.editorconfig` file used in the GJS project:
+
+@[code{6-17} ini](@src/guides/gjs/style-guide/.editorconfig)
+
+[EditorConfig]: https://editorconfig.org/
+
+## Code Conventions
+
+The following guidelines are general recommendations and coding conventions
+followed by many GJS projects. As general rule, you should take advantage of
+modern language features, both in JavaScript and GJS.
+
+### Files and Imports
+
+::: tip
+GJS has supported ESModules since GNOME 40, and GNOME Shell extensions are
+required to use them since GNOME 45.
+:::
+
+JavaScript file names should be `lowerCamelCase` with a `.js` extension, while
+directories should be short and `lowercase`:
+
+```sh:no-line-numbers
+js/misc/extensionSystem.js
+js/ui/panel.js
 ```
 
-The same logic applies to getters.
+Use `CamelCase` when importing modules and classes
 
-In practice, this means getters are only used to make internal properties public or for creating static properties on the object.
-
-```js
-class Demo {
-    get bar() {
-        return this._bar;
-    }
-
-    /* and */
-
-    static get bar() {
-        return 'bar?';
-    }
-}
-
-const demo = new Demo();
-let staticBar = Demo.bar;
-let bar = demo.bar;
+```js:no-line-numbers
+import * as Util from 'resource:///gjs/guide/Example/js/util.js';
 ```
 
+Keep library, module and local imports separated by a single line.
 
-## `this` in closures
+```js:no-line-numbers
+import Gio from 'gi://Gio';
 
-`this` will not be captured in a closure; `this` is relative to how the closure is invoked, not to the value of this where the closure is created, because `this` is a keyword with a value passed in at function invocation time, it is not a variable that can be captured in closures.
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-To solve this, use [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) or `Function.prototype.bind()`:
-
-```js
-let closure = () => { 
-  this._fn(); 
-};
-// or
-let closure = function() { 
-  this._fn();
-}.bind(this);
+import * as Util from './lib/util.js';
 ```
 
-An example of this would be connecting to a signal on a GObject:
+### GObject
 
-```js
-const { Gtk } = imports.gi;
+::: tip
+See [GObject Basics](../gobject/basics.md) for more details about using GObject
+in JavaScript.
+:::
 
-const button = new Gtk.Button({ label: 'Click Me!' });
-button.connect('clicked', () => {
-  /* do something */
-});
+#### Properties
+
+When possible, set all properties when constructing an object, which is cleaner
+and avoids extra property notifications.
+
+@[code{7-9} js:no-line-numbers](@src/guides/gjs/style-guide/gobject.js)
+
+Using `camelCase` property accessors is preferred by many GNOME projects. GJS
+can automatically convert GObject property names, except when used as a string.
+
+@[code{11-14} js:no-line-numbers](@src/guides/gjs/style-guide/gobject.js)
+
+#### Asynchronous Operations
+
+Use [`Gio._promisify()`](asynchronous-programming.md#promisify-helper) to enable
+`async`/`await` with asynchronous methods in platform libraries:
+
+```js:no-line-numbers
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
+
+Gio._promisify(Gio.File.prototype, 'delete_async');
+
+const file = Gio.File.new_for_path('file.txt');
+await file.delete_async(GLib.PRIORITY_DEFAULT, null /* cancellable */);
 ```
 
-## Object literal syntax ##
+### JavaScript
 
-JavaScript allows equivalently:
-```js
-foo = { 'bar' : 42 };
-foo = { bar: 42 };
-```
-and
-```js
-var b = foo['bar'];
-var b = foo.bar;
-```
+#### Variables and Exports
 
-If your usage of an object is like an object, then you're defining "member variables." For member variables, use the no-quotes no-brackets syntax, that is, `{ bar: 42 }` and `foo.bar`.
+Use  `const` when the value will be bound to a static value, and `let` when you
+need a mutable variable:
 
-If your usage of an object is like a hash table (and thus conceptually the keys can have special chars in them), don't use quotes, but use brackets, `{ bar: 42 }`, `foo['bar']`.
+@[code{8-15} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
 
-## Whitespace
+The `var` statement should be avoided, since it has unexpected behavior like
+[hoisting]. Although it was used in older code to make members of a script
+public, `export` should now be used in all new code:
 
-### General Rules
+@[code{18-24} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
 
-* 4-space indentation (the Java style)
-* No trailing whitespace.
-* No tabs.
+[hoisting]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/var#hoisting
 
-### No whitespace when calling a function.
-*eslint: func-call-spacing*
+#### Classes and Functions
 
-```js
-/* very incorrect */
-fn
-();
+Define classes with [`class`] and override the standard `constructor()` when
+subclassing GObject classes:
 
-/* incorrect */
-fn ();
+@[code{30-44} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
 
-/* perfect */
-fn();
-```
+Use [arrow functions] for inline callbacks and [`Function.prototype.bind()`]
+for larger functions.
 
-### No spaces between brackets and elements.
-*eslint: array-bracket-spacing*
+@[code{47-64} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
 
-```js
-/* incorrect */
-let arr = [ 1, 2, 3 ];
-
-/* correct */
-let arr = [1, 2, 3];
-```
-
-### Spacing in a function signature.
-*eslint: space-before-function-paren, space-before-blocks*
-
-```js
-
-```
-
-### Enforce spacing between keys and values in object literal properties.
-*eslint: key-spacing*
-
-```js
-/* incorrect */
-const objA = { foo:42 };
-const objB = { foo : 42 };
-const objC = { foo :42 };
-
-/* correct */
-var obj = { foo: 42 };
-
-/* incorrect */
-const a = function (){};
-const b = function (){};
-const c = function(){};
-
-/* correct */
-const d = function() {};
-const e = function a() {};
-
-/* incorrect */
-const arr = [ 1, 2, 3 ];
-log(arr[ 0 ]);
-
-/* correct */
-const foo = [1, 2, 3];
-log(foo[0]);
-```
-
-### Use spaces inside curly braces.
-*eslint: object-curly-spacing*
-
-```js
-/* incorrect */
-const foo = {clark: 'kent'};
-
-/* correct */
-const foo = { clark: 'kent' };
-```
+[`class`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes
+[arrow functions]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+[`Function.prototype.bind()`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Function/bind

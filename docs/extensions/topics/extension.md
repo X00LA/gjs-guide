@@ -192,7 +192,7 @@ See the properties inherited from [`ExtensionBase`](#properties-2).
 ### `InjectionManager`
 
 > Parent Class: `Object`
-([Source](https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/extensions/sharedInternals.js))
+([Source](https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/extensions/extension.js))
 
 GNOME Shell extensions are often created for the purpose of modifying some
 default Shell behavior. The `InjectionManager` class is a convenience for

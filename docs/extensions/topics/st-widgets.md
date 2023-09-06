@@ -4,13 +4,15 @@ title: St Widgets
 
 # St Widgets
 
-The [`PopupMenu`][js-popupmenu] module have menu items like PopupMenuItem,PopupSeparatorMenuItem,PopupImageMenuItem,PopupMenuSection,PopupSubMenuMenuItem. All of these use st widgets. It is possible to add st widgets to  PopUpMenu as per the extension requirement.
+The [`PopupMenu`][js-popupmenu] module have menu items like PopupMenuItem,PopupSeparatorMenuItem,PopupImageMenuItem,PopupMenuSection,PopupSubMenuMenuItem. All of these use ['St widgets'][stwidget]. It is possible to add st widgets to  PopUpMenu as per the extension requirement.
 
 [js-popupmenu]: https://gitlab.gnome.org/GNOME/gnome-shell/-/tree/main/js/ui/popupMenu.js
 
+[stwidget]: https://gjs-docs.gnome.org/st12~12/
+
 ## Imports
 
-Import st widget library to add widgets as needed.
+In order to use st widgets import St widget library.
 
 @[code{3} js](@src/extensions/topics/quick-settings/extension.js)
 
@@ -18,6 +20,6 @@ Import st widget library to add widgets as needed.
 
 ### Scrollview 
 
-The following example shows how st Scrollview widget can be added to  PopupMenu. 
+The following example shows how St Scrollview widget can be added to  PopupMenu. 
 
 @[code js] (@src/extensions/topics/st-widgets/extension.js)

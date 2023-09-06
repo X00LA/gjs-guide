@@ -1,0 +1,7 @@
+{
+    "uuid": "st_wgt_example@shell.gnome.org",
+    "name": "Example Extension",
+    "description": "An example extension",
+    "shell-version": [ "45" ],
+    "url": "https://gjs.guide/extensions"
+}

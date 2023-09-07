@@ -20,8 +20,8 @@ In order to use st widgets import St widget library.
 
 ### Scrollview 
 
-#### Example 
-
 The following example shows how St Scrollview widget can be added to  PopupMenu. 
+
+#### Example 
 
 @[code js] (@src/extensions/topics/st-widgets/extension.js)

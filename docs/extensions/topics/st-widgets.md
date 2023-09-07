@@ -16,7 +16,7 @@ In order to use st widgets import ['St widgets'][stwidget] library.
 
 [stwidget]: https://gjs-docs.gnome.org/st12~12/
 
-@[code{3} js](@src/extensions/topics/quick-settings/extension.js)
+@[code{1} js](@src/extensions/topics/st-widgets/extension.js)
 
 ## Example Usage
 

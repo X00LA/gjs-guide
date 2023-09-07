@@ -22,7 +22,7 @@ In order to use st widgets import ['St widgets'][stwidget] library.
 
 ### Scrollview 
 
-The following example shows how ['St scroll-view'][stscrollview] widget can be added to  PopupMenu. 
+The following example shows how ['St Scrollview'][stscrollview] widget can be added to  PopupMenu. 
 
 [stscrollview]: https://gjs-docs.gnome.org/st12~12/st.scrollview  
 

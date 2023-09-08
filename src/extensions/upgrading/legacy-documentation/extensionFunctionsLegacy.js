@@ -30,7 +30,7 @@ function enable() {
 
 /**
  * This function is called when your extension is uninstalled, disabled in
- * GNOME Extensions, when you log out or when the screen locks.
+ * GNOME Extensions or when the screen locks.
  *
  * Anything you created, modified or setup in enable() MUST be undone here.
  * Not doing so is the most common reason extensions are rejected in review!

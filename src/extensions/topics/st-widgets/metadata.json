@@ -1,5 +1,5 @@
 {
-    "uuid": "st-widget@gjs.guide",
+    "uuid": "st-widgets@gjs.guide",
     "name": "St Widgets Example",
     "description": "An example extension with St Widgets",
     "shell-version": [ "45" ],

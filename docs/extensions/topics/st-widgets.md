@@ -14,7 +14,7 @@ It's possible to modify and add other `St` widgets to these in extensions.
 
 ## Imports
 
-In order to use st widgets import the ['St'][st] library.
+In order to use `St` widgets import the [`St`][st] library.
 
 [st]: https://gjs-docs.gnome.org/st13/st.widget
 
@@ -24,7 +24,8 @@ In order to use st widgets import the ['St'][st] library.
 
 ### Scrollview 
 
-The following example shows how a ['St Scrollview'][stscrollview] widget can be added to a 'PopupMenu'. 
+The following example shows how a [`St.ScrollView`][stscrollview] widget can be
+added to a `PopupMenu`. 
 
 [stscrollview]: https://gjs-docs.gnome.org/st12~12/st.scrollview  
 

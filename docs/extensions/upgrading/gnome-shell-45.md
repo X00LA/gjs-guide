@@ -276,6 +276,17 @@ inactive workspace dots.
 
 `Meta.Rectangle` should be replaced with `Mtk.Rectangle`. See merge request [`mutter!3128`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3128) for background information. For compatibility, `Meta.Rectangle` has temporarily been aliased to a function, which returns a `Mtk.Rectangle` (See commit [`gnome-shell@f1317f07`](https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/f1317f07db8da49ad921473c5ccc9b31719b3aee)).
 
+## `MAX_THUMBNAIL_SCALE`
+
+`MAX_THUMBNAIL_SCALE` is a const and no longer can be changed.
+`ThumbnailsBox._maxThumbnailScale` is a new property that allows you to change
+the max thumbnail scale size.
+
+| Type                | Where                                                                        |
+| ------------------- | ---------------------------------------------------------------------------- |
+| Implementation Path | `/ui/workspaceThumbnail.js/ThumbnailsBox`                                    |
+| Direct Access       | `/ui/main.js/overview._overview._controls._thumbnailsBox._maxThumbnailScale` |
+
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
 [backlight]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/status/backlight.js

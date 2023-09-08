@@ -1,7 +1,8 @@
 {
-    "uuid": "st_wgt_example@shell.gnome.org",
-    "name": "Example Extension",
-    "description": "An example extension",
+    "uuid": "st-widget@gjs.guide",
+    "name": "St Widgets Example",
+    "description": "An example extension with St Widgets",
     "shell-version": [ "45" ],
-    "url": "https://gjs.guide/extensions"
+    "url": "https://gjs.guide/extensions/topics/st-widgets"
+
 }

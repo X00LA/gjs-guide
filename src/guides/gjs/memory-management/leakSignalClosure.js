@@ -1,5 +1,7 @@
 import Gio from 'gi://Gio';
 
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+
 
 const mySettings = new Gio.Settings({
     schema_id: 'org.gnome.desktop.interface',
@@ -25,12 +27,12 @@ class MyObject {
 }
 
 
-let myObject = null;
+export default class ExampleExtension extends Extension {
+    enable() {
+        this._myObject = new MyObject();
+    }
 
-function enable() {
-    myObject = new MyObject();
-}
-
-function disable() {
-    myObject = null;
+    disable() {
+        this._myObject = null;
+    }
 }

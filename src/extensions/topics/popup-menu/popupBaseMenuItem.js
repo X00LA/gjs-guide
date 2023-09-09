@@ -1,5 +1,6 @@
-const Clutter = imports.gi.Clutter;
-const PopupMenu = imports.ui.popupMenu;
+import Clutter from 'gi://Clutter';
+
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 
 // PopupMenuItem is a subclass of PopupBaseMenuItem

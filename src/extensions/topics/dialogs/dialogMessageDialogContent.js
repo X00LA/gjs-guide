@@ -1,6 +1,6 @@
-const {St} = imports.gi;
+import St from 'gi://St';
 
-const Dialog = imports.ui.dialog;
+import * as Dialog from 'resource:///org/gnome/shell/ui/dialog.js';
 
 
 // Creating a dialog layout

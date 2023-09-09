@@ -326,3 +326,46 @@ become active. Registration should be performed in the `enable()` function and
 then later unregistered in `disable()`.
 
 @[code{231-248} js](@src/extensions/upgrading/legacy-documentation/searchProvider43.js)
+
+
+## Session Modes
+
+::: tip
+This documentation covers Session Modes for GNOME 42 to GNOME 44, since there
+were no breaking changes between those releases.
+:::
+
+Session modes are environment states of GNOME Shell. For example, when a user is
+logged in and using their desktop the Shell is in the `user` mode.
+
+Since GNOME 42, extensions have the option of operating in other session modes,
+such as the `unlock-dialog` mode when the screen is locked. For more details,
+see the [`session-modes`](/extensions/overview/anatomy.html#session-modes)
+documentation.
+
+## Example Usage
+
+Here is an example of a `metadata.json` for an extension that can run in the
+regular `user` mode and continue running in the `unlock-dialog` mode, when the
+screen is locked. Pay attention that the shell may use custom user modes that
+are not named `user`, so we need to ensure this by also checking the parent mode.
+
+```json
+{
+    "uuid": "session-modes@gjs.guide",
+    "name": "Session Modes Example",
+    "description": "This is an example of using session modes in an extension.",
+    "shell-version": [ "42" ],
+    "session-modes": ["user", "unlock-dialog"],
+    "url": "https://gjs.guide/extensions/"
+}
+```
+
+Like standard extensions, the extension will be enabled when the user logs in
+and logs out, but won't be disabled when the screen locks.
+
+Extensions that continue running on the lock screen will usually want to disable
+UI elements when the session is locked, while continuing to operate in the
+background.
+
+@[code js](@src/extensions/upgrading/legacy-documentation/sessionModes42.js)

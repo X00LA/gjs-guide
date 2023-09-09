@@ -1,25 +1,28 @@
 import GLib from 'gi://GLib';
 
-const Main = imports.ui.Main;
-const PanelMenu = imports.ui.panelMenu;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 
-let indicators = {};
+export default class ExampleExtension extends Extension {
+    enable() {
+        this._indicators = {};
 
-function enable() {
-    const indicator1 = new PanelMenu.Button(0.0, 'MyIndicator1', false);
-    const indicator2 = new PanelMenu.Button(0.0, 'MyIndicator2', false);
+        const indicator1 = new PanelMenu.Button(0.0, 'MyIndicator1', false);
+        const indicator2 = new PanelMenu.Button(0.0, 'MyIndicator2', false);
 
-    Main.panel.addToStatusArea(GLib.uuid_string_random(), indicator1);
-    Main.panel.addToStatusArea(GLib.uuid_string_random(), indicator2);
+        Main.panel.addToStatusArea(GLib.uuid_string_random(), indicator1);
+        Main.panel.addToStatusArea(GLib.uuid_string_random(), indicator2);
 
-    indicators['MyIndicator1'] = indicator1;
-    indicators['MyIndicator1'] = indicator2;
-}
+        this._indicators['MyIndicator1'] = indicator1;
+        this._indicators['MyIndicator1'] = indicator2;
+    }
 
-function disable() {
-    for (const [name, indicator] of Object.entries(indicators))
-        indicator.destroy();
+    disable() {
+        for (const [name, indicator] of Object.entries(this._indicators))
+            indicator.destroy();
 
-    indicators = {};
+        this._indicators = {};
+    }
 }

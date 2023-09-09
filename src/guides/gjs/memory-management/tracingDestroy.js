@@ -1,4 +1,4 @@
-const {St} = imports.gi;
+import St from 'gi://St';
 
 
 let myLabel = new St.Label({

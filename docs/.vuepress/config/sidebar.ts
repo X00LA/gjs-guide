@@ -173,6 +173,7 @@ const topics = {
         '/extensions/topics/quick-settings.md',
         '/extensions/topics/search-provider.md',
         '/extensions/topics/session-modes.md',
+        '/extensions/topics/st-widgets.md',
     ],
 }
 

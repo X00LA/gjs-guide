@@ -105,6 +105,10 @@ How to add a [Search Provider](search-provider) to an extension.
 
 How to work with session modes in GNOME Shell
 
+### [St Widgets](topics/st-widgets.md)
+
+Using `St` widgets in an extension
+
 ## Upgrading
 
 ### Porting Guides

@@ -18,7 +18,7 @@ In order to use `St` widgets import the [`St`][st] library.
 
 [st]: https://gjs-docs.gnome.org/st13/st.widget
 
-@[code{1} js](@src/extensions/topics/st-widgets/extension.js)
+@[code{1-1} js](@src/extensions/topics/st-widgets/extension.js)
 
 ## Example Usage
 

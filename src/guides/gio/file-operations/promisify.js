@@ -15,7 +15,7 @@ Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async');
 Gio._promisify(Gio.File.prototype, 'trash_async');
 
 /* Gio.FileEnumerator */
-Gio._promisify(Gio.FileEnumerator.prototype, 'iter_next_async');
+Gio._promisify(Gio.FileEnumerator.prototype, 'next_files_async');
 
 /* Gio.InputStream */
 Gio._promisify(Gio.InputStream.prototype, 'read_bytes_async');

@@ -1,11 +1,15 @@
-const {GLib, St} = imports.gi;
+import GLib from 'gi://GLib';
+import St from 'gi://St';
 
-const Main = imports.ui.main;
-const PanelMenu = imports.ui.panelMenu;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 
-class Extension {
-    constructor() {
+export default class ExampleExtension extends Extension {
+    constructor(metadata) {
+        super(metadata);
+
         this._indicator = null;
         this._timeoutId = null;
         this._sessionId = null;
@@ -72,9 +76,4 @@ class Extension {
 
         this._removeIndicator();
     }
-}
-
-/** */
-function init() {
-    return new Extension();
 }

@@ -53,24 +53,24 @@ Below we create a `GtkLabel` and assign it to the variable `myLabel`. By assigni
 it to a variable we are "tracing" a reference to it, preventing the JS Object
 from being garbage collected and the GObject from being freed:
 
-@[code js](@src/guides/gjs/memory-management/tracingValue.js)
+@[code{6-8} js:no-line-numbers](@src/guides/gjs/memory-management/tracingValue.js)
 
-Because `const` has block scope, `myLabel` would stop being traced when the
+Because `let` has block scope, `myLabel` would stop being traced when the
 scope is left. If the GObject is not assigned to a variable in a parent scope,
 it will be collected and freed.
 
-@[code js](@src/guides/gjs/memory-management/tracingScope.js)
+@[code{6-28} js:no-line-numbers](@src/guides/gjs/memory-management/tracingScope.js)
 
 Other GObjects can hold a reference to GObjects, such as a container object.
 This means that even if it can not be traced from a JavaScript variable, it
 will have a positive reference count and not be freed.
 
-@[code js](@src/guides/gjs/memory-management/tracingGObject.js)
+@[code{6-21} js:no-line-numbers](@src/guides/gjs/memory-management/tracingGObject.js)
 
 However, if the only thing preventing a GObject from being collected is another
 GObject holding a reference, once it drops that reference it will be freed.
 
-@[code js](@src/guides/gjs/memory-management/tracingGObjectUnref.js)
+@[code{6-18} js:no-line-numbers](@src/guides/gjs/memory-management/tracingGObjectUnref.js)
 
 ## Use After Free
 
@@ -86,7 +86,7 @@ such an object will raise a critical error and print a stack trace to the log.
 Below is a simple example of how you can continue to trace a reference to a
 GObject that has already been freed:
 
-@[code js](@src/guides/gjs/memory-management/tracingDestroy.js)
+@[code{4-19} js:no-line-numbers](@src/guides/gjs/memory-management/tracingDestroy.js)
 
 ## Leaking References
 
@@ -119,7 +119,7 @@ harder to track down.
 ::: details Having trouble to find the leak? 
 Even though the author of the code above had an intention of storing references
 to all the indicators in the `indicators` object, they made a small mistake. The
-line 17 stores the reference to `indicator2` at `indicators['MyIndicator1']`,
+line 19 stores the reference to `indicator2` at `indicators['MyIndicator1']`,
 overwriting the reference to `indicator1`! With that, the reference to the
 object under `indicator1` is lost, and the object cannot be freed in
 `disable()`.
@@ -165,5 +165,5 @@ memory of a `CairoContext` at the end of a drawing method. This is simple to
 do, but forgetting to do it can leak a lot of memory because widgets can be
 redrawn quite often.
 
-@[code js](@src/guides/gjs/memory-management/leakCairo.js)
+@[code{7-15} js:no-line-numbers](@src/guides/gjs/memory-management/leakCairo.js)
 

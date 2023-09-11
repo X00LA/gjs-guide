@@ -4,6 +4,11 @@ title: Session Modes
 
 # Session Modes
 
+::: warning
+This documentation is for GNOME 45 and later. Please see the
+[Legacy Documentation][legacy-sessionmodes] for previous versions.
+:::
+
 Session modes are environment states of GNOME Shell. For example, when a user is
 logged in and using their desktop the Shell is in the `user` mode.
 
@@ -12,6 +17,7 @@ such as the `unlock-dialog` mode when the screen is locked. For more details,
 see the [`session-modes`](/extensions/overview/anatomy.html#session-modes)
 documentation.
 
+[legacy-sessionmodes]: ../upgrading/legacy-documentation.md#session-modes
 
 ## Example Usage
 

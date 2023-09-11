@@ -1,7 +1,8 @@
-const {GLib, St} = imports.gi;
+import GLib from 'gi://GLib';
+import St from 'gi://St';
 
-const Dialog = imports.ui.dialog;
-const ModalDialog = imports.ui.modalDialog;
+import * as Dialog from 'resource:///org/gnome/shell/ui/dialog.js';
+import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 
 
 // Creating a modal dialog

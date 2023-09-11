@@ -1,5 +1,6 @@
-const St = imports.gi.St;
-const PopupMenu = imports.ui.popupMenu;
+import St from 'gi://St';
+
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 
 const sourceActor = new St.Widget();

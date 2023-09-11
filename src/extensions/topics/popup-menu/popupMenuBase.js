@@ -1,7 +1,7 @@
-const St = imports.gi.St;
+import St from 'gi://St';
 
-const BoxPointer = imports.ui.BoxPointer;
-const PopupMenu = imports.ui.popupMenu;
+import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 
 const sourceActor = new St.Widget();

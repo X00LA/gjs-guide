@@ -1,6 +1,8 @@
-const {GLib, GObject} = imports.gi;
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 
-const PanelMenu = imports.ui.panelMenu;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 
 const MyIndicator = GObject.registerClass(
@@ -34,21 +36,21 @@ class MyIndicator extends PanelMenu.Button {
 });
 
 
-let indicator = null;
+export default class ExampleExtension extends Extension {
+    enable() {
+        this._indicator = new MyIndicator();
 
-function enable() {
-    indicator = new MyIndicator();
+        // Each time the extension is enabled, a new GSource will added to the main
+        // main loop by this function
+        this._indicator.startUpdating();
+    }
 
-    // Each time the extension is enabled, a new GSource will added to the main
-    // main loop by this function
-    indicator.startUpdating();
-}
+    disable() {
+        this._indicator.destroy();
+        this._indicator = null;
 
-function disable() {
-    indicator.destroy();
-    indicator = null;
-
-    // Even though we have destroyed the GObject and stopped tracing it from the
-    // `indicator` variable, the GSource callback will continue to be invoked
-    // every 5 seconds.
+        // Even though we have destroyed the GObject and stopped tracing it from
+        // the `indicator` variable, the GSource callback will continue to be
+        // invoked every 5 seconds.
+    }
 }

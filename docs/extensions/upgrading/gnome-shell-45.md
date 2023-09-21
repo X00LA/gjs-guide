@@ -13,7 +13,7 @@ approach.
 If you are not familiar with ESM yet, please read the [MDN guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) to learn about modules in general. For GNOME Shell extensions, modules can be split into 3 categories:
 
 1. GI libraries are imported as defaults with a module specifier using a `gi://` URI scheme. So import them with `import SOME_NAME from 'gi://LIBRARY_NAME'`.
-2. GNOME Shell files are imported as [resources](https://gjs-docs.gnome.org/gio20~2.0/gio.resource). You can find the exact paths by taking a look at the `gresource.xml` files in GNOME Shell ([example](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/js-resources.gresource.xml?ref_type=heads)).
+2. GNOME Shell files are imported as [resources](https://gjs-docs.gnome.org/gio20~2.0/gio.resource) with a `resource://` URI scheme. See the examples below.
 3. Your own files are imported with relative paths.
 
 Here're some examples of importing modules in the old and the new way:

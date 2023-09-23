@@ -25,13 +25,17 @@ syntax and a list of all the global variables for the environment. Put the
 `.eslintrc.yml` in the root of your project directory, and your IDE will
 provide real-time diagnostics and warnings.
 
-::: details Recommended Configuration (<code>.eslintrc.yml</code>)
+::: details <code>eslint.config.js</code> (New Format)
+@[code{4-143} yml](@src/guides/gjs/style-guide/eslint.config.js)
+:::
+
+::: details <code>.eslintrc.yml</code>
 @[code{4-109} yml](@src/guides/gjs/style-guide/.eslintrc.yml)
 :::
 
 [ESLint]: https://eslint.org
 [`global`]: https://gjs-docs.gnome.org/shell13/shell.global
-[recommended configuration]: https://gitlab.gnome.org/ewlsh/gjs-guide/blob/main/src/guides/gjs/style-guide/.eslintrc.yml
+[recommended configuration]: https://gitlab.gnome.org/ewlsh/gjs-guide/blob/main/src/guides/gjs/style-guide/eslint.config.js
 
 ### Continuous Integration
 

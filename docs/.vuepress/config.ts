@@ -15,7 +15,7 @@ export default defineUserConfig<DefaultThemeOptions>({
     [
       '@vuepress/plugin-shiki',
       {
-        langs: ['javascript', 'typescript', 'xml', 'bash', 'css', 'json'],
+        langs: ['javascript', 'typescript', 'xml', 'bash', 'css', 'json', 'yaml', 'ini'],
       },
     ],
   ],

@@ -195,6 +195,8 @@ This field is an object including donation links with these possible keys:
 - `custom`
 - `github`
 - `kofi`
+- `liberapay`
+- `opencollective`
 - `patreon`
 - `paypal`
 

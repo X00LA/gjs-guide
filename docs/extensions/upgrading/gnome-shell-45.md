@@ -131,6 +131,11 @@ For example, here we use `getSettings()` and `gettext()`:
 
 @[code js](@src/extensions/upgrading/gnome-shell-45/extension.js)
 
+If subclassing [`Extension`] and [`ExtensionPreferences`], you can lookup the
+extension object from any module by using the static methods:
+
+@[code js](@src/extensions/topics/extension/extensionBaseExtension.js)
+
 The properties and methods you can use:
 
 | Property/Method | Output | Description |
@@ -142,6 +147,9 @@ The properties and methods you can use:
 | `dir` | `Gio.File` | Extension's directory path as an instance of `Gio.File` |
 | `path` | `string` | Extension's directory path as a string |
 | `metadata` | `object` | Metadata object built from `metadata.json` |
+
+[`Extension`]: ../topics/extension.md#extension
+[`ExtensionPreferences`]: ../topics/extension.md#extensionpreferences
 
 ## `prefs.js`
 

@@ -69,9 +69,12 @@ argument must be passed to the parent class.
 
 #### Static Methods
 
+* `lookupByUUID(uuid)` — Lookup an extension by UUID (e.g. `example@gjs.guide`)
+    * `uuid` (`String`) — An extension's UUID value
+    * Returns ([`ExtensionBase`](#extensionbase)|`null`) — The extension object instance
 * `lookupByURL(url)` — Lookup an extension by URL (i.e. `import.meta.url`)
     * `url` (`String`) — A `file://` URL
-    * Returns ([`Extension`]|`null`) — The extension object instance
+    * Returns ([`ExtensionBase`](#extensionbase)|`null`) — The extension object instance
 
 #### Methods
 
@@ -113,8 +116,16 @@ argument must be passed to the parent class.
 
 #### Example
 
+::: tip
 See the examples for [`Extension`](#example-1) and
-[`ExtensionPreferences`](#example-2).
+[`ExtensionPreferences`](#example-2) for instance method usage.
+:::
+
+Using `Extension` static methods:
+@[code js](@src/extensions/topics/extension/extensionBaseExtension.js)
+
+Using `ExtensionPreferences` static methods:
+@[code js](@src/extensions/topics/extension/extensionBasePreferences.js)
 
 ### `Extension`
 
@@ -122,12 +133,6 @@ See the examples for [`Extension`](#example-1) and
 ([Source](https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/extensions/extension.js))
 
 The `Extension` class is a base class for extensions to inherit from.
-
-#### Static Methods
-
-* `lookupByUUID(uuid)` — Lookup an extension by UUID (e.g. `example@gjs.guide`)
-    * `uuid` (`String`) — An extension's UUID value
-    * Returns ([`Extension`]|`null`) — The extension object instance
 
 #### Methods
 
@@ -164,12 +169,6 @@ will place the widget it returns in an appropriate parent widget like
 
 [`Adw.PreferencesPage`]: https://gjs-docs.gnome.org/adw1/adw.preferencespage
 [`Adw.PreferencesGroup`]: https://gjs-docs.gnome.org/adw1/adw.preferencesgroup
-
-#### Static Methods
-
-* `lookupByUUID(uuid)` — Lookup an extension by UUID (e.g. `example@gjs.guide`)
-    * `uuid` (`String`) — An extension's UUID value
-    * Returns ([`Extension`]|`null`) — The extension object instance
 
 #### Methods
 

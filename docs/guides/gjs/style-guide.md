@@ -26,7 +26,7 @@ syntax and a list of all the global variables for the environment. Put the
 provide real-time diagnostics and warnings.
 
 ::: details <code>eslint.config.js</code> (New Format)
-@[code{4-143} yml](@src/guides/gjs/style-guide/eslint.config.js)
+@[code{4-143} js](@src/guides/gjs/style-guide/eslint.config.js)
 :::
 
 ::: details <code>.eslintrc.yml</code>

@@ -6,7 +6,7 @@ try {
     const proc = Gio.Subprocess.new(['ls', '/'],
         Gio.SubprocessFlags.NONE);
 
-    const [, stdout, stderr] = await proc.communicate_utf8_async(null, null);
+    const [stdout, stderr] = await proc.communicate_utf8_async(null, null);
     const status = proc.get_exit_status();
 
     if (status !== 0) {

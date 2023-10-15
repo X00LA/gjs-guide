@@ -29,8 +29,8 @@ async function execCheck(argv, cancellable = null) {
             const status = proc.get_exit_status();
 
             throw new Gio.IOErrorEnum({
-                code: Gio.io_error_from_errno(status),
-                message: GLib.strerror(status),
+                code: Gio.IOErrorEnum.FAILED,
+                message: `Command '${argv}' failed with exit code ${status}`,
             });
         }
     } finally {
@@ -73,8 +73,8 @@ async function execCommunicate(argv, input = null, cancellable = null) {
 
         if (status !== 0) {
             throw new Gio.IOErrorEnum({
-                code: Gio.io_error_from_errno(status),
-                message: stderr ? stderr.trim() : GLib.strerror(status),
+                code: Gio.IOErrorEnum.FAILED,
+                message: stderr ? stderr.trim() : `Command '${argv}' failed with exit code ${status}`,
             });
         }
 

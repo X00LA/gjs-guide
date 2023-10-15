@@ -96,18 +96,6 @@ quoting, but may fail on some more complex usage.
 
 [shell_parse_argv]: https://gjs-docs.gnome.org/glib20/glib.shell_parse_argv
 
-### Error handling
-
-The error codes returned by `Gio.Subprocess.get_exit_status()` are not the
-typical errors return by Gio functions. They can translated with the function
-[`Gio.io_error_from_errno()`][io_error_from_errno] and augmented with output
-from `stderr` or [`GLib.strerror()`][strerror] if that's not available:
-
-@[code js](@src/guides/gio/subprocesses/gioSubprocessError.js)
-
-[io_error_from_errno]: https://gjs-docs.gnome.org/gio20/gio.io_error_from_errno
-[strerror]: https://gjs-docs.gnome.org/glib20/glib.strerror
-
 ## GSubprocessLauncher
 
 [`Gio.SubprocessLauncher`][gsubprocesslauncher] is a re-usable object you can

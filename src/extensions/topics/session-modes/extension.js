@@ -47,6 +47,9 @@ export default class ExampleExtension extends Extension {
 
     // Our extension will be enabled when the user logs in
     enable() {
+        // Ensure we take the correct action for the current session mode
+        this._onSessionModeChanged(Main.sessionMode);
+
         // Watch for changes to the session mode
         this._sessionId = Main.sessionMode.connect('updated',
             this._onSessionModeChanged.bind(this));
@@ -58,8 +61,6 @@ export default class ExampleExtension extends Extension {
 
                 return GLib.SOURCE_CONTINUE;
             });
-
-        this._addIndicator();
     }
 
     // Our extension will only be disabled when the user logs out

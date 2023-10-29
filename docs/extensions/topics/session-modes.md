@@ -22,17 +22,18 @@ documentation.
 ## Example Usage
 
 Here is an example of a `metadata.json` for an extension that can run in the
-regular `user` mode and continue running in the `unlock-dialog` mode, when the
-screen is locked. Pay attention that the shell may use custom user modes that
-are not named `user`, so we need to ensure this by also checking the parent mode.
+regular `user` mode and in the `unlock-dialog` mode (when the screen is locked).
 
 @[code json](@src/extensions/topics/session-modes/metadata.json)
 
-Like standard extensions, the extension will be enabled when the user logs in
-and logs out, but won't be disabled when the screen locks.
+Be aware that when the session mode changes between `user` and `unlock-dialog`,
+GNOME Shell may call `disable()` and `enable()` on extensions. Extensions
+should be prepared to handle `disable()` being called at any time.
 
-Extensions that continue running on the lock screen will usually want to disable
-UI elements when the session is locked, while continuing to operate in the
-background.
+Extensions that continue running on the lock screen may want to disable UI
+elements when the session is locked, while continuing to operate in the
+background. Note that GNOME Shell may use custom user modes other than `user`,
+so the parent mode must be checked as well.
+
 
 @[code js](@src/extensions/topics/session-modes/extension.js)

@@ -155,6 +155,11 @@ This field is an array of strings describing the GNOME Shell session modes that
 the extension supports. Almost all extensions will only use the `user` session
 mode, which is the default if this field is not present.
 
+::: tip
+Extensions that specify `user` and `unlock-dialog` must still be prepared to
+have `disable()` and `enable()` called when the session mode changes. 
+:::
+
 The current possible session modes are:
 
 * `user`

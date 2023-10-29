@@ -32,7 +32,7 @@ should be prepared to handle `disable()` being called at any time.
 
 Extensions that continue running on the lock screen may want to disable UI
 elements when the session is locked, while continuing to operate in the
-background. Note that GNOME Shell may user custom user modes other than `user`,
+background. Note that GNOME Shell may use custom user modes other than `user`,
 so the parent mode must be checked as well.
 
 

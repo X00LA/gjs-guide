@@ -184,6 +184,10 @@ to be approved during review for distribution from the GNOME Extensions website.
 
 #### `version`
 
+::: tip
+See [`version-name`](#version-name) to set the version visible to users.
+:::
+
 This field is the submission version of an extension, as known to the GNOME
 Extensions website, and **MUST** be a whole number like `1`. It **is not** a
 semantic version like `1.1` or a string like `"1"`.
@@ -191,6 +195,15 @@ semantic version like `1.1` or a string like `"1"`.
 This field is set and incremented automatically by the GNOME Extensions website
 with each submission, but many extension developers choose to match their
 release versions with this.
+
+#### `version-name`
+
+This field sets the version visible to users.
+
+The value is a string that MUST only contain letters, numbers, space and period.
+The maximum length of the string is 16 characters.
+
+A valid `version-name` will match the regex `/^[a-zA-Z0-9 .]{1,16}$/`.
 
 #### `donations`
 

@@ -11,5 +11,6 @@
         "github": "john_doe",
         "custom": ["https://example.com/1/", "https://example.com/2/"]
     },
-    "version": 1
+    "version": 2,
+    "version-name": "1.1"
 }

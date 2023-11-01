@@ -51,7 +51,7 @@ Otherwise, you should call `ExtensionBase.prototype.initTranslations()` in the
 
 ::: tip
 The `format()` function (see [`printf`]) is available for all strings, but
-should only be used with `ngettext()`. In all other cases you should use
+should only be used with gettext functions. In all other cases you should use
 JavaScript's [Template Literals].
 :::
 

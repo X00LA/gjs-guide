@@ -1,17 +1,16 @@
-let handlerId = null;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-function init() {
-}
+export default class ExampleExtension extends Extension {
+    enable() {
+        this._handlerId = global.settings.connect('changed::favorite-apps', () => {
+            console.log('app favorites changed');
+        });
+    }
 
-function enable() {
-    handlerId = global.settings.connect('changed::favorite-apps', () => {
-        console.log('app favorites changed');
-    });
-}
-
-function disable() {
-    if (handlerId) {
-        global.settings.disconnect(handlerId);
-        handlerId = null;
+    disable() {
+        if (this._handlerId) {
+            global.settings.disconnect(this._handlerId);
+            this._handlerId = null;
+        }
     }
 }

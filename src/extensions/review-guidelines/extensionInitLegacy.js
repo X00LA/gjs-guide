@@ -1,17 +1,16 @@
 const ExtensionUtils = imports.misc.extensionUtils;
 
-
 class Extension {
     constructor() {
         // DO NOT create objects, connect signals or add main loop sources here
     }
 
     enable() {
-        // Create objects, connect signals, create timeout sources, etc.
+        // Create objects, connect signals, create main loop sources, etc.
     }
 
     disable() {
-        // Destroy objects, disconnect signals, remove timeout sources, etc.
+        // Destroy objects, disconnect signals, remove main loop sources, etc.
     }
 }
 

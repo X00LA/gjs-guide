@@ -1,22 +1,20 @@
-const GLib = imports.gi.GLib;
+import GLib from 'gi://GLib';
 
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-let sourceId = null;
+export default class ExampleExtension extends Extension {
+    enable() {
+        this._sourceId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
+            console.log('Source triggered');
 
-function init() {
-}
+            return GLib.SOURCE_CONTINUE;
+        });
+    }
 
-function enable() {
-    sourceId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
-        console.log('Source triggered');
-
-        return GLib.SOURCE_CONTINUE;
-    });
-}
-
-function disable() {
-    if (sourceId) {
-        GLib.Source.remove(sourceId);
-        sourceId = null;
+    disable() {
+        if (this._sourceId) {
+            GLib.Source.remove(this._sourceId);
+            this._sourceId = null;
+        }
     }
 }

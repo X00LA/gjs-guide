@@ -1,17 +1,14 @@
-const St = imports.gi.St;
+import St from 'gi://St';
 
-let widget = null;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-function init() {
-}
+export default class ExampleExtension extends Extension {
+    enable() {
+        this._widget = new St.Widget();
+    }
 
-function enable() {
-    widget = new St.Widget();
-}
-
-function disable() {
-    if (widget) {
-        widget.destroy();
-        widget = null;
+    disable() {
+        this._widget?.destroy();
+        this._widget = null;
     }
 }

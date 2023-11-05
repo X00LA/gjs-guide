@@ -8,9 +8,7 @@ export default class ExampleExtension extends Extension {
     }
 
     disable() {
-        if (this._widget) {
-            this._widget.destroy();
-            this._widget = null;
-        }
+        this._widget?.destroy();
+        this._widget = null;
     }
 }

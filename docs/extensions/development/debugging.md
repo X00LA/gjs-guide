@@ -263,7 +263,7 @@ GNOME Shell may not provide useful or sufficient information. To print the call
 stack of the JavaScript being executed, you can call `gjs_dumpstack()`:
 
 ```sh
-(gdb) call gjs_dumpstack()
+(gdb) call (void)gjs_dumpstack()
 == Stack trace for context 0x5555558f1820 ==
 #0   55555699d920 i   /home/user/.local/share/gnome-shell/extensions/example@gjs.guide/extension.js:61 (32611242a790 @ 85)
 #1   7fffffffc520 b   resource:///org/gnome/shell/ui/extensionSystem.js:196 (27cfeb5139c0 @ 813)
@@ -314,7 +314,7 @@ _g_log_abort (breakpoint=<optimized out>) at ../glib/gmessages.c:555
 #15 0x0000000000000002 in  ()
 #16 0x0000000000000000 in  ()
 
-(gdb) call gjs_dumpstack()
+(gdb) call (void)gjs_dumpstack()
 == Stack trace for context 0x5555558f1180 ==
 #0   7fffffffaf60 b   resource:///org/gnome/gjs/modules/core/overrides/GLib.js:363 (22a14b380c90 @ 352)
 #1   5555569a03c8 i   resource:///org/gnome/gjs/modules/esm/console.js:592 (22a14b373380 @ 1948)

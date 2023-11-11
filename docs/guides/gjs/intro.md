@@ -131,3 +131,14 @@ object-oriented concepts to C. GJS uses special syntax to integrate with GObject
 
 @[code js:no-line-numbers](@src/guides/gobject/subclassing/object.js)
 
+### Legacy Classes
+
+::: warning
+ES Classes should be preferred for new projects and existing projects should
+migrate when possible.
+:::
+
+Prior to the ECMAScript standard for classes, GJS used a custom syntax to
+integrate with GObject.
+
+@[code js:no-line-numbers](@src/guides/gjs/intro/legacyClasses.js)

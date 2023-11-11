@@ -184,13 +184,30 @@ to be approved during review for distribution from the GNOME Extensions website.
 
 #### `version`
 
-This field is the submission version of an extension, as known to the GNOME
-Extensions website, and **MUST** be a whole number like `1`. It **is not** a
-semantic version like `1.1` or a string like `"1"`.
+::: tip
+See [`version-name`](#version-name) to set the version visible to users.
+:::
 
-This field is set and incremented automatically by the GNOME Extensions website
-with each submission, but many extension developers choose to match their
-release versions with this.
+This field is the submission version of an extension, incremented and
+controlled by the GNOME Extensions website.
+
+The value **MUST** be a whole number like `1`. It **MUST NOT** be a semantic
+version like `1.1` or a string like `"1"`.
+
+This field **SHOULD NOT** be set by extension developers. The GNOME Extensions
+website will override this field and GNOME Shell may automatically upgrade an
+extension with a lower `version` than the GNOME Extensions website.
+
+#### `version-name`
+
+This field sets the version visible to users. If not given the `version` field
+will be displayed instead.
+
+The value **MUST** be a string that only contains letters, numbers, space and
+period with a length between 1 and 16 characters. It **MUST NOT** contain only
+only periods and spaces.
+
+A valid `version-name` will match the regex `/^(?!^[. ]+$)[a-zA-Z0-9 .]{1,16}$/`.
 
 #### `donations`
 

@@ -1,124 +1,133 @@
 ---
 title: Intro
-date: 2018-07-25 16:10:11
 ---
 
 # GNOME JavaScript Introduction
 
-Welcome to GNOME JavaScript (GJS)! This first page details key differences from other JavaScript frameworks you've used in the past.
+Welcome to GNOME JavaScript (GJS)! This introduction covers the basics of
+how JavaScript is used with GJS. More detailed information about GJS is
+available in the [GJS Usage Documentation].
+
+[GJS Usage Documentation]: https://gjs-docs.gnome.org/gjs
+
+## Platform and API
+
+Many APIs that JavaScript developers are familiar with are actually a part of
+the [Web API], such as DOM or Fetch. GJS is not intended as an environment for
+web development and does not include support for most of these APIs.
+
+[Web API]: https://developer.mozilla.org/docs/Web/API
+
+### GNOME Platform
+
+::: tip
+GNOME Platform APIs are documented at [gjs-docs.gnome.org](https://gjs-docs.gnome.org)
+:::
+
+GJS provides JavaScript bindings for the GNOME platform libraries, meaning that
+developers will use libraries like [`Gio`] for working with files, [`Gtk`] to
+build user interfaces, [`Soup`] for WebSockets and so on.
+
+[`Gio`]: https://gjs-docs.gnome.org/gio20
+[`Gtk`]: https://gjs-docs.gnome.org/gtk40
+[`Soup`]: https://gjs-docs.gnome.org/soup30
+
+### Web APIs
+
+::: tip
+See the documentation on [GJS Usage](https://gjs-docs.gnome.org/gjs/) for
+details about built-in modules and APIs.
+:::
+
+Since the adoption of ES Modules, GJS has gained support for some widely used
+standards from the [Web API]. These APIs may be more familiar to developers
+that have used other JavaScript environments.
+
+#### Console API
+
+As of GJS 1.70 (GNOME 41), the Console API is available as described in the
+[WHATWG Console Standard][console-standard]. The `console` object is available
+globally without import.
+
+[console-standard]: https://console.spec.whatwg.org/
+
+#### Encoding API
+
+As of GJS 1.70 (GNOME 41), the Encoding API is available as described in the
+[WHATWG Encoding Standard][encoding-standard]. The `TextDecoder` and
+`TextEncoder` objects are available globally without import.
+
+[encoding-standard]: https://encoding.spec.whatwg.org/
+
+#### Timers API
+
+As of GJS 1.70 (GNOME 41), the Timers API is available as described in the
+[WHATWG HTML Standard][html-standard]. The `setTimeout()`, `setInterval()`,
+`clearTimeout()` and `clearInterval()` methods are available globally without
+import.
+
+[html-standard]: https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers
 
 ## Imports and Modules
 
-In GJS every file is treated as a "module" and any variable declared as using 'var' (or global scope) is exported. Each "module" is imported using the 'imports' object using the pattern imports.[fileName] where the file's literal name is fileName.js. If your fileName contains a character that is not a valid JavaScript identifier you can access it using the object+key syntax: object['fileName'].
-
-#### a.js:
-
-```js
-var A = class A {};
-```
-
-#### b.js:
-
-Standard Syntax
-
-```js
-const A = imports.a;
-let a = new A.A();
-```
-
-Quick Object Syntax
-
-```js
-const { A } = imports.a;
-let a = new A();
-```
-
-Modules are searched in paths defined in the array `imports.searchPath`. You can modify the value of `imports.searchPath` to include the directories where to look for modules.
-
-## Import Versioning
-
-### In A GTK+ Application
-
-Use `pkg.require({})`
-
-### Elsewhere
-
-Use `imports.gi.Versions.Gtk = X;`
-
-## Logging
-
 ::: tip
-Some distributions may require you to be part of a `systemd` user group to access logs. On systems that are not using `systemd`, logs may be written to `~/.xsession-errors`.
+See the [Extensions Documentation](../../extensions/overview/imports-and-modules.md)
+for ES Module usage in GNOME Shell Extensions.
 :::
 
-GJS has a number of logging facilities, some particular to GJS, others inherited from JavaScript and a few that are provided by GLib. There is more complete documentation available for [Built-in Logging][logging-docs] and the [`console`][console-docs] suite of functions.
+GJS uses standard ES Modules for imports and modules, but includes additional
+specifiers for platform libraries like `Gtk`. 
 
-### `console` Functions
+### ES Modules
 
-As of GJS 1.70 (GNOME 41), the `console` collection of functions are available as described in the [WHATWG Console Standard][console-standard]. The `console` object is available globally and should be familiar to those that have used JavaScript in web development.
+::: tip
+See the [GJS Documentation](https://gjs-docs.gnome.org/gjs/esmodules.md) for
+details about using ES Modules in GJS.
+:::
 
-Note that the `console` functions do not work with the `GNOME_SHELL_EXTENSION_UUID` feature, so if you rely on this you should use the built-in functions instead.
+As of GJS 1.68 (GNOME 40), standard [ES Modules] are supported and the
+preferred import method.
 
-### Built-in Functions
+@[code js:no-line-numbers](@src/guides/gjs/intro/modules.js)
 
-GJS also has a number of built-in logging functions:
+[ES Modules]: https://developer.mozilla.org/docs/Web/JavaScript/Guide/Modules
 
-```js
-// Log a string, usually to `journalctl`
-log('a message');
+### Legacy Imports
 
-// Log an Error() with a stack trace and optional prefix
-try {
-    throw new Error('An error occurred');
-} catch (e) {
-    logError(e, 'ExtensionError');
-}
+::: warning
+ES Modules should be preferred for new projects and existing projects should
+migrate when possible.
+:::
 
-// Print a message to stdout
-print('a message');
+Prior to the ECMAScript standard for modules, GJS used a custom `imports`
+object.
 
-// Print a message to stderr
-printerr('An error occured');
-```
+@[code js:no-line-numbers](@src/guides/gjs/intro/legacyModules.js)
 
-When writing extensions, `print()` and `printerr()` are not particularly useful since we won't have easy access to `gnome-shell`'s `stdin` and `stderr` pipes. Instead you will want use `log()` and `logError()` and watch the log in a new terminal with `journalctl`:
+[ES Modules]: https://developer.mozilla.org/docs/Web/JavaScript/Guide/Modules
 
-```sh
-$ journalctl -f -o cat /usr/bin/gnome-shell
-```
+## Classes
 
-## Extending GObject Classes
+GJS uses standard JavaScript syntax for classes when possible, but includes
+additional syntax for GObject classes.
 
-GJS supports native ES6 classes but requires a few changes to any class that extends from a GObject class (a subclass of a GTK+ widget or of a GLib class for instance).
+### ES Classes
 
-### Standard ES6 Class
+GJS uses standard [ES Classes] for JavaScript classes.
 
-```js
-var A = class A extends B {
-    constructor(x, y){
-        super(x);
-        this.y = y;
-    }
-}
-```
+@[code js:no-line-numbers](@src/guides/gjs/intro/classes.js)
 
-### GObject Subclass
+[ES Classes]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes
 
-```js
-var A = GObject.registerClass(
-    {
-        GTypeName: 'A',
-    }, 
-    class A extends GObject.Object {
-        constructor(x, y) {
-            super(x);
-            this.y = y;            
-        }
-    }
-);
-```
+### GObject Classes
 
+::: tip
+See the documentation on [GObject Basics](../gobject/basics.md) and
+[GObject Subclassing](../gobject/subclassing.md) for more details.
+:::
 
-[console-standard]: https://console.spec.whatwg.org/
-[console-docs]: https://gjs-docs.gnome.org/gjs/console.md
-[logging-docs]: https://gjs-docs.gnome.org/gjs/logging.md
+The GNOME platform is built on the GObject type system, which brings
+object-oriented concepts to C. GJS uses special syntax to integrate with GObject.
+
+@[code js:no-line-numbers](@src/guides/gobject/subclassing/object.js)
+

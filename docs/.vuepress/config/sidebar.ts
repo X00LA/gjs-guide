@@ -15,7 +15,6 @@ const gjs = {
         '/guides/gjs/intro.md',
         '/guides/gjs/asynchronous-programming.md',
         '/guides/gjs/style-guide.md',
-        '/guides/gjs/legacy-class-syntax.md',
         '/guides/gjs/memory-management.md',
     ],
 };

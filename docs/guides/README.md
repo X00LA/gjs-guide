@@ -20,10 +20,6 @@ How does GJS combine an event loop, the `Promise` API and task threads?
 
 The official style guide for GJS and GNOME projects written in GJS.
 
-### [Legacy Classes](gjs/legacy-class-syntax.md)
-
-How do I use the deprecated Lang.Class objects?
-
 ### [Tips On Memory Management](gjs/memory-management.md)
 
 Tips on memory management in GJS.

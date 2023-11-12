@@ -3,7 +3,21 @@ title: Port Extensions to GNOME Shell 43
 ---
 # Port Extensions to GNOME Shell 43
 
-## Quick Settings
+## Metadata
+
+::: tip
+There were no revelant changes to `metadata.json` in GNOME 43.
+:::
+
+## Extension
+
+::: tip
+There were no revelant changes to `extension.js` in GNOME 43.
+:::
+
+## GNOME Shell
+
+### Quick Settings
 
 GNOME Shell 43 removed `aggregateMenu` and uses quick settings instead:
 
@@ -24,7 +38,7 @@ GNOME Shell 43 removed `aggregateMenu` and uses quick settings instead:
 
 Learn how to implement quick settings with [examples][quick-settings].
 
-## Screen Sharing Indicator
+### Screen Sharing Indicator
 
 GNOME Shell 43 also have a new screen sharing indicator in panel:
 
@@ -32,14 +46,14 @@ GNOME Shell 43 also have a new screen sharing indicator in panel:
 | ------------------------- | ------------------------------------- |
 | Direct access             | `Main.panel.statusArea.screenSharing` |
 
-## App display
+### App display
 
 App display have new `AppGrid` and `BaseAppViewGridLayout` class.
 
 The grid layout allows you to manage the layout such as going to another page
 and toggling the page indicators visibility.
 
-## Signals
+### Signals
 
 In GNOME Shell 43, instead of using `Signals.addSignalMethods()`,
 you can extend your class to `Signals.EventEmitter`.
@@ -56,7 +70,7 @@ var MyClass = class extends Signals.EventEmitter {
 }
 ```
 
-## Soup3
+### Soup3
 
 GNOME Shell 43 uses [Soup 3][soup3-docs] as default.
 
@@ -101,4 +115,10 @@ For more information, you can read [the migrating guide for Soup 2 to 3][soup2to
 [misc-signals]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/signals.js
 [soup3-docs]: https://gjs-docs.gnome.org/soup30/
 [soup2to3]: https://libsoup.org/libsoup-3.0/migrating-from-libsoup-2.html
+
+## GJS
+
+::: tip
+There were no relevant changes to GJS in GNOME 43.
+:::
 

@@ -25,12 +25,16 @@ syntax and a list of all the global variables for the environment. Put the
 `.eslintrc.yml` in the root of your project directory, and your IDE will
 provide real-time diagnostics and warnings.
 
-::: details <code>eslint.config.js</code> (New Format)
-@[code{4-143} js](@src/guides/gjs/style-guide/eslint.config.js)
-:::
-
 ::: details <code>.eslintrc.yml</code>
 @[code{4-109} yml](@src/guides/gjs/style-guide/.eslintrc.yml)
+:::
+
+ESLint is transitioning to a new flat configuration that uses ES Modules. To
+use this configuration, be sure your project has a `package.json` file with
+`"sourceType": "module"`.
+
+::: details <code>eslint.config.js</code>
+@[code{4-143} js](@src/guides/gjs/style-guide/eslint.config.js)
 :::
 
 [ESLint]: https://eslint.org

@@ -76,6 +76,11 @@ strings for the `xgettext` scanner.
   For example, irregular verbs like *"Read"* in English, or two elements like a
   window title and a button which use the same word (e.g. *"Restart"*).
 
+When translatable strings have interpolated values, like `%s` or `%d`,
+extensions should use the `String.prototype.format()` method. This method is
+applied to the prototype of `String` by GNOME Shell, and is the appropriate
+method for translations.
+
 The translation functions are imported from the same module as the `Extension`
 base class, and `gettext()` can be aliased to `_()` at the same time.
 

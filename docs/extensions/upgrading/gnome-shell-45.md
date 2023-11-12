@@ -12,8 +12,10 @@ approach.
 
 If you are not familiar with ESM yet, please read the [MDN guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) to learn about modules in general. For GNOME Shell extensions, modules can be split into 3 categories:
 
-1. GI libraries are imported as defaults with a module specifier using a `gi://` URI scheme. So import them with `import SOME_NAME from 'gi://LIBRARY_NAME'`.
-2. GNOME Shell files are imported as [resources](https://gjs-docs.gnome.org/gio20~2.0/gio.resource) with a `resource://` URI scheme. See the examples below.
+1. GI libraries are imported as defaults with a module specifier using a `gi://`
+   URI scheme. So import them with `import SOME_NAME from 'gi://LIBRARY_NAME'`.
+2. GNOME Shell files are imported as [resources](https://gjs-docs.gnome.org/gio20~2.0/gio.resource)
+   with a `resource://` URI scheme. See the examples below.
 3. Your own files are imported with relative paths.
 
 Here're some examples of importing modules in the old and the new way:
@@ -104,6 +106,8 @@ For example, here's how you'd import the `misc/config` module:
     ```
 :::
 
+## Metadata
+
 ### `shell-version`
 
 Since ESM files contain `import` and `export` keywords, your extension modules
@@ -112,12 +116,6 @@ shell versions and only use `45` in `shell-version` in your `metadata.json`!
 
 The good news is that [e.g.o][ego] supports multi versioning - you can still
 submit multiple packages with different shell versions.
-
-## `extension.js`
-
-`extension.js` **MUST** export a default class containing `enable()` and `disable()` methods:
-
-@[code js](@src/extensions/upgrading/gnome-shell-45/simpleExtension.js)
 
 ## `extensionUtils`
 
@@ -151,7 +149,14 @@ The properties and methods you can use:
 [`Extension`]: ../topics/extension.md#extension
 [`ExtensionPreferences`]: ../topics/extension.md#extensionpreferences
 
-## `prefs.js`
+## Extension
+
+`extension.js` **MUST** export a default class containing `enable()` and
+`disable()` methods:
+
+@[code js](@src/extensions/upgrading/gnome-shell-45/simpleExtension.js)
+
+## Preferences
 
 If your extension is using `prefs.js`, you should export a default class
 extending `ExtensionPreferences` from the `prefs` module with
@@ -165,7 +170,9 @@ translation functions.
 
 @[code js](@src/extensions/upgrading/gnome-shell-45/prefs.js)
 
-## `misc.animationUtils`
+## GNOME Shell
+
+### `misc.animationUtils`
 
 [misc.animationUtils][animation-utils] is a new module in GNOME Shell 45
 that offers some animation convenience tools.
@@ -176,7 +183,47 @@ Examples include:
 - `adjustAnimationTime()` - can change the animation time
 - [and more...][animation-utils]
 
-## `BackgroundAppMenuItem`
+### `Math.clamp()`
+
+GNOME Shell 45 adds [Math.clamp()][clamp] function. You can clamp numbers
+between some min and max values. This is only available in `extension.js`, and
+not in `prefs.js`.
+
+### Desktop
+
+#### `DND`
+
+`addClickAction()` is a new method for [draggable][draggable]. It allows you to
+add [click action][click-action] to your draggable actor.
+
+#### `MprisPlayer.app`
+
+There is a new `app` property in `MprisPlayer` that gives you
+[Shell.App][shell-app] or `null`. It can be used to get the current player app.
+
+#### `searchController`
+
+You can now get the `searchController` instance by
+`/ui/main.js/overview.searchController`.
+
+#### `SearchController` Provider
+
+`SearchController` now offers `addProvider()` and `removeProvider()` so you can
+add and remove the search provider objects easier.
+
+### Top Panel
+
+#### `Panel.toggleQuickSettings()` addition
+
+GNOME Shell 45 adds `toggleQuickSettings()` to the panel. You can toggle
+quick settings menu via `ui.main.panel.toggleQuickSettings()`.
+
+#### `Panel.toggleAppMenu()` removal
+
+GNOME Shell 45 removs `Panel.toggleAppMenu()` since the keyboard shortcut
+for app menu has been removed.
+
+#### `BackgroundAppMenuItem`
 
 `BackgroundAppMenuItem` uses spinner animation that can start spinning
 when quitting the app represented by the `BackgroundAppMenuItem` instance.
@@ -186,7 +233,7 @@ when quitting the app represented by the `BackgroundAppMenuItem` instance.
 | Created In  | `/ui/status/backgroundApps.js/BackgroundAppMenuItem._init()` |
 | Style Class | `.spinner`                                                   |
 
-## `Backlight`
+#### `Backlight`
 
 [ui.status.backlight][backlight] is a new section in quick settings
 that allows you to control the keyboard backlight.
@@ -197,10 +244,10 @@ that allows you to control the keyboard backlight.
 | Created In     | `/ui/panel.js/QuickSettings._init()`                    |
 | Style Class    | `.keyboard-brightness-item`                             |
 
-## `Camera`
+#### `Camera`
 
-[ui.status.camera][camera] is a new indicator to show when user's camera device is
-in use.
+[ui.status.camera][camera] is a new indicator to show when user's camera device
+is in use.
 
 | Type           | Where                                                |
 | -------------- | ---------------------------------------------------- |
@@ -208,61 +255,7 @@ in use.
 | Created In     | `/ui/panel.js/QuickSettings._init()`                 |
 | Style Class    | `.privacy-indicator`                                 |
 
-## `DND`
-
-`addClickAction()` is a new method for [draggable][draggable]. It allows you to
-add [click action][click-action] to your draggable actor.
-
-## `Math.clamp()`
-
-GNOME Shell 45 adds [Math.clamp()][clamp] function. You can clamp numbers
-between some min and max values. This is only available in `extension.js`, and
-not in `prefs.js`.
-
-## `MprisPlayer.app`
-
-There is a new `app` property in `MprisPlayer` that gives you
-[Shell.App][shell-app] or `null`. It can be used to get the current player app.
-
-## `searchController`
-
-You can now get the `searchController` instance by
-`/ui/main.js/overview.searchController`.
-
-### `SearchController` Provider
-
-`SearchController` now offers `addProvider()` and `removeProvider()` so you can
-add and remove the search provider objects easier.
-
-## `Panel.toggleQuickSettings()` addition
-
-GNOME Shell 45 adds `toggleQuickSettings()` to the panel. You can toggle
-quick settings menu via `ui.main.panel.toggleQuickSettings()`.
-
-## `Panel.toggleAppMenu()` removal
-
-GNOME Shell 45 removs `Panel.toggleAppMenu()` since the keyboard shortcut
-for app menu has been removed.
-
-## `Clutter.Event`
-
-When using the event objects in vfuncs and signals, use the `Clutter.Event` [getters](https://gjs-docs.gnome.org/clutter13/clutter.event) instead of the fields directly. See merge request [`mutter!3163`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3163), which introduces the relevant changes, and merge request [`gnome-shell!2872`](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/2872), which adapts to the changes.
-
-## Logging
-
-`log()` is just an alias for `console.log()` now and you no longer can filter
-`journald` by `GNOME_SHELL_EXTENSION_UUID` and `GNOME_SHELL_EXTENSION_NAME`.
-
-`console.log()` isn't new in GNOME Shell 45 but if you are still using `log()`
-for different log levels, you should use `console.*` functions instead:
-
-- `console.debug()`
-- `console.error()`
-- `console.info()`
-- `console.log()`
-- `console.warn()`
-
-## `WorkspaceIndicators`
+#### `WorkspaceIndicators`
 
 `ActivitiesButton` no longer has a label. Instead, it uses `WorkspaceIndicators`
 as its child.
@@ -286,13 +279,11 @@ when workspaces are being added or removed:
 There is also `/ui/main.js/panel.INACTIVE_WORKSPACE_DOT_SCALE` for
 inactive workspace dots.
 
-## Mutter
+### Overview
 
-`Meta.Rectangle` should be replaced with `Mtk.Rectangle`. See merge request [`mutter!3128`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3128) for background information. For compatibility, `Meta.Rectangle` has temporarily been aliased to a function, which returns a `Mtk.Rectangle` (See commit [`gnome-shell@f1317f07`](https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/f1317f07db8da49ad921473c5ccc9b31719b3aee)).
+#### `MAX_THUMBNAIL_SCALE`
 
-## `MAX_THUMBNAIL_SCALE`
-
-`MAX_THUMBNAIL_SCALE` is a const and no longer can be changed.
+`MAX_THUMBNAIL_SCALE` is a `const` and no longer can be changed.
 `ThumbnailsBox._maxThumbnailScale` is a new property that allows you to change
 the max thumbnail scale size.
 
@@ -300,6 +291,39 @@ the max thumbnail scale size.
 | ------------------- | ---------------------------------------------------------------------------- |
 | Implementation Path | `/ui/workspaceThumbnail.js/ThumbnailsBox`                                    |
 | Direct Access       | `/ui/main.js/overview._overview._controls._thumbnailsBox._maxThumbnailScale` |
+
+### Clutter and Mutter
+
+#### `Clutter.Event`
+
+When using the event objects in vfuncs and signals, use the `Clutter.Event`
+[getters](https://gjs-docs.gnome.org/clutter13/clutter.event) instead of the
+fields directly. See merge request [`mutter!3163`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3163),
+which introduces the relevant changes, and merge request
+[`gnome-shell!2872`](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/2872),
+which adapts to the changes.
+
+#### `Mtk.Rectangle`
+
+`Meta.Rectangle` should be replaced with `Mtk.Rectangle`. See merge request
+[`mutter!3128`](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3128)
+for background information. For compatibility, `Meta.Rectangle` has temporarily
+been aliased to a function, which returns a `Mtk.Rectangle` (See commit
+[`gnome-shell@f1317f07`](https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/f1317f07db8da49ad921473c5ccc9b31719b3aee)).
+
+### Logging
+
+`log()` is just an alias for `console.log()` now and you no longer can filter
+`journald` by `GNOME_SHELL_EXTENSION_UUID` and `GNOME_SHELL_EXTENSION_NAME`.
+
+`console.log()` isn't new in GNOME Shell 45 but if you are still using `log()`
+for different log levels, you should use `console.*` functions instead:
+
+- `console.debug()`
+- `console.error()`
+- `console.info()`
+- `console.log()`
+- `console.warn()`
 
 [ego]: https://extensions.gnome.org/
 [animation-utils]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/animationUtils.js
@@ -309,3 +333,10 @@ the max thumbnail scale size.
 [click-action]: https://gjs-docs.gnome.org/clutter12~12/clutter.clickaction
 [clamp]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/8a8539ee6766058b39d0a5c0961a08f76799f4da/js/ui/environment.js#L357
 [shell-app]: https://gjs-docs.gnome.org/shell12~12/shell.app
+
+## GJS
+
+::: tip
+There were no relevant changes to GJS in GNOME 45.
+:::
+

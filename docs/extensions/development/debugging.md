@@ -110,22 +110,20 @@ more complete documentation for [Logging][logging-docs] available in the
 ### Recommended Practices
 
 The [`console`][console-docs] API is the recommended method for logging, using a
-function determined by log level. For example, `console.debug()` must always be
-used for information only useful during development, while `console.warn()`
-should only be used to log warnings that may indicate a bug.
+function determined by log level.
 
-For logging an `Error` as a warning message with a stack trace, the built-in
-function [`logError()`][logging-logerror] is still a convenient choice:
+* `console.debug()`
 
-```js
-Promise.reject().catch(logError);
+  Use this function to log information only useful during development. Messages
+  are logged at `GLib.LogLevelFlags.LEVEL_DEBUG`.
+* `console.warn()`
 
-try {
-    throw new Error('example');
-} catch (e) {
-    logError(e, 'Prefix');
-}
-```
+  Use this function to log unexpected errors that may indicate a bug. Messages
+  are logged at `GLib.LogLevelFlags.LEVEL_WARNING`.
+* `console.error()`
+
+  Use this function to log programmer errors and assertion failures. Messages
+  are logged at `GLib.LogLevelFlags.LEVEL_CRITICAL`.
 
 The best practice is to keep logging to a minimum, focusing on unexpected events
 and failures. All logged messages are included in the system log, so excessive

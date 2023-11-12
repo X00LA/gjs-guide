@@ -11,6 +11,41 @@ debugging extensions can sometimes involve non-standard methods.
 This document will explain the basic workflow required to develop, test and
 debug GNOME Shell extensions.
 
+## Environment Variables
+
+To aid development additional debugging can be enabled by defining the
+`SHELL_DEBUG` environment variable:
+
+* `SHELL_DEBUG=backtrace-warnings`
+
+  When a message is logged at level [`GLib.LogLevelFlags.LEVEL_WARNING`] or
+  [`GLib.LogLevelFlags.LEVEL_CRITICAL`], GNOME Shell will print the current
+  JavaScript stack.
+
+  These log levels correspond to `console.warn()` and `console.error()`,
+  respectively.
+* `SHELL_DEBUG=backtrace-segfaults`
+
+  If GNOME Shell encounters a fatal error and crashes, it will print the current
+  JavaScript stack before exiting.
+* `SHELL_DEBUG=all`
+
+  Defining `SHELL_DEBUG` as `all` will enable all options.
+
+With `SHELL_DEBUG` defined to a suitable value, a stack trace to the JavaScript
+source is printed after the message:
+
+```sh:no-line-numbers
+(gnome-shell:37007): libmutter-WARNING **: 11:08:37.446: (../src/backends/meta-barrier.c:283):init_barrier_impl: runtime check failed: (priv->impl)
+== Stack trace for context 0x55cf122c0ce0 ==
+#0   55cf1238c058 i   resource:///org/gnome/shell/ui/layout.js:590 (12915b5d6560 @ 281)
+#1   55cf1238bfc8 i   resource:///org/gnome/shell/ui/layout.js:569 (12915b5d64c0 @ 22)
+#2   55cf1238bf38 i   resource:///org/gnome/shell/ui/init.js:21 (12915b570ba0 @ 48)
+```
+
+[`GLib.LogLevelFlags.LEVEL_WARNING`]: https://gjs-docs.gnome.org/glib20/glib.loglevelflags#default-level_warning
+[`GLib.LogLevelFlags.LEVEL_CRITICAL`]: https://gjs-docs.gnome.org/glib20/glib.loglevelflags#default-level_critical
+
 ## Reloading Extensions
 
 Unlike frameworks that can load and unload plugins or shared libraries,

@@ -3,11 +3,17 @@ title: Port Extensions to GNOME Shell 42
 ---
 # Port Extensions to GNOME Shell 42
 
-## metadata.json
+## Metadata
 
-GNOME Shell 42 added the support for *"session-modes"* in *metadata.json*.
+### Session Modes
 
-*"session-modes"* value is array of strings with these possible values:
+::: tip
+See the [Session Modes](../topics/session-modes) documentation for more details.
+:::
+
+GNOME Shell 42 added support for the  [`session-modes`] field in `metadata.json`.
+
+`"session-modes"` value is array of strings with these possible values:
 
 | Value         | Description                                                                 |
 | ------------- | --------------------------------------------------------------------------- |
@@ -21,125 +27,35 @@ For example:
 "session-modes":  [ "gdm", "unlock-dialog", "user" ],
 ```
 
-- *"session-modes"* defaults to *"user"* when it is not presented in *metadata.json*. So you don't need to add *"session-modes"* if you don't need it.
+- `"session-modes"` defaults to `"user"` when it is not presented in
+- `metadata.json`. So you don't need to add `"session-modes"` if you don't
+  need it.
 
-- Only system extensions (located in _/usr/share/gnome-shell/extensions/_) can use *"gdm"* in their session mode.
+- Only system extensions (located in `/usr/share/gnome-shell/extensions/`) can
+  use `"gdm"` in their session mode.
+- Extensions with `"session-modes"` can only pass the EGO reviews if they meet
+  [the review guidelines requirements related to the session modes][session-modes-rg].
 
-- Extensions with *"session-modes"* can only pass the EGO reviews if they meet [the review guidelines requirements related to the session modes][session-modes-rg].
+[`session-modes`]: ../overview/anatomy.md#session-modes
+[session-modes-rg]: https://gjs.guide/extensions/review-guidelines/review-guidelines.html#session-modes
 
-## GNOME Shell UI
 
-### OSD Window
+## Extension
 
-OSD window no longer uses `ui.osdWindow.OsdWindowConstraint` and `ui.osdWindow.OsdWindow._relayout()`.
+::: tip
+There were no relevant to `extension.js` in GNOME 42.
+:::
 
-Instead, `ui.osdWindow.OsdWindow` is vertically aligned at the end and `.osd-window` style class is using `margin-bottom` to move it up from the bottom of the screen.
+## Preferences
 
-### Panel Corner
+GNOME Shell 42 is using `Adw.PreferencesWindow` instead of `Gtk.Window` for
+extension preferences dialog. It means you can use Libadwaita widgets in your
+extension preferences window.
 
-`ui.panel.PanelCorner` class and `.panel-corner` style class no longer exist in GNOME Shell 42.
+### `buildPrefsWidget()`
 
-### Popup Menu Section
-
-`ui.popupMenu.PopupMenuSection` is using `.popup-menu-section` style class and you can use it to modify the popup menu section look.
-
-### Screenshot
-
-GNOME Shell 42 ships with built-in screenshot tool. You can find it in `ui.screenshot.ScreenshotUI`.
-
-There are two screenshot modes (`ui.screenshot.UIMode`):
-
-- *SCREENSHOT* to take a picture from screen.
-- *SCREENCAST* to capture video from screen.
-
-These are style class names used in Screenshot UI:
-
-- `.screenshot-ui-area-selector`
-- `.screenshot-ui-capture-button-circle`
-- `.screenshot-ui-close-button`
-- `.screenshot-ui-panel` (Wrapper for the controls at the bottom of the screen)
-- `.screenshot-ui-screencast-area-indicator`
-- `.screenshot-ui-screen-screenshot` (UI wrapper)
-- `.screenshot-ui-screen-selector`
-- `.screenshot-ui-shot-cast-button`
-- `.screenshot-ui-shot-cast-container`
-- `.screenshot-ui-tooltip`
-- `.screenshot-ui-type-button`
-- `.screenshot-ui-type-button-container`
-- `.screenshot-ui-window-selector`
-
-| Type                     | Where                                       |
-| ------------------------ | ------------------------------------------- |
-| Direct Access            | `ui.main.screenshotUI`                      |
-| Created In               | `ui.main._initializeUI()`                   |
-| Direct Access (UI Group) | `ui.main.layoutManager.screenshotUIGroup`   |
-| Created In (UI Group)    | `ui.screenshot.ScreenshotUI`                |
-
-Since there is a screen cast mode, we have new _screen recording indicator_ in panel (`ui.status.remoteAccess.ScreenRecordingIndicator`).
-This element only shows up while the screenshot is recording.
-
-| Type                     | Where                                      |
-| ------------------------ | ------------------------------------------ |
-| Direct Access            | `ui.main.panel.statusArea.screenRecording` |
-
-### Window Menu
-
-Window menu added a new menu item for screenshot and you can find it in `ui.main.windowMenu.WindowMenu`.
-
-### Workspace Switcher Popup
-
-Workspace switcher popup (`ui.workspaceSwitcherPopup.WorkspaceSwitcherPopup`) has been revamped and these style class names no longer exist:
-
-- `.workspace-switcher-group`
-- `.workspace-switcher-container`
-- `.ws-switcher-active-up`
-- `.ws-switcher-active-down`
-- `.ws-switcher-active-left`
-- `.ws-switcher-active-right`
-- `.ws-switcher-box`
-
-Just like _osd window_ it is vertically aligned at the end and `.workspace-switcher` style class is using `margin-bottom` to move it up from the bottom of the screen.
-
-| Type                           | Where                                      |
-| ------------------------------ | ------------------------------------------ |
-| Style Class                    | `.workspace-switcher`                      |
-| Style Class (indicator)        | `.ws-switcher-indicator`                   |
-| Style Class (active indicator) | `.ws-switcher-indicator::active`           |
-
-### Color scheme
-
-GNOME Shell 42 supports color scheme for the user interface.
-
-You can find the new gsettings schema id in `org.gnome.desktop.interface.color-scheme` that accepts **default**, **prefer-dark** and **prefer-light**.
-
-`ui.background.BackgroundSource.getBackground()` is using `color-scheme` to get the background.
-
-### Finding Signal Id
-
-GNOME Shell 42 uses `connectObject()` and `disconnectObject()` convenience methods instead of `connect()` and `disconnect()` methods.
-
-You can use [GObject.signal_handler_find()](https://gjs-docs.gnome.org/gobject20~2.66p/gobject.signal_handler_find) to find signal handler id.
-
-For example, we are blocking `overlay-key` signal in `global.display` here:
-
-```js
-let signalId = GObject.signal_handler_find(global.display, { signalId: 'overlay-key' });
-GObject.signal_handler_block(global.display, signalId);
-```
-
-You can simply use `GObject.signal_handler_unblock()` to unblock that signal id:
-
-```js
-GObject.signal_handler_unblock(global.display, signalId);
-```
-
-## Prefs
-
-GNOME Shell 42 is using `Adw.PreferencesWindow` instead of `Gtk.Window` for extension preferences dialog. It means you can use Libadwaita widgets in your extension preferences window.
-
-### buildPrefsWidget()
-
-Don't worry if you are new to Libadwaita. You can still use your old GTK4 ui without changing anything.
+Don't worry if you are new to Libadwaita. You can still use your old GTK4 UI
+without changing anything.
 
 `buildPrefsWidget()` can return three output types _(You can see how these types will be wrapped up)_:
 
@@ -166,14 +82,17 @@ Don't worry if you are new to Libadwaita. You can still use your old GTK4 ui wit
         └── Gtk.Widget (returned value as GTK4 Widget)
     ```
 
-### fillPreferencesWindow()
+### `fillPreferencesWindow()`
 
-`fillPreferencesWindow()` is a new function introduced in GNOME Shell 42 and you can use it to fill the preferences window (`Adw.PreferencesWindow`).
+`fillPreferencesWindow()` is a new function introduced in GNOME Shell 42 and
+you can use it to fill the preferences window (`Adw.PreferencesWindow`).
 
 - First parameter is `Adw.PreferencesWindow`.
 - The return type is `void` (don't need to return anything).
 - You should fill the window with at least one page.
-- `fillPreferencesWindow()` has higher priority to `buildPrefsWidget()`. It means if you declare both of them in `prefs.js` file, only `fillPreferencesWindow()` will be used.
+- `fillPreferencesWindow()` has higher priority to `buildPrefsWidget()`. It
+  means if you declare both of them in `prefs.js` file, only
+  `fillPreferencesWindow()` will be used.
 
 For example, if you are using a template file like this:
 
@@ -256,7 +175,8 @@ While you opened and focused on preferences window:
 - Go to _Adwaita_ tab.
 - Change _Preferred Color Scheme_.
 
-You need to set **enable-inspector-keybinding** to **true** if the keybinding doesn't work:
+You need to set `enable-inspector-keybinding` to `true` if the keybinding
+doesn't work:
 
 ```bash
 gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true
@@ -264,9 +184,11 @@ gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true
 
 ### Resize Preferences Window
 
-Preferences window no longer has a default size. `Adw.PreferencesWindow` can set the appropriate size by default.
+Preferences window no longer has a default size. `Adw.PreferencesWindow` can
+set the appropriate size by default.
 
-Also `fillPreferencesWindow()` allows you to have access to the preferences window and you can resize it with `set_default_size()`:
+Also `fillPreferencesWindow()` allows you to have access to the preferences
+window and you can resize it with `set_default_size()`:
 
 ```js
 function fillPreferencesWindow(window) {
@@ -277,9 +199,11 @@ function fillPreferencesWindow(window) {
 
 ### Enable Search in Preferences Window
 
-Libadwaita has built-in search feature that you can use in preferences window and it can search through **title** and **subtitle** of `Adw.PreferencesRow`.
+Libadwaita has built-in search feature that you can use in preferences window
+and it can search through `title` and `subtitle` of `Adw.PreferencesRow`.
 
-Search feature is disabled by default but you can enable it in preferences window with `search-enabled` property if you want:
+Search feature is disabled by default but you can enable it in preferences
+window with `search-enabled` property if you want:
 
 ```js
 function fillPreferencesWindow(window) {
@@ -290,11 +214,142 @@ function fillPreferencesWindow(window) {
 
 ### Header Bar
 
-`Gtk.window_get_titlebar()` and `Gtk.window_set_titlebar()` are not supported in Libadwaita.
+`Gtk.Window.get_titlebar()` and `Gtk.Window.set_titlebar()` are not supported
+in Libadwaita.
 
 
-### Gtk.ScrolledWindow
+### `Gtk.ScrolledWindow`
 
-`Adw.PreferencesPage` has buit-in `Gtk.ScrolledWindow`. If you are using `Gtk.ScrolledWindow` in your preferences window, remove it.
+`Adw.PreferencesPage` has buit-in `Gtk.ScrolledWindow`. If you are using
+`Gtk.ScrolledWindow` in your preferences window, remove it.
 
-[session-modes-rg]: https://gjs.guide/extensions/review-guidelines/review-guidelines.html#session-modes
+## GNOME Shell
+
+### Signals
+
+GNOME Shell 42 uses `connectObject()` and `disconnectObject()` convenience
+methods instead of `connect()` and `disconnect()` methods.
+
+You can use [`GObject.signal_handler_find()`](https://gjs-docs.gnome.org/gobject20~2.66p/gobject.signal_handler_find) to find signal handler id.
+
+For example, we are blocking `overlay-key` signal in `global.display` here:
+
+```js
+let signalId = GObject.signal_handler_find(global.display, { signalId: 'overlay-key' });
+GObject.signal_handler_block(global.display, signalId);
+```
+
+You can simply use `GObject.signal_handler_unblock()` to unblock that signal id:
+
+```js
+GObject.signal_handler_unblock(global.display, signalId);
+```
+
+### Desktop
+
+#### Color scheme
+
+GNOME Shell 42 supports color scheme for the user interface.
+
+You can find the new gsettings schema id in `org.gnome.desktop.interface.color-scheme`
+that accepts `"default"`, `"prefer-dark"` and `"prefer-light"`.
+
+`ui.background.BackgroundSource.getBackground()` is using `color-scheme` to get
+the background.
+
+#### OSD Window
+
+OSD window no longer uses `ui.osdWindow.OsdWindowConstraint` and
+`ui.osdWindow.OsdWindow._relayout()`.
+
+Instead, `ui.osdWindow.OsdWindow` is vertically aligned at the end and
+`.osd-window` style class is using `margin-bottom` to move it up from the
+bottom of the screen.
+
+#### Screenshot
+
+GNOME Shell 42 ships with built-in screenshot tool. You can find it in
+`ui.screenshot.ScreenshotUI`.
+
+There are two screenshot modes (`ui.screenshot.UIMode`):
+
+- `SCREENSHOT` to take a picture from screen.
+- `SCREENCAST` to capture video from screen.
+
+These are style class names used in Screenshot UI:
+
+- `.screenshot-ui-area-selector`
+- `.screenshot-ui-capture-button-circle`
+- `.screenshot-ui-close-button`
+- `.screenshot-ui-panel` (Wrapper for the controls at the bottom of the screen)
+- `.screenshot-ui-screencast-area-indicator`
+- `.screenshot-ui-screen-screenshot` (UI wrapper)
+- `.screenshot-ui-screen-selector`
+- `.screenshot-ui-shot-cast-button`
+- `.screenshot-ui-shot-cast-container`
+- `.screenshot-ui-tooltip`
+- `.screenshot-ui-type-button`
+- `.screenshot-ui-type-button-container`
+- `.screenshot-ui-window-selector`
+
+| Type                     | Where                                       |
+| ------------------------ | ------------------------------------------- |
+| Direct Access            | `ui.main.screenshotUI`                      |
+| Created In               | `ui.main._initializeUI()`                   |
+| Direct Access (UI Group) | `ui.main.layoutManager.screenshotUIGroup`   |
+| Created In (UI Group)    | `ui.screenshot.ScreenshotUI`                |
+
+Since there is a screen cast mode, we have new _screen recording indicator_ in
+panel (`ui.status.remoteAccess.ScreenRecordingIndicator`). This element only
+shows up while the screenshot is recording.
+
+| Type                     | Where                                      |
+| ------------------------ | ------------------------------------------ |
+| Direct Access            | `ui.main.panel.statusArea.screenRecording` |
+
+#### Workspace Switcher Popup
+
+Workspace switcher popup (`ui.workspaceSwitcherPopup.WorkspaceSwitcherPopup`)
+has been revamped and these style class names no longer exist:
+
+- `.workspace-switcher-group`
+- `.workspace-switcher-container`
+- `.ws-switcher-active-up`
+- `.ws-switcher-active-down`
+- `.ws-switcher-active-left`
+- `.ws-switcher-active-right`
+- `.ws-switcher-box`
+
+Just like _osd window_ it is vertically aligned at the end and
+`.workspace-switcher` style class is using `margin-bottom` to move it up from
+the bottom of the screen.
+
+| Type                           | Where                                      |
+| ------------------------------ | ------------------------------------------ |
+| Style Class                    | `.workspace-switcher`                      |
+| Style Class (indicator)        | `.ws-switcher-indicator`                   |
+| Style Class (active indicator) | `.ws-switcher-indicator::active`           |
+
+### Top Panel
+
+#### Panel Corner
+
+`ui.panel.PanelCorner` class and `.panel-corner` style class no longer exist
+in GNOME Shell 42.
+
+#### Popup Menu Section
+
+`ui.popupMenu.PopupMenuSection` is using `.popup-menu-section` style class and
+you can use it to modify the popup menu section look.
+
+#### Window Menu
+
+Window menu added a new menu item for screenshot and you can find it in
+`ui.main.windowMenu.WindowMenu`.
+
+## GJS
+
+::: tip
+There were no relevant to GJS in GNOME 42.
+:::
+

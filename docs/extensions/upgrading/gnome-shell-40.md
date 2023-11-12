@@ -3,11 +3,14 @@ title: Port Extensions to GNOME Shell 40
 ---
 # Port Extensions to GNOME Shell 40
 
-## metadata.json
+## Metadata
 
-The first thing you should do to make your extension available on GNOME Shell 40 is adding *"40"* to the *"shell-version"*.
+### `shell-version`
 
-For example, this *metadata.json* means you are supporting GNOME Shell 40 and 3.36:
+To make your extension available of GNOME Shell 40, add `"40"` to the
+[`shell-version`] field in `metadata.json`.
+
+The example below indicates the extension supports GNOME Shell 40 and 3.36:
 
 ```json
 {
@@ -19,9 +22,11 @@ For example, this *metadata.json* means you are supporting GNOME Shell 40 and 3.
 }
 ```
 
-There is a difference between GNOME Shell 40 and older versions. While older GNOME Shell versions treating local and stable versions differently, GNOME Shell 40 treats them the same.
+There is a difference between GNOME Shell 40 and older versions. While older
+GNOME Shell versions treating local and stable versions differently, GNOME
+Shell 40 treats them the same.
 
-It means if your *metadata.json* is like this:
+It means if your `metadata.json` is like this:
 
 ```json
 "shell-version": ["40"],
@@ -33,151 +38,44 @@ These GNOME Shell versions are also supported in both local and stable versions:
 - 40.beta
 - 40.rc
 
-## Useful Basics
+[`shell-version`]: ../overview/anatomy.md#shell-version
 
-### Checking GNOME Shell Version
+## Extension
 
-```js
-const Config = imports.misc.config;
-const [major] = Config.PACKAGE_VERSION.split('.');
-const shellVersion = Number.parseInt(major);
+::: tip
+There were no relevant changes to `extension.js` in GNOME 40.
+:::
 
-if (shellVersion < 40)
-    log('Shell 3.38 or lower');
-else
-    log('Shell 40 or higher');
-```
+## Preferences
 
-### Checking GTK Version
+::: tip
+In GNOME 40 `prefs.js` must use GTK4.
+:::
 
-```js
-const {Gtk} = imports.gi;
-const gtkVersion = Gtk.get_major_version();
+GNOME Shell 40 now uses GTK4 for extension preferences. This means you need to
+upgrade your prefs.js UI to GTK4.
 
-log(`GTK version is ${gtkVersion}`);
-```
+It is highly recommended to create your GTK UI with template files (`.ui`). This
+structure decouples back-end and front-end code and makes your work easier to
+upgrade _and_ more maintainable.
 
-### Importing namespace only when exist
+If you are not currently using template files, It is easier to move your current
+UI to a template file and then port it to GTK4. If you are new to template files
+you can create your template files with Glade (Glade doesn't support GTK4 but
+you can create your files with Glade and then port them to GTK4. See
+[Convert and Validate Template Files](#convert-and-validate-template-files) for
+instructions).
 
-We have some new namespaces on GNOME Shell 40 ui and some namespaces have been removed. If you only want to import when the namespace exist, you can use *try* and *catch* block:
+### Interface XML for Preferences
 
-```js
-try {
-    const SearchController = imports.ui.searchController;
-} catch(err) {
-    log("SearchController doesn't exist");
-}
-```
+GTK supports defining user interfaces with XML. The preferred method is using
+template widgets to define widget subclasses, but `Gtk.Builder` may also be
+used to retrieve objects.
 
-You can also check GNOME Shell version and then import the namespace:
+#### Template Widgets
 
-```js
-const Config = imports.misc.config;
-const [major] = Config.PACKAGE_VERSION.split('.');
-const shellVersion = Number.parseInt(major);
-
-const SearchController = (shellVersion >= 40) ? imports.ui.searchController : null;
-
-if (!SearchController) {
-    log("SearchController doesn't exist");
-}
-```
-
-## Top Panel
-
-GNOME 40 removed popup menu arrows from the top panel. While not recommended, if you want to add an arrow icon the code still exists in [`ui.popupMenu.arrowIcon()`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/40e22eb524556e63efa4285c1a9d8f872a507499/js/ui/popupMenu.js#L34).
-
-## Overview Elements
-
-Most changes in GNOME Shell 40 are related to the overview. If your extension is doing something with overview elements, you will need to adapt to these changes.
-
-### Search Entry
-
-| Type                     | Where                                    |
-| ------------------------ | ---------------------------------------- |
-| Direct Access            | `ui.main.overview.searchEntry`           |
-| Created In                  | `ui.overviewControls.ControlsManager`    |
-| Style Class          | `.search-entry`                          |
-| Controller               | `ui.searchController.SearchController`   |
-
-`ui.viewSelector` has been renamed to [`ui.searchController`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/searchController.js) in GNOME Shell 40. It controls the search entry behavior.
-
-### Workspace Thumbnails
-
-Since workspace thumbnails won't be shown in single workspace `ui.workspaceThumbnail.ThumbnailsBox` has `should-show` property.
-
-You can change the workspace thumbnails size with `ui.workspaceThumbnail.MAX_THUMBNAIL_SCALE`.
-
-| Type                     | Where                                                                                               |
-| ------------------------ | --------------------------------------------------------------------------------------------------- |
-| Created In                  | [`ui.overviewControls.ControlsManager`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/overviewControls.js#L344)                                                               |
-| Style Class         | `.workspace-thumbnails` as wrapper, `workspace-thumbnail-indicator` as selected workspace thumbnail |
-
-### Workspace View
-
-Workspace View has two fit modes ([`ui.workspacesView.FitMode`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/workspacesView.js#L94)):
-
-- *Single* has been used for overview and shows side workspaces partially.
-- *Full* means all the workspaces in one line (like app grid).
-
-| Type                     | Where                                 |
-| ------------------------ | ------------------------------------- |
-| Created In               | [`ui.overviewControls.ControlsManager`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/ec071ae4c2c747cc432839805d0c3754f647d55a/js/ui/overviewControls.js#L356) |
-| Style Class              | `.workspaces-view`                    |
-
-### Window Preview
-
-`ui.windowPreview` is the new namespace that is used for window previews in workspaces view.
-
-Window previews no longer have the `.window-clone-border` style class name for borders but you can still use the `.window-caption` and `.window-close` style class names.
-
-| Type                     | Where                                                     |
-| ------------------------ | --------------------------------------------------------- |
-| Created In                  | [`ui.workspace.Workspace`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/workspace.js#L1319)                                  |
-| Style Class          | `.window-caption` for captions, `.window-close` for close |
-
-#### Window Preview Icon
-
-The new window preview icon is part of `ui.windowPreview.WindowPreview` and will be added to the window preview when each `ui.windowPreview.WindowPreview` instance is going to be created.
-
-| Type                     | Where                            |
-| ------------------------ | -------------------------------- |
-| Created In               | [`ui.windowPreview.WindowPreview`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/750ade34dae296511c246dc6bb07442120141841/js/ui/windowPreview.js#L125) |
-
-### Dash
-
-| Type                     | Where                                                              |
-| ------------------------ | ------------------------------------------------------------------ |
-| Direct Access            | `ui.main.overview.dash`                                            |
-| Created In                  | [`ui.overviewControls.ControlsManager`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/overviewControls.js#L317)                              |
-| Origin                   | `ui.dash.Dash`                                                     |
-| Style Class          | `#dash` for the wrapper, `.dash-background` for the background |
-| Controller               | `ui.dash`                                                          |
-
-`#dash` style reference no longer points to the wrapper. It is the entire bottom area of the screen and it is transparent. If you want to style the dash background you should use `.dash-background` instead.
-
-### Applications Grid
-
-App grid is under workspaces view and above the dash. Workspaces view goes to the full fit mode when you enter into the app grid (`ui.overviewControls.ControlsState.APP_GRID`).
-
-| Type                     | Where                                        |
-| ------------------------ | -------------------------------------------- |
-| Created In                  | `ui.overviewControls.ControlsManager`        |
-| Style Class          | `.icon-grid`, `.apps-scroll-view` as wrapper |
-
-## Prefs
-
-GNOME Shell 40 now uses GTK4 for extension preferences. This means you need to upgrade your prefs.js UI to GTK4.
-
-It is highly recommended to create your GTK UI with template files (*.ui*). This structure decouples back-end and front-end code and makes your work easier to upgrade _and_ more maintainable.
-
-If you are not currently using template files, It is easier to move your current UI to a template file and then port it to GTK4. If you are new to template files you can create your template files with Glade (Glade doesn't support GTK4 but you can create your files with Glade and then port them to GTK4. See [Convert and Validate Template Files](#convert-and-validate-template-files) for instructions).
-
-### New to using Template Files in Prefs.js?
-
-#### Template Classes
-
-There are two ways to use UI files to build your preferences interface. The preferred method is to use **template classes** to provide the UI for a subclass. For example, if your template file is like this:
+Using template widgets requires an XML file defining the widget UI and parent
+class:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -194,7 +92,8 @@ There are two ways to use UI files to build your preferences interface. The pref
 </interface>
 ```
 
-You can load it in your `prefs.js` like this:
+The template is then loaded in `prefs.js` by specifying the template XML
+in the widget subclass:
 
 ```js
 const {GObject, Gtk} = imports.gi;
@@ -226,7 +125,8 @@ function buildPrefsWidget() {
 
 #### GtkBuilder
 
-The more involved way to use UI files is by using GtkBuilder directly:
+Widgets may also be used by loading the interface XML with [`Gtk.Builder`]
+and retrieving objects by ID:
 
 ```xml
 <object class="GtkButton">
@@ -237,7 +137,8 @@ The more involved way to use UI files is by using GtkBuilder directly:
 </object>
 ```
 
-In this case you will have to create a custom `Gtk.BuilderScope` to connect the signals manually:
+In this case you will have to create a custom `Gtk.BuilderScope` to connect the
+signals manually:
 
 ```js
 const {Gtk, GObject} = imports.gi;
@@ -276,39 +177,51 @@ function buildPrefsWidget () {
 }
 ```
 
-- In GTK4 GtkBuilder is connecting all the signals automatically.
+**Tips**
 
-- You should set the scope with *builder.set_scope()* before adding the template file.
+- Use a unique class name for the `Gtk.BuilderScope` to avoid conflicting
+  with other extensions.
+- Define a method for every signal handlers declared in the interface XML.
+- Set the scope with `Gtk.Builder.prototype.set_scope()` before loading the
+  interface XML.
 
-- *MyBuilderScope* class contains all the functions related to the handlers.
+[`Gtk.Builder`]: https://gjs-docs.gnome.org/gtk40/gtk.builder
 
-- When you click on button, *MyBuilderScope.on_btn_click()* will be called.
+#### Convert and Validate Interface XML
 
-- You should declare all handlers functions in *MyBuilderScope*. By dropping any of them, GtkBuilder throws an error.
+::: warning
+`gtk4-builder-tool` can simplify converting GTK3 XML to GTK4 XML, but the
+process may need some manual intervention.
+:::
 
-- You should pick a unique name for *BuilderScope* class to avoid overriding other extensions's *BuilderScope*. It's a good practice to use your extension name for that. For example use *ExtensionNameBuilderScope* instead of *MyBuilderScope*.
+First, Install `gtk4-builder-tool`:
 
-### show_all and destroy
-
-In GTK4 all widgets are visible by default (except toplevel windows, popovers and dialogs).
-
-There isn't any need to use *show_all()* and *destroy* signal in your widget anymore:
-
-```js
-function buildPrefsWidget ()
-{
-    let widget = new MyPrefsWidget();
-    // widget.show_all();
-    // widget.connect('destroy', Gtk.main_quit);
-    return widget;
-}
+```sh:no-line-numbers
+sudo dnf install gtk4-devel
 ```
 
-### Provide css file for prefs
+You can use the `validate` command to check whether an XML interface file is
+compatible with GTK4:
 
-There isn't any *style* properties on GTK4. You should use *css_classes* and css instead.
+```sh:no-line-numbers
+gtk4-builder-tool validate ~/Projects/example@gjs.guide/prefs.ui
+```
 
-For example, if you are doing this:
+Use the `simplify` command to covert an XML interface file:
+You can also convert your file to GTK4:
+
+```sh:no-line-numbers
+# Print to stdout
+gtk4-builder-tool simplify --3to4 ~/Projects/example@gjs.guide/prefs.ui
+
+# Overwrite the input file
+gtk4-builder-tool simplify --3to4 --replace ~/Projects/example@gjs.guide/prefs.ui
+```
+
+### CSS for Preferences
+
+The `style` property has been removed from `Gtk.Widget` and the `css-classes`
+property should be used instead. For example, if you are doing this:
 
 ```js
 let label = new Gtk.Label({
@@ -317,7 +230,7 @@ let label = new Gtk.Label({
 });
 ```
 
-You can use the *css_classes* property:
+You should replace this usage by defining a CSS class for your widget:
 
 ```js
 let label = new Gtk.Label({
@@ -326,7 +239,7 @@ let label = new Gtk.Label({
 });
 ```
 
-Now you need to create a css file (For example, *pref.css*) for your prefs window:
+This CSS class should be defined in a CSS file (e.g. `prefs.css`):
 
 ```css
 .my-label {
@@ -334,7 +247,8 @@ Now you need to create a css file (For example, *pref.css*) for your prefs windo
 }
 ```
 
-And load it in your *prefs.js* file:
+The `prefs.js` file should then create a new `Gtk.CssProvider` to load the
+CSS for your preferences:
 
 ```js
 const Me = imports.misc.extensionUtils.getCurrentExtension();
@@ -349,18 +263,48 @@ Gtk.StyleContext.add_provider_for_display(
     Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
 ```
 
-### Widgets Tree Navigation
+### Changes to GTK
+
+GNOME Shell extensions now use GTK4 in `prefs.js`, so it may be useful to check
+the current GTK version if supporting older versions.
+
+```js
+const {Gtk} = imports.gi;
+const gtkVersion = Gtk.get_major_version();
+
+log(`GTK version is ${gtkVersion}`);
+```
+
+#### `show_all()` and `destroy()`
+
+In GTK4 all widgets are visible by default (except toplevel windows, popovers
+and dialogs).
+
+There isn't any need to use `show_all()` and `destroy` signal in your widget
+anymore:
+
+```js
+function buildPrefsWidget ()
+{
+    let widget = new MyPrefsWidget();
+    // widget.show_all();
+    // widget.connect('destroy', Gtk.main_quit);
+    return widget;
+}
+```
+
+#### Widgets Tree Navigation
 
 On GTK4 you can navigate the widgets tree with these functions:
 
-| Navigate To | Function                     |
-| ----------- | ---------------------------- |
-| first       | GtkWidget.get_first_child()  |
-| last        | GtkWidget.get_last_child()   |
-| next        | GtkWidget.get_next_sibling() |
-| previous    | GtkWidget.get_prev_sibling() |
+| Navigate To | Function                        |
+| ----------- | ------------------------------- |
+| first       | `Gtk.Widget.get_first_child()`  |
+| last        | `Gtk.Widget.get_last_child()`   |
+| next        | `Gtk.Widget.get_next_sibling()` |
+| previous    | `Gtk.Widget.get_prev_sibling()` |
 
-### No Packing
+#### No Packing
 
 You don't need to use packing anymore. It means instead of:
 
@@ -392,17 +336,14 @@ You should use:
 </object>
 ```
 
-- For horizontal expand use *hexpand*.
-
-- For vertical expand use *vexpand*.
-
+- For horizontal expand use `hexpand`.
+- For vertical expand use `vexpand`.
 - Don't need to use fill property since it will be true by default.
 
-### No margin-left and margin-right property
+#### No `margin-left` and `margin-right` property
 
-*margin-left* and *margin-right* property has been removed from GTK4. 
-
-You should use *margin-start* and *margin-end* instead.
+The `margin-left` and `margin-right` properties have been replaced by
+`margin-start` and `margin-end`, which support LTR and RTL languages.
 
 For example, instead of:
 
@@ -422,11 +363,12 @@ You should use:
 <property name="margin-bottom">5</property>
 ```
 
-### shadow-type
+#### `shadow-type`
 
-*shadow-type* no longer exists in GTK4 for *GtkFrame*, *GtkViewport* and *GtkScrolledWindow*.
+`shadow-type` no longer exists in GTK4 for `GtkFrame`, `GtkViewport` and
+`GtkScrolledWindow`.
 
-For example, if you are using *shadow-type* in *GtkFrame*:
+For example, if you are using `shadow-type` in `GtkFrame`:
  
 ```xml
 <object class="GtkFrame">
@@ -435,7 +377,7 @@ For example, if you are using *shadow-type* in *GtkFrame*:
 </object>
 ```
 
-Just remove the *shadow-type* property:
+Just remove the `shadow-type` property:
 
 ```xml
 <object class="GtkFrame">
@@ -443,9 +385,10 @@ Just remove the *shadow-type* property:
 </object>
 ```
 
-### draw-value property on GtkScale
+#### draw-value property on GtkScale
 
-On GTK4, *draw-value* property for *GtkScale* is *False* by default. Set *draw-value* as *True* if you want to have draw value:
+On GTK4, `draw-value` property for `GtkScale` is `False` by default. Set
+`draw-value` as `True` if you want to have draw value:
 
 ```xml
 <object class="GtkScale">
@@ -457,9 +400,10 @@ On GTK4, *draw-value* property for *GtkScale* is *False* by default. Set *draw-v
 </object>
 ```
 
-### Get Prefs Window and Resize it
+#### Get Prefs Window and Resize it
 
-If you want to see the template structure for prefs window dialog you can see the [dbusServices in GNOME Shell source code](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/dbusServices/extensions/ui/extension-prefs-dialog.ui).
+If you want to see the template structure for prefs window dialog you can see
+the [dbusServices in GNOME Shell source code](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/dbusServices/extensions/ui/extension-prefs-dialog.ui).
 
 In GNOME 40 you can get the window like this:
 
@@ -472,17 +416,19 @@ prefsWidget.connect('realize', () => {
 });
 ```
 
-- *prefsWidget* is the main widget you are returning in *buildPrefsWidget()* function.
+- `prefsWidget` is the main widget you are returning in `buildPrefsWidget()`
+  function.
+- Instead of `get_toplevel()` you need to use `get_root()` to have prefs's top
+  level window.
+- `resize()` doesn't exist in GTK4 anymore. `default_width` and `default_height`
+  can change the default prefs window size.
 
-- Instead of *get_toplevel()* you need to use *get_root()* to have prefs's top level window.
+#### Custom Icon Theme
 
-- *resize()* doesn't exist in GTK4 anymore. *default_width* and *default_height* can change the default prefs window size.
+`Gtk.IconTheme` no longer has `get_default()`. If you want to add your custom
+icon theme, use `get_for_display()` instead.
 
-### Custom Icon Theme
-
-*Gtk.IconTheme* no longer has *get_default()*. If you want to add your custom icon theme, use *get_for_display()* instead.
-
-For example, if you are using *myextension-logo-symbolic* as your custom icon:
+For example, if you are using `myextension-logo-symbolic` as your custom icon:
 
 ```xml
 <object class="GtkImage">
@@ -504,7 +450,7 @@ extension@extensionfolder
                 └── myextension-logo-symbolic.svg
 ```
 
-Just use *add_search_path* like this:
+Just use `add_search_path` like this:
 
 ```js
 const {Gtk, Gdk} = imports.gi;
@@ -515,9 +461,11 @@ let iconTheme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default());
 iconTheme.add_search_path(iconPath);
 ```
 
-### can-focus property
+#### `can-focus` property
 
-Unlike GTK3, when you set *can-focus* property as *False* for an object, all the descendants no longer can be focused. For example, here *GtkToggleButton* cannot be focused, because *can-focus* property on *GtkBox* is *False*:
+Unlike GTK3, when you set `can-focus` property as `False` for an object, all
+the descendants no longer can be focused. For example, here `GtkToggleButton`
+cannot be focused, because `can-focus` property on `GtkBox` is `False`:
 
 ```xml
 <object class="GtkBox">
@@ -533,7 +481,7 @@ Unlike GTK3, when you set *can-focus* property as *False* for an object, all the
 </object>
 ```
 
-To fix that you need to set *can-focus* property as *True* for GtkBox:
+To fix that you need to set `can-focus` property as `True` for GtkBox:
 
 ```xml
 <object class="GtkBox">
@@ -549,9 +497,10 @@ To fix that you need to set *can-focus* property as *True* for GtkBox:
 </object>
 ```
 
-### Adding to the Containers
+#### Adding to the Containers
 
-In GTK4 we have class specific *add* functions instead of general *add* coming from GtkContainer.
+In GTK4 we have class specific `add` functions instead of general `add` coming
+from GtkContainer.
 
 These are the alternatives for adding to the containers:
 
@@ -584,7 +533,7 @@ These are the alternatives for adding to the containers:
 | GtkViewport       | .set_child()                              |
 | GtkWindow         | .set_child()                              |
 
-For example, if you are doing this with *GtkBox*:
+For example, if you are doing this with `GtkBox`:
 
 ```js
 let hBox = new Gtk.Box();
@@ -594,7 +543,7 @@ hBox.pack_start(myLabel, false, false, 0);
 hBox.pack_end(myLabel2, false, false, 0);
 ```
 
-You should use *prepend* and *append* instead of *pack_start* and *pack_end*:
+You should use `prepend` and `append` instead of `pack_start` and `pack_end`:
 
 ```js
 let hBox = new Gtk.Box();
@@ -604,7 +553,7 @@ hBox.prepend(myLabel);
 hBox.append(myLabel2);
 ```
 
-And if you want to remove *myLabel* from *hBox* you can use *remove*:
+And if you want to remove `myLabel` from `hBox` you can use `remove`:
 
 ```js
 let hBox = new Gtk.Box();
@@ -614,11 +563,10 @@ hBox.prepend(myLabel);
 hBox.remove(myLabel1);
 ```
 
-### -gtk-gradient
+#### `-gtk-gradient`
 
-*-gtk-gradient* is no longer supported in GTK4. Use css standard gradient instead.
-
-For example, if you are doing this:
+`-gtk-gradient` is no longer supported in GTK4. Use the standard CSS gradient
+instead. For example, if you are doing this:
 
 ```css
 .my-class {
@@ -631,7 +579,7 @@ For example, if you are doing this:
 }
 ```
 
-Use *linear-gradient* instead:
+Use `linear-gradient` instead:
 
 ```css
 .my-class {
@@ -639,9 +587,9 @@ Use *linear-gradient* instead:
 }
 ```
 
-### GtkHeaderBar
+#### GtkHeaderBar
 
-On GTK4, these *GtkHeaderBar* functions have new names:
+On GTK4, these `GtkHeaderBar` functions have new names:
 
 | GTK3                                    | GTK4                                    |
 | --------------------------------------- | --------------------------------------- |
@@ -664,17 +612,19 @@ prefsWidget.connect('realize', () => {
 });
 ```
 
-- *prefsWidget* is the main widget you are returning in *buildPrefsWidget()* function.
-
-- *headerBar* is the GtkHeaderBar widget you want to have it on window.
-
-- The default value for *set_show_title_buttons()* is *true*. You don't need to use it if you want to have title button.
-
-- With *set_titlebar()* you can add your *GtkHeaderBar* to the window just like before.
+- `prefsWidget` is the main widget you are returning in `buildPrefsWidget()`
+  function.
+- `headerBar` is the GtkHeaderBar widget you want to have it on window.
+- The default value for `set_show_title_buttons()` is `true`. You don't need to
+  use it if you want to have title button.
+- With `set_titlebar()` you can add your `GtkHeaderBar` to the window just
+  like before.
 
 #### GtkHeaderBar sub title
 
-GTK4 removed *set_subtitle()* function from *GtkHeaderBar*. If you want to have the old *subtitle* behavior, you can use *title-widget* property with *title* and *subtitle* class like this:
+GTK4 removed `set_subtitle()` function from `GtkHeaderBar`. If you want to have
+the old `subtitle` behavior, you can use `title-widget` property with `title`
+and `subtitle` class like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -715,15 +665,17 @@ GTK4 removed *set_subtitle()* function from *GtkHeaderBar*. If you want to have 
 </interface>
 ```
 
-- First *GtkLabel* with *title* class is the window title and the second *GtkLabel* with *subtitle* class is the window sub title.
+- First `GtkLabel` with `title` class is the window title and the second
+  `GtkLabel` with `subtitle` class is the window sub title.
+- If you want to change the sub title, you can change the label with
+  `.set_label("New Sub Title")` on `subtitle` object.
 
-- If you want to change the sub title, you can change the label with `.set_label("New Sub Title")` on *subtitle* object.
+#### GtkFileChooserButton
 
-### GtkFileChooserButton
+`GtkFileChooserButton` has been removed and no longer exist. You can use
+`GtkButton` and `GtkFileChooserNative` to have the same behavior.
 
-*GtkFileChooserButton* has been removed and no longer exist. You can use *GtkButton* and *GtkFileChooserNative* to have the same behavior.
-
-For example, if your *prefs.ui* file is like this:
+For example, if your `prefs.ui` file is like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -749,7 +701,7 @@ For example, if your *prefs.ui* file is like this:
 </interface>
 ```
 
-You can do this in your *prefs.js* file:
+You can do this in your `prefs.js` file:
 
 ```js
 const {GObject, Gtk} = imports.gi;
@@ -791,9 +743,10 @@ function buildPrefsWidget() {
 }
 ```
 
-### GtkPasswordEntry
+#### GtkPasswordEntry
 
-GTK4 has new entry for password. If you are using the entry for password, you should use GtkPasswordEntry:
+GTK4 has new entry for password. If you are using the entry for password, you
+should use GtkPasswordEntry:
 
 ```xml
 <object class="GtkPasswordEntry">
@@ -804,22 +757,23 @@ GTK4 has new entry for password. If you are using the entry for password, you sh
 </object>
 ```
 
-*show-peek-icon* is for toggle button to show the entry content in clear text.
+`show-peek-icon` is for toggle button to show the entry content in clear text.
 
-### Menu and Sub Menu
+#### Menu and Sub Menu
 
-GTK4 no longer has *GtkMenu*, *GtkMenuBar* and *GtkMenuItem*. You can use these alternatives with *GtkMenuButton*:
+GTK4 no longer has `GtkMenu`, `GtkMenuBar` and `GtkMenuItem`. You can use these
+alternatives with `GtkMenuButton`:
 
 | GTK3       | GTK4 Alternative  |
 | ---------- | ----------------- |
 | GtkMenu    | GtkPopoverMenu    |
 | GtkMenuBar | GtkPopoverMenuBar |
 
-Or you can directly use toplevel *menu* element.
+Or you can directly use toplevel `menu` element.
 
 #### menu and submenu elements
 
-You can use toplevel *menu* element with *GtkMenuButton*:
+You can use toplevel `menu` element with `GtkMenuButton`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -867,9 +821,8 @@ You can use toplevel *menu* element with *GtkMenuButton*:
 </interface>
 ```
 
-- *menu* is a toplevel element contains at least one *item* element.
-
-- *submenu* has the same content model as *menu* element.
+- `menu` is a toplevel element contains at least one `item` element.
+- `submenu` has the same content model as `menu` element.
 
 And now on prefs you can connect the signals like this:
 
@@ -895,15 +848,15 @@ prefsWidget.connect('realize', () => {
 });
 ```
 
-- *prefsWidget* is the main widget you are returning in *buildPrefsWidget()* function.
+- `prefsWidget` is the main widget you are returning in `buildPrefsWidget()`
+  function.
+- We are adding all actions to the window with `GtkWindow.insert_action_group()`
+  function because `GtkWindow` inherited `GtkWidget`.
 
-- We are adding all actions to the window with *GtkWindow.insert_action_group()* function because *GtkWindow* inherited *GtkWidget*.
+#### GtkPopoverMenu
 
-#### GtkPopoverMenu 
-
-While *GtkMenuButton* accepts *menu-model* you can alternativly create your own *GtkPopoverMenu* with *menu*.
-
-For example, if your ui file is like this:
+While `GtkMenuButton` accepts `menu-model` you can alternativly create your own
+`GtkPopoverMenu` with `menu`. For example, if your ui file is like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -937,7 +890,8 @@ For example, if your ui file is like this:
 </interface>
 ```
 
-You can create a *GtkPopoverMenu* with *mymenu* menu model and assign the *GtkPopoverMenu* to *GtkMenuButton*:
+You can create a `GtkPopoverMenu` with `mymenu` menu model and assign the
+`GtkPopoverMenu` to `GtkMenuButton`:
 
 ```js
 const {GObject, Gtk} = imports.gi;
@@ -969,9 +923,9 @@ function buildPrefsWidget() {
 }
 ```
 
-You should use *GtkPopover* if you want to have other widgets inside your menu.
+You should use `GtkPopover` if you want to have other widgets inside your menu.
 
-### Icon Size
+#### Icon Size
 
 GTK4 only supports normal and large icon size:
 
@@ -981,7 +935,8 @@ GTK4 only supports normal and large icon size:
 | GTK_ICON_SIZE_NORMAL  | 1                        |
 | GTK_ICON_SIZE_LARGE   | 2                        |
 
-For example, if you are using normal size for *icon-size*, it should have *1* as property value:
+For example, if you are using normal size for `icon-size`, it should have `1`
+as property value:
 
 ```xml
 <object class="GtkImage">
@@ -992,11 +947,12 @@ For example, if you are using normal size for *icon-size*, it should have *1* as
 </object>
 ```
 
-Also *stock-size* property of *GtkCellRendererPixbuf* is now *icon-size*.
+Also `stock-size` property of `GtkCellRendererPixbuf` is now `icon-size`.
 
-### Show and Hide with Animation
+#### Show and Hide with Animation
 
-*.show()* and *.hide()* no longer make the revealing elements appear and disappear with animation. To do that, you need to use these:
+`.show()` and `.hide()` no longer make the revealing elements appear and
+disappear with animation. To do that, you need to use these:
 
 | Widget      | Animate Show                         | Animate Hide                          |
 | ----------- | ------------------------------------ | ------------------------------------- |
@@ -1004,11 +960,13 @@ Also *stock-size* property of *GtkCellRendererPixbuf* is now *icon-size*.
 | GtkPopover  | `GtkPopover.popup()`                 | `GtkPopover.popdown()`                |
 | GtkInfoBar  | `GtkInfoBar.set_revealed(true)`      | `GtkInfoBar.set_revealed(false)`      |
 
-### GtkPicture
+#### GtkPicture
 
-*GtkPicture* is a new widget on GTK4. It's better to use *GtkImage* for icons and *GtkPicture* for other images.
+`GtkPicture` is a new widget on GTK4. It's better to use `GtkImage` for icons
+and `GtkPicture` for other images.
 
-For example, you can create *GtkPicture* element in your JavaScript code like this:
+For example, you can create `GtkPicture` element in your JavaScript code like
+this:
 
 ```js
 const {Gtk} = imports.gi;
@@ -1018,11 +976,11 @@ let picture = Gtk.Picture.new_for_filename(Me.dir.get_path() + "/image.png");
 picture.set_size_request(800, 600);
 ```
 
-### GtkMenuButton
+#### GtkMenuButton
 
-*GtkMenuButton* no longer supports *GtkImage* as its icon.
+`GtkMenuButton` no longer supports `GtkImage` as its icon.
 
-For example, *GtkImage* will be ignored if you are doing this:
+For example, `GtkImage` will be ignored if you are doing this:
 
 ```xml
 <object class="GtkMenuButton">
@@ -1042,9 +1000,11 @@ For example, *GtkImage* will be ignored if you are doing this:
 </object>
 ```
 
-*GtkMenuButton*'s default icon is arrow and that will be shown instead of *open-menu-symbolic*.
+`GtkMenuButton`'s default icon is arrow and that will be shown instead of
+`open-menu-symbolic`.
 
-To fix that, you can use *icon-name* and *icon-size* properties inside "GtkMenuButton":
+To fix that, you can use `icon-name` and `icon-size` properties inside
+`GtkMenuButton`:
 
 ```xml
 <object class="GtkMenuButton">
@@ -1058,11 +1018,12 @@ To fix that, you can use *icon-name* and *icon-size* properties inside "GtkMenuB
 </object>
 ```
 
-### EventControllerKey
+#### EventControllerKey
 
-*add_controller()* is a new function in *Gtk.Widget* and helps you to add controller to the widget.
+`add_controller()` is a new function in `Gtk.Widget` and helps you to add
+controller to the widget.
 
-For example, if your *prefs.ui* is like this:
+For example, if your `prefs.ui` is like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1086,7 +1047,7 @@ For example, if your *prefs.ui* is like this:
 </interface>
 ```
 
-You can add the *GtkEventControllerKey* to the prefs window like this:
+You can add the `GtkEventControllerKey` to the prefs window like this:
 
 ```js
 const {GObject, Gtk, Gdk} = imports.gi;
@@ -1132,7 +1093,9 @@ function buildPrefsWidget() {
 }
 ```
 
-*Gtk.EventControllerKey.new()* no longer accepts any parameters. For example, if you are creating *EventControllerKey* in your js file, you need to do this to have the same result:
+`Gtk.EventControllerKey.new()` no longer accepts any parameters. For example,
+if you are creating `EventControllerKey` in your js file, you need to do this
+to have the same result:
 
 ```js
 const {Gtk, Gdk} = imports.gi;
@@ -1158,13 +1121,13 @@ prefsWidget.connect('realize', () => {
 });
 ```
 
-*prefsWidget* is the main widget you are returning in *buildPrefsWidget()* function.
+`prefsWidget` is the main widget you are returning in `buildPrefsWidget()`
+function.
 
-### Gtk.accelerator_parse()
+#### `Gtk.accelerator_parse()`
 
-*Gtk.accelerator_parse()* function in GTK4 returns *three* elements instead of *two*.
-
-For example, if you are doing this:
+`Gtk.accelerator_parse()` function in GTK4 returns `three` elements instead of
+`two`. For example, if you are doing this:
 
 ```js
 let [key, mods] = Gtk.accelerator_parse('<Control>a');
@@ -1176,9 +1139,11 @@ The first element is boolean and means whether the parse result is ok:
 let [ok, key, mods] = Gtk.accelerator_parse('<Control>a');
 ```
 
-### GtkRadiobutton
+#### `Gtk.Radiobutton`
 
-`Gtk.RadioButton` no longer exist in GTK4. To have the same behavior you can use [`GtkToggleButton`](https://gjs-docs.gnome.org/gtk40/gtk.togglebutton) with `group` property.
+`Gtk.RadioButton` no longer exists in GTK4. To have the same behavior you can
+use [`GtkToggleButton`](https://gjs-docs.gnome.org/gtk40/gtk.togglebutton)
+with `group` property.
 
 For example:
 
@@ -1208,32 +1173,151 @@ For example:
 </object>
 ```
 
-*linked* style class makes two toggle buttons attached together.
+`linked` style class makes two toggle buttons attached together.
 
-### Convert and Validate Template Files
+## GNOME Shell
 
-First, Install *gtk4-builder-tool*:
+### Checking GNOME Shell Version
 
-```bash
-$ sudo dnf install gtk4-devel
+```js
+const Config = imports.misc.config;
+const [major] = Config.PACKAGE_VERSION.split('.');
+const shellVersion = Number.parseInt(major);
+
+if (shellVersion < 40)
+    log('Shell 3.38 or lower');
+else
+    log('Shell 40 or higher');
 ```
 
-To check whether the *.ui* template file is compatible with GTK4 you can do this:
+### Conditional Imports
 
-```bash
-$ gtk4-builder-tool validate path_to_ui_file
+Imports have been both added and removed in GNOME Shell 40. If you only want to
+import when the namespace exist, you can use a `try..catch` block:
+
+```js
+try {
+    const SearchController = imports.ui.searchController;
+} catch(err) {
+    log("SearchController doesn't exist");
+}
 ```
 
-You can also convert your file to GTK4:
+You can also check GNOME Shell version and then import the namespace:
 
-```bash
-$ gtk4-builder-tool simplify --3to4 path_to_ui_file 
+```js
+const Config = imports.misc.config;
+const [major] = Config.PACKAGE_VERSION.split('.');
+const shellVersion = Number.parseInt(major);
+
+const SearchController = (shellVersion >= 40) ? imports.ui.searchController : null;
+
+if (!SearchController) {
+    log("SearchController doesn't exist");
+}
 ```
 
-If you want to replace the file with simplified version:
+### Top Panel
 
-```bash
-$ gtk4-builder-tool simplify --3to4 --replace path_to_ui_file
-```
+GNOME 40 removed popup menu arrows from the top panel. While not recommended,
+if you want to add an arrow icon the code still exists in
+[`ui.popupMenu.arrowIcon()`].
 
-*While the builder tool simplify can help you to convert gtk3 to gtk4, it cannot convert everything. You need to change some parts manually.*
+[`ui.popupMenu.arrowIcon()`]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/40e22eb524556e63efa4285c1a9d8f872a507499/js/ui/popupMenu.js#L34
+
+### Overview
+
+Most changes in GNOME Shell 40 are related to the overview. If your extension
+is doing something with overview elements, you will need to adapt to these
+changes.
+
+#### Search Entry
+
+| Type                     | Where                                    |
+| ------------------------ | ---------------------------------------- |
+| Direct Access            | `ui.main.overview.searchEntry`           |
+| Created In               | `ui.overviewControls.ControlsManager`    |
+| Style Class              | `.search-entry`                          |
+| Controller               | `ui.searchController.SearchController`   |
+
+`ui.viewSelector` has been renamed to [`ui.searchController`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/searchController.js) in GNOME Shell 40. It controls the search entry behavior.
+
+#### Workspace Thumbnails
+
+Since workspace thumbnails won't be shown in single workspace
+`ui.workspaceThumbnail.ThumbnailsBox` has `should-show` property.
+
+You can change the workspace thumbnails size with `ui.workspaceThumbnail.MAX_THUMBNAIL_SCALE`.
+
+| Type                     | Where                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| Created In               | [`ui.overviewControls.ControlsManager`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/overviewControls.js#L344)                                                               |
+| Style Class              | `.workspace-thumbnails` as wrapper, `workspace-thumbnail-indicator` as selected workspace thumbnail |
+
+#### Workspace View
+
+Workspace View has two fit modes ([`ui.workspacesView.FitMode`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/workspacesView.js#L94)):
+
+- `Single` has been used for overview and shows side workspaces partially.
+- `Full` means all the workspaces in one line (like app grid).
+
+| Type                     | Where                                 |
+| ------------------------ | ------------------------------------- |
+| Created In               | [`ui.overviewControls.ControlsManager`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/ec071ae4c2c747cc432839805d0c3754f647d55a/js/ui/overviewControls.js#L356) |
+| Style Class              | `.workspaces-view`                    |
+
+#### Window Preview
+
+`ui.windowPreview` is the new namespace that is used for window previews in
+workspaces view.
+
+Window previews no longer have the `.window-clone-border` style class name for
+borders but you can still use the `.window-caption` and `.window-close` style
+class names.
+
+| Type                     | Where                                                     |
+| ------------------------ | --------------------------------------------------------- |
+| Created In               | [`ui.workspace.Workspace`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/workspace.js#L1319)                                  |
+| Style Class              | `.window-caption` for captions, `.window-close` for close |
+
+#### Window Preview Icon
+
+The new window preview icon is part of `ui.windowPreview.WindowPreview` and
+will be added to the window preview when each `ui.windowPreview.WindowPreview`
+instance is going to be created.
+
+| Type                     | Where                            |
+| ------------------------ | -------------------------------- |
+| Created In               | [`ui.windowPreview.WindowPreview`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/750ade34dae296511c246dc6bb07442120141841/js/ui/windowPreview.js#L125) |
+
+#### Dash
+
+| Type                     | Where                                                              |
+| ------------------------ | ------------------------------------------------------------------ |
+| Direct Access            | `ui.main.overview.dash`                                            |
+| Created In               | [`ui.overviewControls.ControlsManager`](https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/4a7c5890a8b65068a0620ad6c173274013683348/js/ui/overviewControls.js#L317)                              |
+| Origin                   | `ui.dash.Dash`                                                     |
+| Style Class              | `#dash` for the wrapper, `.dash-background` for the background     |
+| Controller               | `ui.dash`                                                          |
+
+`#dash` style reference no longer points to the wrapper. It is the entire
+bottom area of the screen and it is transparent. If you want to style the dash
+background you should use `.dash-background` instead.
+
+#### Applications Grid
+
+App grid is under workspaces view and above the dash. Workspaces view goes to
+the full fit mode when you enter into the app grid
+(`ui.overviewControls.ControlsState.APP_GRID`).
+
+| Type                     | Where                                        |
+| ------------------------ | -------------------------------------------- |
+| Created In               | `ui.overviewControls.ControlsManager`        |
+| Style Class              | `.icon-grid`, `.apps-scroll-view` as wrapper |
+
+## GJS
+
+::: tip
+There were no relevant changes to GJS in GNOME 40.
+:::
+

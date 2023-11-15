@@ -6,4 +6,7 @@ export default {
   layouts: {
     Guide: path.resolve(__dirname, 'layouts/Guide.vue'),
   },
+  plugins: [
+    ['@vuepress/active-header-links', false],
+  ],
 };

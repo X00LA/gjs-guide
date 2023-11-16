@@ -49,9 +49,10 @@ the `constructor()` is also called.
 @[code js:no-line-numbers](@src/extensions/review-guidelines/extensionInitLegacy.js)
 :::
 
-Extension **MAY** create static objects in the module scope and during
-initialization (e.g. enumerations or string lists). All GObject classes, such
-as `Gio.Settings` and `St.Widget` are disallowed.
+Extensions **MAY** create static data structures and instances of built-in
+JavaScript objects (such as `Regexp()` and `Map()`), but all dynamically stored
+memory must be cleared or freed in `disable()` (e.g. `Map.prototype.clear()`).
+All GObject classes, such as `Gio.Settings` and `St.Widget` are disallowed.
 
 ::: details Static Objects
 @[code js:no-line-numbers](@src/extensions/review-guidelines/extensionInitStatic.js)

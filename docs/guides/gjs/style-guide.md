@@ -101,7 +101,7 @@ js/misc/extensionSystem.js
 js/ui/panel.js
 ```
 
-Use `CamelCase` when importing modules and classes
+Use `PascalCase` when importing modules and classes
 
 ```js:no-line-numbers
 import * as Util from 'resource:///gjs/guide/Example/js/util.js';

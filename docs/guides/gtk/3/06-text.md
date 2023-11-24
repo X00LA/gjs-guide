@@ -6,7 +6,7 @@ title: Displaying Text
 
 ## `Gtk.Label`
 
-In GTK the simplest way to display text is using `Gtk.Label`. A `Gtk.Label` can contain simple, standard text or a variety of text styles using Markdown.
+In GTK, the simplest way to display text is using `Gtk.Label`. A `Gtk.Label` can contain simple, standard text or a variety of text styles exclusively through [Pango Markup](https://docs.gtk.org/Pango/pango_markup.html).
 
 [Learn More](https://gjs-docs.gnome.org/gtk30-label/)
 

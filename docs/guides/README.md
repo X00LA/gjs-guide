@@ -60,6 +60,10 @@ The foundation of the GObject system
 
 A generic value container, rarely exposed in JavaScript
 
+### [Advanced](gobject/advanced.md)
+
+Advanced usage of GObject, properties and signals.
+
 ## Gio
 
 > Looking for help with files or application settings?

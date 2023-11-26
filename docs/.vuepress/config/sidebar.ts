@@ -39,6 +39,7 @@ const gobject = {
         '/guides/gobject/subclassing.md',
         '/guides/gobject/gtype.md',
         '/guides/gobject/gvalue.md',
+        '/guides/gobject/advanced.md',
     ],
 };
 

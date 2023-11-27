@@ -204,8 +204,8 @@ This field sets the version visible to users. If not given the `version` field
 will be displayed instead.
 
 The value **MUST** be a string that only contains letters, numbers, space and
-period with a length between 1 and 16 characters. It **MUST NOT** contain only
-only periods and spaces.
+period with a length between 1 and 16 characters. It **MUST** contain at least
+one letter or number.
 
 A valid `version-name` will match the regex `/^(?!^[. ]+$)[a-zA-Z0-9 .]{1,16}$/`.
 

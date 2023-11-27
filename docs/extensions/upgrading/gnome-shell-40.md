@@ -53,7 +53,7 @@ In GNOME 40 `prefs.js` must use GTK4.
 :::
 
 GNOME Shell 40 now uses GTK4 for extension preferences. This means you need to
-upgrade your prefs.js UI to GTK4.
+upgrade your `prefs.js` UI to GTK4.
 
 It is highly recommended to create your GTK UI with template files (`.ui`). This
 structure decouples back-end and front-end code and makes your work easier to

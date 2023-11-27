@@ -54,7 +54,7 @@ quit fails).
 
 ### QuickToggle and QuickMenuToggle
 
-Use of `label` for `QuickToggle` and `QuickMenuToggle` is deprecated in favour
+Use of `label` for `QuickToggle` and `QuickMenuToggle` is deprecated in favor
 of `title` and will print a warning when accessed. Additionally, it can not be
 used as a construct property:
 

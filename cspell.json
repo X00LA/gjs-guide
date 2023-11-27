@@ -14,7 +14,7 @@
         "keyfiles",
         "mozjs",
         "paren",
-        "rentrancy",
+        "reentrancy",
         "sandboxing",
         "skillset",
         "subclassing",

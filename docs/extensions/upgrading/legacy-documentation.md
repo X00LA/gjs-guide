@@ -186,18 +186,18 @@ property will continue to work, except as a construct property.
 Here is an example of a simple on/off toggle, similar to what the Night Light
 uses in GNOME Shell:
 
-@[code{26-48} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+@[code{26-45} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
 
 You may also want your extension to show a panel indicator when the feature is
 enabled. The `QuickSettings.SystemIndicator` class is used to display an icon
 and also manages quick setting items:
 
-@[code{138-168} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+@[code{132-159} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
 
 Since the code for adding the indicator and toggle item is contained in the
 `FeatureIndicator` class, the code for the extension is quite simple:
 
-@[code{171-184} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+@[code{162-175} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
 
 #### Toggle Menu
 
@@ -210,7 +210,7 @@ For features with a few more settings or options, you may want to add a submenu
 to the toggle. The `QuickSettings.QuickMenuToggle` includes a built-in
 [Popup Menu](../topics/popup-menu.md), that supports the standard menu functions:
 
-@[code{50-80} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+@[code{47-77} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
 
 #### Slider
 
@@ -218,7 +218,7 @@ The quick settings API also comes with a new class for sliders, for settings
 like brightness or volume. The `QuickSettings.QuickSlider` class is fairly
 straight forward to use:
 
-@[code{82-119} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+@[code{79-113} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
 
 When adding the slider to the menu, you will usually want it to span two
 columns, like the default volume slider:
@@ -236,7 +236,7 @@ as the *Lock Screen* or *Settings* button. Note that this is a very prominent
 location in the UI with limited space, so you should consider carefully before
 adding more buttons here.
 
-@[code{121-136} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+@[code{115-130} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
 
 #### Menu Placement
 

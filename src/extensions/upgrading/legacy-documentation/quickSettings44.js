@@ -37,10 +37,7 @@ class ExampleToggle extends QuickSettings.QuickToggle {
         this.label = 'Example Name';
 
         // Binding the toggle to a GSettings key
-        this._settings = new Gio.Settings({
-            schema_id: 'org.gnome.shell.extensions.quick-settings',
-        });
-
+        this._settings = ExtensionUtils.getSettings();
         this._settings.bind('feature-enabled',
             this, 'checked',
             Gio.SettingsBindFlags.DEFAULT);
@@ -90,10 +87,7 @@ class ExampleSlider extends QuickSettings.QuickSlider {
             this._onSliderChanged.bind(this));
 
         // Binding the slider to a GSettings key
-        this._settings = new Gio.Settings({
-            schema_id: 'org.gnome.shell.extensions.quick-settings',
-        });
-
+        this._settings = ExtensionUtils.getSettings();
         this._settings.connect('changed::feature-range',
             this._onSettingsChanged.bind(this));
 
@@ -145,10 +139,7 @@ class ExampleIndicator extends QuickSettings.SystemIndicator {
         this._indicator.icon_name = 'selection-mode-symbolic';
 
         // Showing the indicator when the feature is enabled
-        this._settings = new Gio.Settings({
-            schema_id: 'org.gnome.shell.extensions.quick-settings',
-        });
-
+        this._settings = ExtensionUtils.getSettings();
         this._settings.bind('feature-enabled',
             this._indicator, 'visible',
             Gio.SettingsBindFlags.DEFAULT);

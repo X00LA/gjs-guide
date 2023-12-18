@@ -4,9 +4,9 @@
     },
     "license": "MIT",
     "scripts": {
-        "dev": "yarn build:search && vuepress dev docs",
+        "dev": "export NODE_OPTIONS=--openssl-legacy-provider && yarn build:search && vuepress dev docs",
         "build:search": "tsc -p docs/.vuepress/plugins/flexsearch",
-        "build": "yarn build:search && vuepress build docs"
+        "build": "export NODE_OPTIONS=--openssl-legacy-provider && yarn build:search && vuepress build docs"
     },
     "dependencies": {
         "flexsearch": "^0.6.32"

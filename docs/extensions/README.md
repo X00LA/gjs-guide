@@ -13,7 +13,7 @@ page.
 
 For a general programming tasks with GJS, there are guides for topics like
 [Asynchronous Programming](../guides/gjs/asynchronous-programming.md) and
-[Working with Files](../guides/gio/file-opertations.md), as well as gentle
+[Working with Files](../guides/gio/file-operations.md), as well as gentle
 introductions to core concepts like [GObject](../guides/gobject/basics.md).
 
 #### Getting Help

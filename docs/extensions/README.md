@@ -59,6 +59,10 @@ How to debug an extension
 
 Making the extension work on multiple versions of GNOME
 
+### [TypeScript and LSP](development/typescript.md)
+
+Creating a TypeScript project to have auto-complete support in your editor.
+
 ## Overview
 
 > General reference for extension concepts, files and architecture

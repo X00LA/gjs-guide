@@ -138,6 +138,7 @@ const development = {
         '/extensions/development/accessibility.md',
         '/extensions/development/debugging.md',
         '/extensions/development/targeting-older-gnome.md',
+        '/extensions/development/typescript.md',
     ],
 }
 

@@ -9,7 +9,7 @@ node_modules: package.json
 	npm install
 
 dist/extension.js dist/prefs.js: node_modules
-	tsc --build tsconfig.json
+	tsc
 
 schemas/gschemas.compiled: schemas/org.gnome.shell.extensions.$(NAME).gschema.xml
 	glib-compile-schemas schemas

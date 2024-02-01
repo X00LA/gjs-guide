@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "description": "A TypeScript GNOME Extension",
   "type": "module",
+  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/example/my-extension.git"

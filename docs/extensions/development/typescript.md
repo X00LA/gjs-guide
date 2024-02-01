@@ -70,7 +70,7 @@ npm install @girs/gjs @girs/gnome-shell
 
 @[code json](@src/extensions/development/typescript/tsconfig.json)
 
-The TypeScript compiler configuration. Modify it may break the build process.
+The TypeScript compiler configuration. Modifying it may break the build process.
 
 ### `ambient.d.ts`
 

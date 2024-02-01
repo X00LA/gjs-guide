@@ -3,7 +3,6 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "outDir": "./dist",
-    "pretty": true,
     "sourceMap": false,
     "strict": true,
     "target": "ES2022",

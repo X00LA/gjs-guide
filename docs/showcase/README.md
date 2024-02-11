@@ -6,6 +6,17 @@ title: GJS Showcase
 
 > Many amazing apps have been built in GJS. Check them out below!
 
+## Workbench
+
+![Workbench](/showcase/workbench.png)
+
+Workbench is an interactive tool for quickly learning the GNOME platform, with
+over a hundred demos in JavaScript alongside implementations in Python, Rust
+and Vala. It has an active community of developers, designers and users of
+all experience levels contributing daily.
+
+[Go To Project](https://apps.gnome.org/Workbench/)
+
 ## GNOME Weather
 
 ![GNOME Weather](/showcase/gnome-weather.png)

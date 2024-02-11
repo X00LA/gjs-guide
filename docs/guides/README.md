@@ -4,6 +4,11 @@ title: Guides
 
 # Developer Guides
 
+::: tip
+[Workbench](https://apps.gnome.org/Workbench/) is an interactive tool
+with over a hundred JavaScript demos of the GNOME platform.
+:::
+
 ## GJS
 
 > Welcome to GJS!

@@ -122,10 +122,10 @@ See the examples for [`Extension`](#example-1) and
 :::
 
 Using `Extension` static methods:
-@[code js](@src/extensions/topics/extension/extensionBaseExtension.js)
+<<< @/../src/extensions/topics/extension/extensionBaseExtension.js{js}
 
 Using `ExtensionPreferences` static methods:
-@[code js](@src/extensions/topics/extension/extensionBasePreferences.js)
+<<< @/../src/extensions/topics/extension/extensionBasePreferences.js{js}
 
 ### `Extension`
 
@@ -148,7 +148,7 @@ See the properties inherited from [`ExtensionBase`](#properties-2).
 
 #### Example
 
-@[code js](@src/extensions/development/creating/extension.js)
+<<< @/../src/extensions/development/creating/extension.js{js}
 
 ### `ExtensionPreferences`
 
@@ -186,7 +186,7 @@ See the properties inherited from [`ExtensionBase`](#properties-2).
 
 #### Example
 
-@[code js](@src/extensions/development/preferences/prefs.js)
+<<< @/../src/extensions/development/preferences/prefs.js{js}
 
 ### `InjectionManager`
 
@@ -229,7 +229,8 @@ method as its only argument, and should return a new method to replace it with.
 
 #### Example
 
-@[code{3-40} js](@src/extensions/topics/extension/injectionManager.js)
+<<< @/../src/extensions/topics/extension/injectionManager.js#snippet{3-40 js}
+
 
 [`CreateOverrideFunc`]: #createoverridefunc
 [`ExtensionMetadata`]: #extensionmetadata

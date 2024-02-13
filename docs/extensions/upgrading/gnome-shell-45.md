@@ -127,12 +127,12 @@ Additionally, the `extension` module is offering translation functions (`gettext
 
 For example, here we use `getSettings()` and `gettext()`:
 
-@[code js](@src/extensions/upgrading/gnome-shell-45/extension.js)
+<<< @/../src/extensions/upgrading/gnome-shell-45/extension.js{js}
 
 If subclassing [`Extension`] and [`ExtensionPreferences`], you can lookup the
 extension object from any module by using the static methods:
 
-@[code js](@src/extensions/topics/extension/extensionBaseExtension.js)
+<<< @/../src/extensions/topics/extension/extensionBaseExtension.js{js}
 
 The properties and methods you can use:
 
@@ -154,7 +154,7 @@ The properties and methods you can use:
 `extension.js` **MUST** export a default class containing `enable()` and
 `disable()` methods:
 
-@[code js](@src/extensions/upgrading/gnome-shell-45/simpleExtension.js)
+<<< @/../src/extensions/upgrading/gnome-shell-45/simpleExtension.js{js}
 
 ## Preferences
 
@@ -168,7 +168,7 @@ as well.
 Just like the `extension` module, the `prefs` module is also offering
 translation functions.
 
-@[code js](@src/extensions/upgrading/gnome-shell-45/prefs.js)
+<<< @/../src/extensions/upgrading/gnome-shell-45/prefs.js{js}
 
 ## GNOME Shell
 

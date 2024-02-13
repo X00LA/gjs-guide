@@ -90,7 +90,7 @@ The dialog handles key events, invoking the callback for buttons added with
 
 #### Example
 
-@[code js](@src/extensions/topics/dialogs/dialogDialog.js)
+<<< @/../src/extensions/topics/dialogs/dialogDialog.js{js}
 
 ### `Dialog.MessageDialogContent`
 
@@ -115,7 +115,7 @@ like `Gtk.MessageDialog`.
 
 #### Example
 
-@[code js](@src/extensions/topics/dialogs/dialogMessageDialogContent.js)
+<<< @/../src/extensions/topics/dialogs/dialogMessageDialogContent.js{js}
 
 ### `Dialog.ListSection`
 
@@ -141,7 +141,7 @@ used with [`Dialog.ListSectionItem`](#dialog-listsectionitem).
 
 #### Example
 
-@[code js](@src/extensions/topics/dialogs/dialogListSection.js)
+<<< @/../src/extensions/topics/dialogs/dialogListSection.js{js}
 
 ### `Dialog.ListSectionItem`
 
@@ -258,4 +258,4 @@ automatically.
 
 #### Example
 
-@[code js](@src/extensions/topics/dialogs/modalDialogModalDialog.js)
+<<< @/../src/extensions/topics/dialogs/modalDialogModalDialog.js{js}

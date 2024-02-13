@@ -75,7 +75,7 @@ number of methods, properties and signals common to all items.
     
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupBaseMenuItem.js)
+<<< @/../src/extensions/topics/popup-menu/popupBaseMenuItem.js{js}
 
 ### `PopupMenuItem`
 
@@ -98,7 +98,7 @@ A simple menu item with a text label.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupMenuItem.js)
+<<< @/../src/extensions/topics/popup-menu/popupMenuItem.js{js}
 
 ### `PopupImageMenuItem`
 
@@ -130,7 +130,7 @@ label.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupImageMenuItem.js)
+<<< @/../src/extensions/topics/popup-menu/popupImageMenuItem.js{js}
 
 ### `PopupSeparatorMenuItem`
 
@@ -152,7 +152,7 @@ This menu item is used to separate other items, with an optional label.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupSeparatorMenuItem.js)
+<<< @/../src/extensions/topics/popup-menu/popupSeparatorMenuItem.js{js}
 
 ### `PopupSwitchMenuItem`
 
@@ -191,7 +191,7 @@ This menu item is like `PopupMenuItem`, with a switch placed after the label.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupSwitchMenuItem.js)
+<<< @/../src/extensions/topics/popup-menu/popupSwitchMenuItem.js{js}
 
 ### `PopupSubMenuMenuItem`
 
@@ -222,7 +222,7 @@ and expander to reveal the items it contains.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupSubMenuMenuItem.js)
+<<< @/../src/extensions/topics/popup-menu/popupSubMenuMenuItem.js{js}
 
 ## Menus
 
@@ -311,7 +311,7 @@ number of methods, properties and signals common to all menus.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupMenuBase.js)
+<<< @/../src/extensions/topics/popup-menu/popupMenuBase.js{js}
 
 ### `PopupMenu`
 
@@ -339,7 +339,7 @@ A basic popup menu.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupMenu.js)
+<<< @/../src/extensions/topics/popup-menu/popupMenu.js{js}
 
 ### `PopupMenuSection`
 
@@ -350,7 +350,7 @@ usually used to organize items into groups, then added to a parent menu.
 
 #### Example
 
-@[code js](@src/extensions/topics/popup-menu/popupMenuSection.js)
+<<< @/../src/extensions/topics/popup-menu/popupMenuSection.js{js}
 
 ### `PopupSubMenu`
 

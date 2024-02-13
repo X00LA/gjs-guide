@@ -1,0 +1,13 @@
+diff --git a/dist/index.js b/dist/index.js
+index 7a48ce23c9bdf6c4d0f801931833bbdb8262a446..607c71a5b9246f49c0f8d26baba6fd1718bf926a 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -310,7 +310,7 @@ export function OramaPlugin() {
+                             if (id !== resolvedVirtualModuleId) return [
+                                 2
+                             ];
+-                            root = resolveConfig.vitepress.root;
++                            root = resolveConfig.vitepress.srcDir;
+                             pages = resolveConfig.vitepress.pages.map(function(page) {
+                                 return "".concat(root, "/").concat(page);
+                             });

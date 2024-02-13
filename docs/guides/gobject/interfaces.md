@@ -39,7 +39,9 @@ name.
 Below is an example implementation of the [`Gio.ListModel`] interface which
 only requires implementing three methods:
 
-@[code{6-64} js](@src/guides/gobject/interfaces/implementation.js)
+<<< @/../src/guides/gobject/interfaces/arrayStore.js{6-64 js}
+
+[glistmodel]: https://gjs-docs.gnome.org/gio20/gio.listmodel
 
 ### Properties
 
@@ -52,7 +54,8 @@ which only requires implementing one property. The `orientation` property is a
 read-write property, so we implement both `get` and `set` functions and register
 it in the properties dictionary.
 
-@[code{67-88} js](@src/guides/gobject/interfaces/implementation.js)
+<<< @/../src/guides/gobject/interfaces/implementation.js#snippet{67-88 js}
+
 
 [`GtkOrientable`]: https://gjs-docs.gnome.org/gtk40/gtk.orientable
 
@@ -62,7 +65,8 @@ It is also possible for a class to implement multiple interfaces. The example
 below is an incomplete example of a container widget implementing both
 `Gtk.Orientable` and `Gio.ListModel`:
 
-@[code{91-130} js](@src/guides/gobject/interfaces/implementation.js)
+<<< @/../src/guides/gobject/interfaces/implementation.js#snippet{91-130 js}
+
 
 ## Defining Interfaces
 
@@ -112,19 +116,22 @@ interface definitions will provide emitter methods, such as with
 Below is a simple example of defining an interface that only requires
 `GObject.Object`:
 
-@[code{5-44} js](@src/guides/gobject/interfaces/definition.js)
+<<< @/../src/guides/gobject/interfaces/definition.js#snippet{5-44 js}
+
 
 Note that unlike with interfaces defined by C libraries, we override methods
 like `requiredMethod()` directly, not `vfunc_requiredMethod()`. Below is a
 minimal implementation of `SimpleInterface`:
 
-@[code{47-61} js](@src/guides/gobject/interfaces/definition.js)
+<<< @/../src/guides/gobject/interfaces/definition.js#snippet{47-61 js}
+
 
 Instances of the implementation can then be constructed like any class. The
 `instanceof` operator can be used to confirm the base class (i.e. `GObject`) and
 any interfaces it implements:
 
-@[code{110-119} js:no-line-numbers](@src/guides/gobject/interfaces/definition.js)
+<<< @/../src/guides/gobject/interfaces/definition.js#snippet{110-119 js:no-line-numbers}
+
 
 ### A Complex Interface
 
@@ -132,7 +139,8 @@ More complex interfaces can also be defined that depend on other interfaces,
 including those defined in GJS. `ComplexInterface` depends on `Gio.ListModel`
 and `SimpleInterface`, while adding a property and a method.
 
-@[code{64-80} js](@src/guides/gobject/interfaces/definition.js)
+<<< @/../src/guides/gobject/interfaces/definition.js#snippet{64-80 js}
+
 
 An implementation of this interface must then meet the requirements of
 `Gio.ListModel` and `SimpleInterface`, which both require `GObject.Object`. The
@@ -142,12 +150,14 @@ following implementation of `ComplexInterface` will meet the requirements of:
 * `SimpleInterface` by implementing its methods and properties
 * `ComplexInterface` by implementing its methods and properties
 
-@[code{83-107} js](@src/guides/gobject/interfaces/definition.js)
+<<< @/../src/guides/gobject/interfaces/definition.js#snippet{83-107 js}
+
 
 By using `instanceof`, we can confirm both the inheritance and interface support
 of the implementation:
 
-@[code{122-131} js:no-line-numbers](@src/guides/gobject/interfaces/definition.js)
+<<< @/../src/guides/gobject/interfaces/definition.js#snippet{122-131 js:no-line-numbers}
+
 
 
 [`GObject.Object`]: https://gjs-docs.gnome.org/gobject20/gobject.object

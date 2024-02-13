@@ -18,7 +18,8 @@ In order to use `St` widgets import the [`St`][st] library.
 
 [st]: https://gjs-docs.gnome.org/st13/st.widget
 
-@[code{1-1} js](@src/extensions/topics/st-widgets/extension.js)
+<<< @/../src/extensions/topics/st-widgets/extension.js#snippet{1-1 js}
+
 
 ## Example Usage
 
@@ -31,4 +32,4 @@ added to a `PopupMenu`.
 
 #### Example 
 
-@[code js](@src/extensions/topics/st-widgets/extension.js)
+<<< @/../src/extensions/topics/st-widgets/extension.js{js}

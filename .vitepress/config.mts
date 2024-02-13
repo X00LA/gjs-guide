@@ -1,0 +1,38 @@
+import { defineConfig } from 'vitepress';
+import { OramaPlugin } from '@orama/plugin-vitepress';
+
+import { GitLabSVG } from './assets/gitlab-icon.mts';
+import sidebar from './sidebar.mts';
+import navbar from './navbar.mts';
+
+// https://vitepress.dev/reference/site-config
+export default defineConfig({
+  title: 'GNOME JavaScript',
+  description: 'A Guide To GNOME JavaScript!',
+  srcDir: 'docs',
+  vite: {
+    plugins: [
+      // @ts-expect-error
+      OramaPlugin(),
+    ],
+  },
+  themeConfig: {
+    siteTitle: false,
+    logo: '/logo.svg',
+    // https://vitepress.dev/reference/default-theme-config
+    nav: navbar,
+    footer: {
+      message: 'MIT Licensed | GJS, A GNOME Project',
+      copyright: 'Copyright © 2024 gjs.guide contributors',
+    },
+    sidebar,
+    socialLinks: [
+      {
+        icon: {
+          svg: GitLabSVG,
+        },
+        link: 'https://gitlab.gnome.org/ewlsh/gjs-guide',
+      },
+    ],
+  },
+});

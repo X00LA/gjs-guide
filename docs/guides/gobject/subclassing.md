@@ -25,7 +25,7 @@ Below is an example of a GObject class declaration with a
 [`GTypeName`](#gtype-name), [`Properties`](#properties) and [`Signals`](#signals)
 defined.
 
-@[code js](@src/guides/gobject/subclassing/object.js)
+<<< @/../src/guides/gobject/subclassing/object.js{js}
 
 ## GTypeName
 
@@ -42,7 +42,8 @@ definition.
 To specify a custom `GType` name, you can pass it as the value for the
 `GTypeName` property to `GObject.registerClass()`:
 
-@[code{4-17} js](@src/guides/gobject/subclassing/gtype.js)
+<<< @/../src/guides/gobject/subclassing/gtype.js#snippet{4-17 js}
+
 
 ## Properties
 
@@ -58,12 +59,14 @@ in the `Properties` dictionary of the class definition. Each entry contains a
 [`GObject.ParamSpec`] defining the attributes and behavior of the property,
 while the `get` and `set` accessors control the value.
 
-@[code{5-33} js{2-10}](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js{2-10 js}
+<!-- snippet: 5-33 -->
 
 The class defined above can then be constructed with a dictionary of the
 declared properties:
 
-@[code{36-42} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{36-42 js:no-line-numbers}
+
 
 [`GObject.ParamSpec`]: https://gjs-docs.gnome.org/gobject20/gobject.paramspec
 
@@ -73,7 +76,8 @@ declared properties:
 value for a `Boolean` should be `true` or `false`, but a `String` property may
 have a `null` default.
 
-@[code{45-57} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{45-57 js:no-line-numbers}
+
 
 #### Numeric Types
 
@@ -86,7 +90,8 @@ Properties with numeric types have additional parameters for the value range.
 The most commonly used in GJS classes are `GObject.ParamSpec.double()`,
 `GObject.ParamSpec.int()` and `GObject.ParamSpec.uint()`.
 
-@[code{59-65} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{59-65 js:no-line-numbers}
+
 
 The GType `GObject.TYPE_DOUBLE` is equivalent to the JavaScript [`Number`] type,
 and can be fully represented by `GObject.ParamSpec.double()`. The 64-bit types
@@ -94,7 +99,8 @@ such as `GObject.TYPE_INT64` are not mapped to [`BigInt`], which limits
 `GObject.ParamSpec.int64()` to the range of [`Number.MIN_SAFE_INTEGER`] and
 [`Number.MAX_SAFE_INTEGER`].
 
-@[code{67-73} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{67-73 js:no-line-numbers}
+
 
 [`BigInt`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [`Number`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
@@ -111,18 +117,21 @@ There are several `GObject.ParamSpec` types for complex values, the most
 common being for GObject and GBoxed. Both of these require a `GType`, although
 `GObject.ParamSpec.object()` can be passed an super-class of the expected type.
 
-@[code{75-87} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{75-87 js:no-line-numbers}
+
 
 The `GObject.ParamSpec` for a [`GLib.Variant`] expects a [`GLib.VariantType`]
 describing the type of value it will hold.
 
-@[code{89-95} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{89-95 js:no-line-numbers}
+
 
 There is also support for JavaScript types that derive from the native
 [`Object`] type. This includes `Object`, `Array` and more complex types like
 `Date()`.
 
-@[code{97-101} js:no-line-numbers](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js#snippet{97-101 js:no-line-numbers}
+
 
 [`GLib.Variant`]: https://gjs-docs.gnome.org/glib20/glib.variant
 [`GLib.VariantType`]: https://gjs-docs.gnome.org/glib20/glib.varianttype
@@ -162,7 +171,8 @@ As introduced in the [GObject Basics](basics.md) guide, all GObjects have a
 subclasses in GJS must explicitly emit this signal for properties by calling
 [`GObject.Object.notify()`].
 
-@[code{5-33} js{27}](@src/guides/gobject/subclassing/properties.js)
+<<< @/../src/guides/gobject/subclassing/properties.js{27 js}
+<!-- snippet: 5-33 -->
 
 [`GObject.Object.notify()`]: https://gjs-docs.gnome.org/gobject20/gobject.object#method-notify
 [`notify`]: https://gjs-docs.gnome.org/gobject20/gobject.object#signal-notify
@@ -180,12 +190,14 @@ When defining signals of a GObject subclass, the signals must be declared in
 the `Signals` dictionary of the class definition. The simplest signals with the
 default behavior only require a name.
 
-@[code{4-9} js{2-4}](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js{2-4 js}
+<!-- snippet: 4-9 -->
 
 Callbacks are connected as handlers for the signal, like with any other GObject
 class:
 
-@[code{12-22} js:no-line-numbers](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js#snippet{12-22 js:no-line-numbers}
+
 
 A default signal handler can be defined in the class, and the following
 attributes can also be changed in the signal declaration.
@@ -207,14 +219,16 @@ Classes can set a default handler for a signal and subclasses can override them.
 A default handler is set by defining a class method prefixed with `on_`, such
 as `on_example_handler()` for the signal `example-handler`.
 
-@[code{28-38} js{4,8-10}](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js{4,8-10 js}
+<!-- snippet: 28-38 -->
 
 The default handler for a signal is always invoked, regardless of whether a
 user handler (i.e. callback) is connected to the signal. The order the default
 handler is invoked is controlled by whether it has the flag `RUN_FIRST`,
 `RUN_LAST` or `RUN_CLEANUP`.
 
-@[code{41-50} js:no-line-numbers](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js#snippet{41-50 js:no-line-numbers}
+
 
 [Signals Documentation]: https://docs.gtk.org/gobject/concepts.html#signal-emission
 
@@ -239,7 +253,8 @@ used are below:
 The [`GObject.SignalFlags`] enumeration describes all the possible flags for
 signals.
 
-@[code{56-66} js{3-5,8-10}](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js{3-5,8-10 js}
+<!-- snippet: 56-66 -->
 
 The signal above can be connected to with an optional "detail" appended to the
 signal name. In that case, the handler will only be run if the emission detail
@@ -249,7 +264,8 @@ Since the `RUN_LAST` flag is used, the default handler will run after a user
 handler connected with `GObject.Object.connect()`, but before a user handler
 connected with `GObject.Object.connect_after()`.
 
-@[code{69-93} js:no-line-numbers](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js#snippet{69-93 js:no-line-numbers}
+
 
 [`GObject.SignalFlags`]: https://gjs-docs.gnome.org/gobject20/gobject.signalflags
 
@@ -259,11 +275,13 @@ The first argument for a signal callback is always the emitting object, but
 additional parameters can also be defined for signals using the `param_types`
 key:
 
-@[code{99-106} js{3-5}](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js{3-5 js}
+<!-- snippet: 99-106 -->
 
 Callbacks then receive the additional parameter value as function arguments:
 
-@[code{109-116} js:no-line-numbers](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js#snippet{109-116 js:no-line-numbers}
+
 
 ### Signal Return Values
 
@@ -271,12 +289,14 @@ Signals may be configured to require a return value from handlers, allowing a
 callback to communicate to the emitting object. In most cases this is a
 `boolean` value, but other types are possible.
 
-@[code{122-129} js{3-5}](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js{3-5 js}
+<!-- snippet: 122-129 -->
 
 Callbacks for the signal should return an appropriate value, which the emitting
 object can act on:
 
-@[code{132-142} js:no-line-numbers](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js#snippet{132-142 js:no-line-numbers}
+
 
 
 ### Signal Accumulator
@@ -302,13 +322,15 @@ built-in accumulators:
 Below is an example of declaring a signal with the `TRUE_HANDLED` accumulator
 that stops signal emission after the second user callback returns `true`.
 
-@[code{148-161} js{3-7}](@src/guides/gobject/subclassing/signals.js)
+<<< @/../src/guides/gobject/subclassing/signals.js{3-7 js}
+<!-- snippet: 148-161 -->
 
 It can be seen that when emitting the signal, the first connected handler that
 returns `true` prevents later user handlers and the default handler from
 running:
 
-@[code{164-185} js:no-line-numbers](@src/guides/gobject/subclassing/signals.js))
+<<< @/../src/guides/gobject/subclassing/signals.js)#snippet{164-185 js:no-line-numbers}
+
 
 [`reduce()`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
 

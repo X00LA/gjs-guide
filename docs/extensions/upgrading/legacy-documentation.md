@@ -27,7 +27,7 @@ The basic rules of exporting with GJS's import system are that anything defined
 with `var` will be exported, while anything defined with `const` or `let` will
 NOT be exported.
 
-@[code{1-} js](@src/extensions/upgrading/legacy-documentation/importsModulesExporting.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/importsModulesExporting.js{1- js}
 
 #### Importing Modules
 
@@ -36,7 +36,7 @@ available as `Me.imports.exampleLib`. If it was in a subdirectory, such as
 `example@gjs.guide/modules/exampleLib.js`, you would access it as
 `Me.imports.modules.exampleLib`.
 
-@[code js](@src/extensions/upgrading/legacy-documentation/importsModules.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/importsModules.js{js}
 
 Many of the elements in GNOME Shell like panel buttons, popup menus and
 notifications are built from reusable classes and functions, found in modules
@@ -70,7 +70,7 @@ supporting [GObject Introspection][gobject-introspection]. There are also a few
 built-in libraries such as [`Cairo`][cairo] and [`Gettext`][gettext] that are
 imported differently.
 
-@[code js](@src/extensions/upgrading/legacy-documentation/importsLibraries.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/importsLibraries.js{js}
 
 [gobject-introspection]: https://gi.readthedocs.io/en/latest/index.html
 [cairo]: https://gjs-docs.gnome.org/gjs/cairo.md
@@ -88,25 +88,25 @@ and earlier.
 Below is the signature of the meta object (i.e. `ExtensionMeta`) passed to the
 `init()` function of extensions:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/extensionMetaLegacy.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/extensionMetaLegacy.js{js}
 
 #### Class Pattern
 
 Below is the scaffolding for an extension class:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/extensionClassLegacy.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/extensionClassLegacy.js{js}
 
 #### Module Pattern
 
 Below is the scaffolding for an extension using top-level functions:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/extensionFunctionsLegacy.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/extensionFunctionsLegacy.js{js}
 
 #### Complete Example
 
 Below is a working example of an extension for GNOME Shell 44 or earlier:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/extensionExampleLegacy.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/extensionExampleLegacy.js{js}
 
 ## Preferences
 
@@ -119,19 +119,19 @@ were no breaking changes between those releases.
 
 Below is the scaffolding for extension preferences using Adwaita and GTK4:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/prefs42.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/prefs42.js{js}
 
 ### GNOME 40
 
 Below is the scaffolding for extension preferences using GTK4:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/prefs40.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/prefs40.js{js}
 
 ### GNOME 3.x
 
 Below is the scaffolding for extension preferences using GTK3:
 
-@[code js](@src/extensions/upgrading/legacy-documentation/prefs3.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/prefs3.js{js}
 
 ## Translations
 
@@ -147,7 +147,7 @@ This documentation covers translations for GNOME 41 to GNOME 44, since there
 were no breaking changes between those releases.
 :::
 
-@[code js{10-15,33-46,61-63}](@src/extensions/upgrading/legacy-documentation/translations41.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/translations41.js{10-15,33-46,61-63 js}
 
 ### GNOME 40
 
@@ -156,7 +156,7 @@ This documentation covers translations for GNOME 40 and earlier, but may not be
 accurate for all previous versions of GNOME Shell.
 :::
 
-@[code js{10-19,37-50,65-67}](@src/extensions/upgrading/legacy-documentation/translations40.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/translations40.js{10-19,37-50,65-67 js}
 
 ## Quick Settings
 
@@ -174,7 +174,8 @@ referenced in the [`js/ui/status/`] directory.
 
 These are the relevant imports and class instances for Quick Settings:
 
-@[code{3-9} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{3-9 js}
+
 
 #### Basic Toggle
 
@@ -186,18 +187,21 @@ property will continue to work, except as a construct property.
 Here is an example of a simple on/off toggle, similar to what the Night Light
 uses in GNOME Shell:
 
-@[code{26-45} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{26-45 js}
+
 
 You may also want your extension to show a panel indicator when the feature is
 enabled. The `QuickSettings.SystemIndicator` class is used to display an icon
 and also manages quick setting items:
 
-@[code{132-159} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{132-159 js}
+
 
 Since the code for adding the indicator and toggle item is contained in the
 `FeatureIndicator` class, the code for the extension is quite simple:
 
-@[code{162-175} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{162-175 js}
+
 
 #### Toggle Menu
 
@@ -210,7 +214,8 @@ For features with a few more settings or options, you may want to add a submenu
 to the toggle. The `QuickSettings.QuickMenuToggle` includes a built-in
 [Popup Menu](../topics/popup-menu.md), that supports the standard menu functions:
 
-@[code{47-77} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{47-77 js}
+
 
 #### Slider
 
@@ -218,7 +223,8 @@ The quick settings API also comes with a new class for sliders, for settings
 like brightness or volume. The `QuickSettings.QuickSlider` class is fairly
 straight forward to use:
 
-@[code{79-113} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{79-113 js}
+
 
 When adding the slider to the menu, you will usually want it to span two
 columns, like the default volume slider:
@@ -236,7 +242,8 @@ as the *Lock Screen* or *Settings* button. Note that this is a very prominent
 location in the UI with limited space, so you should consider carefully before
 adding more buttons here.
 
-@[code{115-130} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{115-130 js}
+
 
 #### Menu Placement
 
@@ -245,7 +252,8 @@ which looks different from the other tiles. If you want your toggle placed above
 the *Background Apps* menu (or any other widget), you can move it after adding
 it with the built-in function:
 
-@[code{14-23} js](@src/extensions/upgrading/legacy-documentation/quickSettings44.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{14-23 js}
+
 
 
 ## Search Provider
@@ -263,7 +271,8 @@ search providers, which may each return a set of search results.
 
 These are the relevant imports and class instances for Quick Settings:
 
-@[code{1-6} js](@src/extensions/upgrading/legacy-documentation/searchProvider43.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{1-6 js}
+
 
 #### `ResultMeta`
 
@@ -271,7 +280,8 @@ The `ResultMeta` object is a light-weight metadata object, used to represent a
 search result in the search view. Search providers must return objects of this
 type when `SearchProvider.prototype.getResultMetas()` is called.
 
-@[code{9-17} js](@src/extensions/upgrading/legacy-documentation/searchProvider43.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{9-17 js}
+
 
 The `id` is the result identifier, as returned by the provider.
 
@@ -319,13 +329,15 @@ used by GNOME Shell to populate the results displayed to the user.
 Search providers are constructed and then [registered](#registration) with GNOME
 Shell, before they start receiving search requests.
 
-@[code{20-228} js](@src/extensions/upgrading/legacy-documentation/searchProvider43.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{20-228 js}
+
 
 Search providers from GNOME Shell extensions must be registered before they
 become active. Registration should be performed in the `enable()` function and
 then later unregistered in `disable()`.
 
-@[code{231-248} js](@src/extensions/upgrading/legacy-documentation/searchProvider43.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{231-248 js}
+
 
 
 ## Session Modes
@@ -368,4 +380,4 @@ Extensions that continue running on the lock screen will usually want to disable
 UI elements when the session is locked, while continuing to operate in the
 background.
 
-@[code js](@src/extensions/upgrading/legacy-documentation/sessionModes42.js)
+<<< @/../src/extensions/upgrading/legacy-documentation/sessionModes42.js{js}

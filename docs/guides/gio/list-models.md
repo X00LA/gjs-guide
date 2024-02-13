@@ -54,7 +54,7 @@ support for the [JavaScript Iterator][js-iterators] protocol. The best way to
 demonstrate the list model API is to wrap one around an `Array` and expose the
 elements:
 
-@[code js](@src/guides/gio/list-models/listModel.js)
+<<< @/../src/guides/gio/list-models/listModel.js{js}
 
 [glistmodel]: https://gjs-docs.gnome.org/gio20/gio.listmodel
 [glistmodel-itemschanged]: https://gjs-docs.gnome.org/gio20/gio.listmodel#signal-items-changed
@@ -70,7 +70,7 @@ cases, with a fast-path for iterating the items sequentially. It's usually the
 best choice for generic usage, and implements the JavaScript Iterator protocol
 already.
 
-@[code js](@src/guides/gio/list-models/listStore.js)
+<<< @/../src/guides/gio/list-models/listStore.js{js}
 
 ### Consuming List Models
 
@@ -83,7 +83,7 @@ However, it's helpful to understand how these widgets will typically use list
 models,  when first using widgets that consume list models, to
 understand how these widgets will use the model internally.
 
-@[code js](@src/guides/gio/list-models/basicUsage.js)
+<<< @/../src/guides/gio/list-models/basicUsage.js{js}
 
 [gtk-listview]: https://gjs-docs.gnome.org/gtk40/gtk.listview
 [gtk-selectionmodel]: https://gjs-docs.gnome.org/gtk40/gtk.selectionmodel

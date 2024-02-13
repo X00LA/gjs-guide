@@ -38,7 +38,7 @@ In GNOME 45 and later, initialization happens when `extension.js` is imported
 and the `Extension` class is constructed (e.g. `constructor()` is called).
 
 ::: details GNOME Shell 45 and later
-@[code js:no-line-numbers](@src/extensions/review-guidelines/extensionInit.js)
+<<< @/../src/extensions/review-guidelines/extensionInit.js{js:no-line-numbers}
 :::
 
 In GNOME 44 and earlier, initialization happens when `extension.js` is imported
@@ -46,7 +46,7 @@ and the `init()` function is called. When using the `Extension` class pattern,
 the `constructor()` is also called.
 
 ::: details GNOME Shell 44 and earlier
-@[code js:no-line-numbers](@src/extensions/review-guidelines/extensionInitLegacy.js)
+<<< @/../src/extensions/review-guidelines/extensionInitLegacy.js{js:no-line-numbers}
 :::
 
 Extensions **MAY** create static data structures and instances of built-in
@@ -55,7 +55,7 @@ memory must be cleared or freed in `disable()` (e.g. `Map.prototype.clear()`).
 All GObject classes, such as `Gio.Settings` and `St.Widget` are disallowed.
 
 ::: details Static Objects
-@[code js:no-line-numbers](@src/extensions/review-guidelines/extensionInitStatic.js)
+<<< @/../src/extensions/review-guidelines/extensionInitStatic.js{js:no-line-numbers}
 :::
 
 ### Destroy all objects
@@ -64,11 +64,11 @@ Any objects or widgets created by an extension **MUST** be destroyed in
 `disable()`.
 
 ::: details GNOME 45 and later
-@[code js:no-line-numbers](@src/extensions/review-guidelines/destroyObjects.js)
+<<< @/../src/extensions/review-guidelines/destroyObjects.js{js:no-line-numbers}
 :::
 
 ::: details GNOME 44 and earlier
-@[code js:no-line-numbers](@src/extensions/review-guidelines/destroyObjectsLegacy.js)
+<<< @/../src/extensions/review-guidelines/destroyObjectsLegacy.js{js:no-line-numbers}
 :::
 
 ### Disconnect all signals
@@ -77,11 +77,11 @@ Any signal connections made by an extension **MUST** be disconnected in
 `disable()`:
 
 ::: details GNOME 45 and later
-@[code js:no-line-numbers](@src/extensions/review-guidelines/disconnectSignals.js)
+<<< @/../src/extensions/review-guidelines/disconnectSignals.js{js:no-line-numbers}
 :::
 
 ::: details GNOME 44 and earlier
-@[code js:no-line-numbers](@src/extensions/review-guidelines/disconnectSignalsLegacy.js)
+<<< @/../src/extensions/review-guidelines/disconnectSignalsLegacy.js{js:no-line-numbers}
 :::
 
 ### Remove main loop sources
@@ -92,11 +92,11 @@ Note that all sources **MUST** be removed in `disable()`, even if the
 callback function will eventually return `false` or `GLib.SOURCE_REMOVE`.
 
 ::: details GNOME 45 and later
-@[code js:no-line-numbers](@src/extensions/review-guidelines/removeSources.js)
+<<< @/../src/extensions/review-guidelines/removeSources.js{js:no-line-numbers}
 :::
 
 ::: details GNOME 44 and earlier
-@[code js:no-line-numbers](@src/extensions/review-guidelines/removeSourcesLegacy.js)
+<<< @/../src/extensions/review-guidelines/removeSourcesLegacy.js{js:no-line-numbers}
 :::
 
 ### Do not use deprecated modules
@@ -205,7 +205,7 @@ and accurately reflect the extension.
 
 Example:
 
-@[code json:no-line-numbers](@src/extensions/review-guidelines/metadata.json)
+<<< @/../src/extensions/review-guidelines/metadata.json{json:no-line-numbers}
 
 ### Session Modes
 

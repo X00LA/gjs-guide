@@ -88,7 +88,7 @@ details about using ES Modules in GJS.
 As of GJS 1.68 (GNOME 40), standard [ES Modules] are supported and the
 preferred import method.
 
-@[code js:no-line-numbers](@src/guides/gjs/intro/modules.js)
+<<< @/../src/guides/gjs/intro/modules.js{js:no-line-numbers}
 
 [ES Modules]: https://developer.mozilla.org/docs/Web/JavaScript/Guide/Modules
 
@@ -102,7 +102,7 @@ migrate when possible.
 Prior to the ECMAScript standard for modules, GJS used a custom `imports`
 object.
 
-@[code js:no-line-numbers](@src/guides/gjs/intro/legacyModules.js)
+<<< @/../src/guides/gjs/intro/legacyModules.js{js:no-line-numbers}
 
 [ES Modules]: https://developer.mozilla.org/docs/Web/JavaScript/Guide/Modules
 
@@ -115,7 +115,7 @@ additional syntax for GObject classes.
 
 GJS uses standard [ES Classes] for JavaScript classes.
 
-@[code js:no-line-numbers](@src/guides/gjs/intro/classes.js)
+<<< @/../src/guides/gjs/intro/classes.js{js:no-line-numbers}
 
 [ES Classes]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes
 
@@ -129,7 +129,7 @@ See the documentation on [GObject Basics](../gobject/basics.md) and
 The GNOME platform is built on the GObject type system, which brings
 object-oriented concepts to C. GJS uses special syntax to integrate with GObject.
 
-@[code js:no-line-numbers](@src/guides/gobject/subclassing/object.js)
+<<< @/../src/guides/gobject/subclassing/object.js{js:no-line-numbers}
 
 ### Legacy Classes
 
@@ -141,4 +141,4 @@ migrate when possible.
 Prior to the ECMAScript standard for classes, GJS used a custom syntax to
 integrate with GObject.
 
-@[code js:no-line-numbers](@src/guides/gjs/intro/legacyClasses.js)
+<<< @/../src/guides/gjs/intro/legacyClasses.js{js:no-line-numbers}

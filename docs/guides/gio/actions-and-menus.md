@@ -57,7 +57,7 @@ means to report the success of an activation.
 signal. If the signal has a handler connected, it will be passed the parameter,
 otherwise if the action is stateful it will attempt to change the value.
 
-@[code js](@src/guides/gio/actions-and-menus/gactionActivatable.js)
+<<< @/../src/guides/gio/actions-and-menus/gactionActivatable.js{js}
 
 ### Stateful Actions
 
@@ -78,7 +78,7 @@ to allow validating the new value. If the signal has a handler connected, it
 can decide whether to call `Gio.SimpleAction.set_state()`, otherwise it will
 be called unconditionally.
 
-@[code js](@src/guides/gio/actions-and-menus/gactionStateful.js)
+<<< @/../src/guides/gio/actions-and-menus/gactionStateful.js{js}
 
 [gaction-changestate]: https://gjs-docs.gnome.org/gio20/gio.action#method-change_state
 [gaction-getstatehint]: https://gjs-docs.gnome.org/gio20/gio.action#method-get_state_hint
@@ -100,14 +100,14 @@ properties with basic types are supported, including:
 The property value is not stored in the `Gio.Action`, but instead forwarded by
 property notifications as state changes:
 
-@[code js](@src/guides/gio/actions-and-menus/gactionProperty.js)
+<<< @/../src/guides/gio/actions-and-menus/gactionProperty.js{js}
 
 GSettings also has a convenient method for creating actions bound to a settings
 value. Boolean settings (i.e. `b`) will become an activatable action, which is
 toggled when activated, while all other types are stateful with the same type
 as the given key.
 
-@[code js](@src/guides/gio/actions-and-menus/gactionSettings.js)
+<<< @/../src/guides/gio/actions-and-menus/gactionSettings.js{js}
 
 [gobject-property]: ../gobject/basics.md#property
 [gpropertyaction]: https://gjs-docs.gnome.org/gio20/gio.propertyaction
@@ -126,14 +126,14 @@ only alpha-numeric characters, periods and hyphens, this is as simple as
 serialized GVariant such as `actionName('string-!@#$%^&*')` and `actionName(5)`.
 This will be very convenient when working with `Gio.MenuModel`.
 
-@[code js](@src/guides/gio/actions-and-menus/gactionGroup.js)
+<<< @/../src/guides/gio/actions-and-menus/gactionGroup.js{js}
 
 `Gio.Application`, including subclasses like `Gtk.Application` and
 `Adw.Application`, is the preferred group for application-wide actions such as
 `quit` and `about`. All of the same methods and signals may be used on the
 application instance, just like `Gio.SimpleActionGroup`.
 
-@[code js](@src/guides/gio/actions-and-menus/gactionApplication.js)
+<<< @/../src/guides/gio/actions-and-menus/gactionApplication.js{js}
 
 [gactiongroup]: https://gjs-docs.gnome.org/gio20/gio.actiongroup
 [gactionmap]: https://gjs-docs.gnome.org/gio20/gio.actionmap
@@ -170,7 +170,7 @@ corresponds to a standard activatable GAction. In particular, activatable
 boolean types (i.e. `b`) become checkbox menu items, and stateful string types
 and enumerations (i.e. `s`) become radio buttons.
 
-@[code js](@src/guides/gio/actions-and-menus/gmenuItem.js)
+<<< @/../src/guides/gio/actions-and-menus/gmenuItem.js{js}
 
 [gmenuitem]: https://gjs-docs.gnome.org/gio20/gio.menuitem
 
@@ -189,7 +189,7 @@ Submenus are less common and often used to group items that follow logically
 from a parent item. A common pattern is an *Open* item, which might have
 sub-items such as *Open In New Tab*, *Open In New Window* and so on.
 
-@[code js](@src/guides/gio/actions-and-menus/gmenuNested.js)
+<<< @/../src/guides/gio/actions-and-menus/gmenuNested.js{js}
 
 [gnome-hig]: https://developer.gnome.org/hig/patterns/controls/menus.html
 
@@ -199,12 +199,12 @@ sub-items such as *Open In New Tab*, *Open In New Window* and so on.
 an efficient way to track the membership of items, sections and submenus,
 similar to `Gio.ListModel`.
 
-@[code js](@src/guides/gio/actions-and-menus/gmenuModel.js)
+<<< @/../src/guides/gio/actions-and-menus/gmenuModel.js{js}
 
 Because the entries in a `Gio.MenuModel` may be nested, either as sections or
 submenus, it may be necessary to iterate items. This is not typically something
 you will want to do, but may help understand how menu models work.
 
-@[code js](@src/guides/gio/actions-and-menus/gmenuIter.js)
+<<< @/../src/guides/gio/actions-and-menus/gmenuIter.js{js}
 
 [gmenumodel-itemschanged]: https://gjs-docs.gnome.org/gio20/gio.menumodel#signal-items-changed

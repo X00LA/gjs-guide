@@ -19,7 +19,7 @@ This document uses asynchronous methods wrapped with
 [`Gio._promisify()`](../gjs/asynchronous-programming.md#promisify-helper).
 
 ::: details Copy & Paste
-@[code js](@src/guides/gio/subprocesses/promisify.js)
+<<< @/../src/guides/gio/subprocesses/promisify.js{js}
 :::
 
 ## Basic Usage
@@ -27,7 +27,7 @@ This document uses asynchronous methods wrapped with
 The simplest usage of `Gio.Subprocess` amounts to creating a new initialized
 object. Once this function returns without error, the process will have started.
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessBasic.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessBasic.js{js}
 
 [initable]: https://gjs-docs.gnome.org/gio20/gio.initable
 
@@ -37,13 +37,13 @@ If you simply need to wait until a process completes before performing another
 operation, the best choice is `Gio.Subprocess.wait_async()`. This will allow you
 to maintain a sequence of operations without blocking the main loop:
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessWait.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessWait.js{js}
 
 `Gio.Subprocess.wait_check_async()` is a convenience function for calling
 `Gio.Subprocess.wait_async()` and then `Gio.Subprocess.get_successful()` in the
 callback:
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessWaitCheck.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessWaitCheck.js{js}
 
 [wait_check]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-wait_check
 
@@ -58,7 +58,7 @@ These two functions take (optional) input to pass to `stdin` and collect all the
 output from `stdout` and `stderr`. Once the process completes the output is
 returned.
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessCommunicateUTF8.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessCommunicateUTF8.js{js}
 
 For processes that continue to run in the background, you can queue a callback
 for when the process completes while reading output and writing input as the
@@ -67,7 +67,7 @@ process runs.
 Below is a contrived example using a simple shell script to read lines from
 `stdin` and write them back to `stdout`:
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessCommunicate.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessCommunicate.js{js}
 
 [communicate]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-communicate
 [communicate_utf8]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-communicate_utf8
@@ -83,7 +83,7 @@ allows for failable initialization. You may find passing a cancellable useful to
 prevent the process from starting if already cancelled, or connecting to it to
 call [`Gio.Subprocess.force_exit()`][force_exit] if triggered later:
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessExecCancellable.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessExecCancellable.js{js}
 
 ### Command Line Parsing
 
@@ -92,7 +92,7 @@ If you happen to have the command line as a single string, you can use the
 strings to pass to `Gio.Subprocess`. This function can handle most common shell
 quoting, but may fail on some more complex usage.
 
-@[code js](@src/guides/gio/subprocesses/glibShellParseArgv.js)
+<<< @/../src/guides/gio/subprocesses/glibShellParseArgv.js{js}
 
 [shell_parse_argv]: https://gjs-docs.gnome.org/glib20/glib.shell_parse_argv
 
@@ -111,7 +111,7 @@ In every other way, the returned object is a regular `Gio.Subprocess` object
 and you can still call methods like [`communicate_utf8()`][communicate_utf8],
 [`wait_check()`][wait_check] and [`force_exit()`][force_exit] on it.
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessLauncher.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessLauncher.js{js}
 
 [gsubprocesslauncher]: https://gjs-docs.gnome.org/gio20/gio.subprocesslauncher
 [force_exit]: https://gjs-docs.gnome.org/gio20/gio.subprocess#method-force_exit
@@ -124,4 +124,4 @@ code. The advantages here over `GLib.spawn_command_line_async()` are checking
 the process actually completes successfully, the ability to stop it at any time,
 and notification when it does or improved errors when it doesn't.
 
-@[code js](@src/guides/gio/subprocesses/gioSubprocessHelpers.js)
+<<< @/../src/guides/gio/subprocesses/gioSubprocessHelpers.js{js}

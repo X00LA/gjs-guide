@@ -113,11 +113,11 @@ requirements.
 
 ### `metadata.json`
 
-@[code json](@src/extensions/development/creating/metadata.json)
+<<< @/../src/extensions/development/creating/metadata.json{json}
 
 ### `extension.js`
 
-@[code js](@src/extensions/development/creating/extension.js)
+<<< @/../src/extensions/development/creating/extension.js{js}
 
 ## Testing the Extension
 

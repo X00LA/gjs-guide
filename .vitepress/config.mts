@@ -10,6 +10,7 @@ export default defineConfig({
   title: 'GNOME JavaScript',
   description: 'A Guide To GNOME JavaScript!',
   srcDir: 'docs',
+  outDir: 'public',
   vite: {
     plugins: [
       // @ts-expect-error

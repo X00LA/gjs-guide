@@ -160,7 +160,7 @@ instance of [`Adw.PreferencesWindow`] before it is displayed to the user.
 The preference dialog can be opened with `gnome-extensions prefs`, or any other
 tool for managing extensions:
 
-<img :src="$withBase('/assets/img/gnome-extensions-example-prefs.png')" />
+<img src="/assets/img/gnome-extensions-example-prefs.png" />
 
 ### Debugging `prefs.js`
 

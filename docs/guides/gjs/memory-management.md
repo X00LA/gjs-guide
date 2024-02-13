@@ -102,7 +102,7 @@ count that you are responsible for freeing, you will effectively leak its
 memory.
 
 The following example demonstrates how reference leaks often occur in
-[GNOME Shell Extensions](../../extensions). When the `enable()` function
+[GNOME Shell Extensions](../../extensions/). When the `enable()` function
 returns the ID to the `indicator` object is collected, and we have lost our
 ability to destroy the object when `disable()` is called.
 

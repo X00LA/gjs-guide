@@ -15,9 +15,9 @@ widgets and others in GTK4.
 
 **See Also**
 
-* [GTK4: List Widget Overview](https://docs.gtk.org/gtk4/section-list-widget.html)
-* [GObject Interfaces](/guides/gobject/interfaces.html)
-* [GObject GType](/guides/gobject/gtype.html)
+* [GTK4: List Widget Overview](https://docs.gtk.org/gtk4/section-list-widget.md)
+* [GObject Interfaces](/guides/gobject/interfaces.md)
+* [GObject GType](/guides/gobject/gtype.md)
 
 
 ## Basic Implementation
@@ -39,7 +39,7 @@ three methods, and emitting one signal at the appropriate time.
 
 2. `Gio.ListModel.get_item_type()`
 
-   This method must return a [GType](/guides/gobject/gtype.html) shared by all
+   This method must return a [GType](/guides/gobject/gtype.md) shared by all
    objects in the list. It may simply be `GObject.Object`, or any other common
    ancestor or `GObject.Interface` of the objects.
 
@@ -58,7 +58,7 @@ elements:
 
 [glistmodel]: https://gjs-docs.gnome.org/gio20/gio.listmodel
 [glistmodel-itemschanged]: https://gjs-docs.gnome.org/gio20/gio.listmodel#signal-items-changed
-[gtype-jsobject]: (/guides/gobject/gtype.html#javascript-types)
+[gtype-jsobject]: ../gobject/gtype.md#javascript-types
 [js-iterators]: https://developer.mozilla.org/docs/Web/JavaScript/Guide/Iterators_and_Generators
 
 ## Basic Usage

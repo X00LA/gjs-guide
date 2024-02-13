@@ -26,7 +26,8 @@
     ],
     "ignorePaths": [
         "docs/extensions/upgrading/gnome-shell-*.md",
-        "docs/guides/gtk/**/*.md"
+        "docs/guides/gtk/**/*.md",
+        "docs/public/**/*"
     ],
     "patterns": [
 		{

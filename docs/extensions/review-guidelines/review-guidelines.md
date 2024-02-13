@@ -5,7 +5,7 @@ title: GNOME Shell Extensions Review Guidelines
 
 ::: tip
 If this is your first time writing an extension, please see the
-[Getting Started](../creating.md) guide.
+[Getting Started](../development/creating.md) guide.
 :::
 
 These are the guidelines for developers who would like their extensions

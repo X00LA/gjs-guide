@@ -153,7 +153,7 @@ still have the burden of callbacks.
 With the `async`/`await` paradigm, programmers can regain the simplicity of
 synchronous programming, with the benefits of asynchronous execution.
 
-<<< @/../src/guides/gjs/asynchronous-programming/promiseAwait.js#snippet{3- js}
+<<< @/../src/guides/gjs/asynchronous-programming/promiseAwait.js#snippet{3 js}
 
 
 ## Asynchronous Operations

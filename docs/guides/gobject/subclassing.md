@@ -329,7 +329,7 @@ It can be seen that when emitting the signal, the first connected handler that
 returns `true` prevents later user handlers and the default handler from
 running:
 
-<<< @/../src/guides/gobject/subclassing/signals.js)#snippet{164-185 js:no-line-numbers}
+<<< @/../src/guides/gobject/subclassing/signals.js#snippet{164-185 js:no-line-numbers}
 
 
 [`reduce()`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce

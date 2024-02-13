@@ -39,7 +39,7 @@ name.
 Below is an example implementation of the [`Gio.ListModel`] interface which
 only requires implementing three methods:
 
-<<< @/../src/guides/gobject/interfaces/arrayStore.js{6-64 js}
+<<< @/../src/guides/gobject/interfaces/implementation.js{6-64 js}
 
 [glistmodel]: https://gjs-docs.gnome.org/gio20/gio.listmodel
 

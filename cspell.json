@@ -22,7 +22,16 @@
         "uncollectable",
         "gobject",
         "gtype",
-        "gvalue"
+        "gvalue",
+        "gvariant",
+        "prefs",
+        "gmenu",
+        "gtask",
+        "gaction",
+        "dbus",
+        "gdbus",
+        "gfile",
+        "unref"
     ],
     "flagWords": [
         "hte"

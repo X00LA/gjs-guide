@@ -11,7 +11,7 @@ the larger picture.
 
 ## Overview
 
-<img :src="$withBase('/assets/img/gnome-shell-library-architecture.png')" />
+<img src="/assets/img/gnome-shell-library-architecture.png" />
 
 ## Clutter and St
 

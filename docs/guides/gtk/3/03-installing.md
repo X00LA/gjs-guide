@@ -10,7 +10,7 @@ This guide is built for running the examples you will encounter in the first hal
 
 ## Using The Command Line
 
-Using the command line is possible but can be difficult if your distribution is not running a modern version of GJS by default. Beginning examples may function properly, while more advanced topics fail due to missing features. You can view a list of supported GJS features by version [here](../../gjs/features-across-versions.html).
+Using the command line is possible but can be difficult if your distribution is not running a modern version of GJS by default. Beginning examples may function properly, while more advanced topics fail due to missing features.
 
 ### Installing GJS
 
@@ -26,7 +26,7 @@ Verify your system has a recent version of GJS. Type...
 
     gjs --version
     
-...into a terminal. You can see the features your version of GTK supports [here](../../gjs/features-across-versions.html). If your version is below 1.48.x it is recommended you use [GNOME Builder](https://wiki.gnome.org/Apps/Builder) or build GJS from source.
+...into a terminal. If your version is below 1.48.x it is recommended you use [GNOME Builder](https://wiki.gnome.org/Apps/Builder) or build GJS from source.
 
 ### Running A Tutorial
 

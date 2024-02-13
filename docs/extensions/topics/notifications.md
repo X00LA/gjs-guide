@@ -23,12 +23,12 @@ Extensions may also use these methods for displaying notifications.
 Extensions that want to display a simple notification to the user, may use the
 method `Main.notify()`.
 
-@[code js](@src/extensions/topics/notifications/mainNotify.js)
+<<< @/../src/extensions/topics/notifications/mainNotify.js{js}
 
 If the notification is communicating an error to the user, the
 `Main.notifyError()` method will also log the notification as a warning.
 
-@[code js](@src/extensions/topics/notifications/mainNotifyError.js)
+<<< @/../src/extensions/topics/notifications/mainNotifyError.js{js}
 
 The logged warning will appear similar to this:
 

@@ -26,7 +26,7 @@ Larger extensions or extensions with discrete components often separate code
 into modules. You can use the [`export`] declaration to mark classes, functions
 and variables for export.
 
-@[code js](@src/extensions/overview/imports-and-modules/exportingModules.js)
+<<< @/../src/extensions/overview/imports-and-modules/exportingModules.js{js}
 
 [`export`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export
 [`Extension`]: ../topics/extension.md#extension
@@ -43,7 +43,7 @@ use a `resource://` URI. Note that extension code (i.e. `extension.js`) uses the
 base path `resource:///org/gnome/shell/js/`, while preferences (i.e. `prefs.js`)
 uses the base path `resource:///org/gnome/Shell/Extensions/js/`.
 
-@[code js](@src/extensions/overview/imports-and-modules/importingModules.js)
+<<< @/../src/extensions/overview/imports-and-modules/importingModules.js{js}
 
 Many of the elements in GNOME Shell like panel buttons, popup menus and
 notifications are built from reusable classes and functions, found in modules
@@ -74,7 +74,7 @@ Extensions can import libraries from the GNOME platform, or any other library
 supporting [GObject Introspection]. There are also a few built-in libraries
 such as [`Cairo`] and [`System`] that are imported differently.
 
-@[code js](@src/extensions/overview/imports-and-modules/importingLibraries.js)
+<<< @/../src/extensions/overview/imports-and-modules/importingLibraries.js{js}
 
 [GObject Introspection]: https://gi.readthedocs.io/en/latest/index.html
 [`Cairo`]: https://gjs-docs.gnome.org/gjs/cairo.md

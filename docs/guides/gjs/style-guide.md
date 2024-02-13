@@ -26,7 +26,8 @@ syntax and a list of all the global variables for the environment. Put the
 provide real-time diagnostics and warnings.
 
 ::: details <code>.eslintrc.yml</code>
-@[code{4-109} yml](@src/guides/gjs/style-guide/.eslintrc.yml)
+<<< @/../src/guides/gjs/style-guide/.eslintrc.yml#snippet{4-109 yml}
+
 :::
 
 ESLint is transitioning to a new flat configuration that uses ES Modules. To
@@ -34,7 +35,8 @@ use this configuration, be sure your project has a `package.json` file with
 `"sourceType": "module"`.
 
 ::: details <code>eslint.config.js</code>
-@[code{4-143} js](@src/guides/gjs/style-guide/eslint.config.js)
+<<< @/../src/guides/gjs/style-guide/eslint.config.js#snippet{4-143 js}
+
 :::
 
 [ESLint]: https://eslint.org
@@ -48,11 +50,11 @@ before merging into the main branch. Below are two example CI configurations
 for running ESLint with GitLab and GitHub.
 
 ::: details GitLab (<code>.gitlab-ci.yml</code>)
-@[code yml](@src/guides/gjs/style-guide/.gitlab-ci.yml)
+<<< @/../src/guides/gjs/style-guide/.gitlab-ci.yml{yml}
 :::
 
 ::: details GitHub (<code>.github/workflows/eslint.yml</code>)
-@[code yml](@src/guides/gjs/style-guide/eslint.yml)
+<<< @/../src/guides/gjs/style-guide/eslint.yml{yml}
 :::
 
 ## Prettier
@@ -64,7 +66,7 @@ logic errors or anti-patterns like ESLint.
 Below is a sample configuration (with almost all available options), set to
 resemble the code style used by many GJS applications:
 
-@[code yml](@src/guides/gjs/style-guide/.prettierrc.yml)
+<<< @/../src/guides/gjs/style-guide/.prettierrc.yml{yml}
 
 [Prettier]: https://prettier.io
 
@@ -76,7 +78,8 @@ whitespace, what indentation to use, and other similar preferences.
 
 Below is the `.editorconfig` file used in the GJS project:
 
-@[code{6-17} ini](@src/guides/gjs/style-guide/.editorconfig)
+<<< @/../src/guides/gjs/style-guide/.editorconfig#snippet{6-17 ini}
+
 
 [EditorConfig]: https://editorconfig.org/
 
@@ -129,12 +132,14 @@ in JavaScript.
 When possible, set all properties when constructing an object, which is cleaner
 and avoids extra property notifications.
 
-@[code{7-9} js:no-line-numbers](@src/guides/gjs/style-guide/gobject.js)
+<<< @/../src/guides/gjs/style-guide/gobject.js#snippet{7-9 js:no-line-numbers}
+
 
 Using `camelCase` property accessors is preferred by many GNOME projects. GJS
 can automatically convert GObject property names, except when used as a string.
 
-@[code{11-14} js:no-line-numbers](@src/guides/gjs/style-guide/gobject.js)
+<<< @/../src/guides/gjs/style-guide/gobject.js#snippet{11-14 js:no-line-numbers}
+
 
 #### Asynchronous Operations
 
@@ -158,13 +163,15 @@ await file.delete_async(GLib.PRIORITY_DEFAULT, null /* cancellable */);
 Use  `const` when the value will be bound to a static value, and `let` when you
 need a mutable variable:
 
-@[code{10-17} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
+<<< @/../src/guides/gjs/style-guide/javascript.js#snippet{10-17 js:no-line-numbers}
+
 
 The `var` statement should be avoided, since it has unexpected behavior like
 [hoisting]. Although it was used in older code to make members of a script
 public, `export` should now be used in all new code:
 
-@[code{20-26} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
+<<< @/../src/guides/gjs/style-guide/javascript.js#snippet{20-26 js:no-line-numbers}
+
 
 [hoisting]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/var#hoisting
 
@@ -173,12 +180,14 @@ public, `export` should now be used in all new code:
 Define classes with [`class`] and override the standard `constructor()` when
 subclassing GObject classes:
 
-@[code{32-46} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
+<<< @/../src/guides/gjs/style-guide/javascript.js#snippet{32-46 js:no-line-numbers}
+
 
 Use [arrow functions] for inline callbacks and [`Function.prototype.bind()`]
 for larger functions.
 
-@[code{49-66} js:no-line-numbers](@src/guides/gjs/style-guide/javascript.js)
+<<< @/../src/guides/gjs/style-guide/javascript.js#snippet{49-66 js:no-line-numbers}
+
 
 [`class`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes
 [arrow functions]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions

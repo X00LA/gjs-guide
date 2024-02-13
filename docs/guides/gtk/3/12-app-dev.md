@@ -10,15 +10,15 @@ If you do not have GNOME Builder installed you can get it [here](https://flathub
 
 ### Creating a New GJS GTK Application Project
 
-<img :src="$withBase('/assets/img/builder-01.png')" />
+<img src="/assets/img/builder-01.png" />
 
 First open GNOME Builder and select `New...` to create a new project.
 
-<img :src="$withBase('/assets/img/builder-02.png')" />
+<img src="/assets/img/builder-02.png" />
 
 Choose `JavaScript` and `GNOME Application` so GNOME Builder correctly configures and creates a template for you to build your first project from.
 
-<img :src="$withBase('/assets/img/builder-03.png')" />
+<img src="/assets/img/builder-03.png" />
 
 ### Configuring the Runtime Environment
 
@@ -49,7 +49,7 @@ Verify your system has a recent version of GJS. Type...
 
     gjs --version
     
-...into a terminal. You can see the features your version of GTK supports [here](../../gjs/features-across-versions.html). If your version is below 1.50.x it is recommended you use [GNOME Builder](https://flathub.org/apps/details/org.gnome.Builder) or build GJS from source.
+...into a terminal. If your version is below 1.50.x it is recommended you use [GNOME Builder](https://flathub.org/apps/details/org.gnome.Builder) or build GJS from source.
 
 <!--### Building GJS From Source
 

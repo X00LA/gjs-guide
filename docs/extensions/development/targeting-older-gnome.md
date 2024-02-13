@@ -49,7 +49,7 @@ tag.
 Prior to version 40, GNOME Shell used 3.xx version numbers, even minor number
 denoting a stable release.
 
-@[code js](@src/extensions/development/targeting-older-gnome/shellVersionCheck.js)
+<<< @/../src/extensions/development/targeting-older-gnome/shellVersionCheck.js{js}
 
 ## Preferences
 
@@ -61,7 +61,7 @@ the [GTK4 migration guide][gtk4-migration] for an overview.
 
 If you need different code, it is possible to check the current GTK version:
 
-@[code js](@src/extensions/development/targeting-older-gnome/gtkVersionCheck.js)
+<<< @/../src/extensions/development/targeting-older-gnome/gtkVersionCheck.js{js}
 
 ### `buildPrefsWidget()`
 

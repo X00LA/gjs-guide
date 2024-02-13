@@ -40,13 +40,13 @@ It's still useful to know how to create a main loop for simple scripts, so let's
 get started with an example of creating a `GLib.MainLoop` and adding a timeout
 source:
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoop.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoop.js{js}
 
 If you run that example as a script it would never exit, because the loop is
 never instructed to quit. The example below will iterate the main context for
 one second, before instructing the loop to quit:
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoopQuit.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoopQuit.js{js}
 
 [spidermonkey]: https://spidermonkey.dev
 [mainloop]: https://docs.gtk.org/glib/main-loop.html
@@ -59,20 +59,20 @@ one second, before instructing the loop to quit:
 There are many types of sources in GLib and you may even create your own, but the
 two most common you will create explicitly are timeout sources and idle sources:
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoopIdleTimeout.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoopIdleTimeout.js{js}
 
 Sources can also be created implicitly, like when calling the asynchronous
 methods found in GIO. These functions usually execute tasks in a background
 thread, then once they complete add a `GLib.Source` to the caller's main context
 to invoke a callback:
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoopGTask.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoopGTask.js{js}
 
 Here's one more, slightly more advanced example. In this case, we'll create a
 input stream for `stdin` (that's the stream you use when you type in a terminal)
 then use it to create a source that triggers when the user presses `Enter`:
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoopSocket.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoopSocket.js{js}
 
 ### Event Priority
 
@@ -98,7 +98,7 @@ Consider the table of common priorities below. In particular, notice how
 In the example below, we will add two timeout sources that resolve at the same
 time, but with differing priorities so that one is dispatched first:
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoopPriority.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoopPriority.js{js}
 
 ### Removing Sources
 
@@ -115,7 +115,7 @@ callback returns `GLib.SOURCE_CONTINUE` the callback will be invoked again when
 the source's condition is met. If it returns `GLib.SOURCE_REMOVE`, the source
 will be removed and the callback will never be invoked again.
 
-@[code js](@src/guides/gjs/asynchronous-programming/glibMainLoopSourceRemoval.js)
+<<< @/../src/guides/gjs/asynchronous-programming/glibMainLoopSourceRemoval.js{js}
 
 Other event sources, like those created by asynchronous methods in GIO, can not
 be removed directly. Most operations may be cancelled however, by passing a
@@ -143,7 +143,7 @@ This section will only briefly cover `Promise` usage in JavaScript and GJS.
 
 ### Traditional Usage
 
-@[code js](@src/guides/gjs/asynchronous-programming/promiseCallback.js)
+<<< @/../src/guides/gjs/asynchronous-programming/promiseCallback.js{js}
 
 ### `async`/`await`
 
@@ -153,7 +153,8 @@ still have the burden of callbacks.
 With the `async`/`await` paradigm, programmers can regain the simplicity of
 synchronous programming, with the benefits of asynchronous execution.
 
-@[code{3-} js](@src/guides/gjs/asynchronous-programming/promiseAwait.js)
+<<< @/../src/guides/gjs/asynchronous-programming/promiseAwait.js#snippet{3 js}
+
 
 ## Asynchronous Operations
 
@@ -172,7 +173,7 @@ While this won't block the main thread for the duration of the operation, it is
 awkward compared to the modern programming styles usually used in high-level
 languages like JavaScript.
 
-@[code js](@src/guides/gjs/asynchronous-programming/gtaskCallback.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskCallback.js{js}
 
 ### `async`/`await`
 
@@ -180,7 +181,7 @@ One of the most convenient uses of `Promise` for GJS programmers, is to wrap
 these asynchronous functions and use the `async`/`await` pattern to regain
 synchronous flow:
 
-@[code js](@src/guides/gjs/asynchronous-programming/gtaskAwait.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskAwait.js{js}
 
 The important thing to notice is that by using the `async`/`await` pattern, you
 can maintain a simple, synchronous-like programming style while taking advantage
@@ -189,7 +190,7 @@ of asynchronous execution.
 With a wrapper function prepared, you can even run many of these operations in
 parallel; each in its own thread:
 
-@[code js](@src/guides/gjs/asynchronous-programming/gtaskAwaitParallel.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskAwaitParallel.js{js}
 
 ### Promisify Helper
 
@@ -203,17 +204,20 @@ prototype, so that it can be called on any instance of the class, including
 subclasses. Simply pass the class prototype, the "async" function name and the
 "finish" function name as arguments:
 
-@[code{5-6} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskPromisify.js#snippet{5-6 js}
+
 
 The function may then be used like any other `Promise` without the need for a
 custom wrapper, simply by leaving out the callback argument:
 
-@[code{9-16} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskPromisify.js#snippet{9-16 js}
+
 
 The original function will still be available, and can be used simply by passing
 the callback:
 
-@[code{18-29} js](@src/guides/gjs/asynchronous-programming/gtaskPromisify.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskPromisify.js#snippet{18-29 js}
+
 
 [avizajac]: https://llzes.org/
 
@@ -224,7 +228,7 @@ One benefit of GIO's asynchronous methods, is the ability to cancel them after
 they have started. This is done by using a [`Gio.Cancellable`][gcancellable]
 object, which can be triggered from any thread.
 
-@[code js](@src/guides/gjs/asynchronous-programming/gtaskCancellable.js)
+<<< @/../src/guides/gjs/asynchronous-programming/gtaskCancellable.js{js}
 
 You may pass the same `Gio.Cancellable` object to as many operations as you
 want, and cancel them all with a single call to `Gio.Cancellable.cancel()`. This

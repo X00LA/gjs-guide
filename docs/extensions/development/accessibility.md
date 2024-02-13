@@ -129,7 +129,8 @@ The accessible role of the switch is set to `Atk.Role.CHECK_BUTTON`, while the
 `PopupMenu.Switch:state` property updates the accessible state by adding and
 removing the `checked` pseudo-class (just like `St.Button`).
 
-@[code{9-47} js](@src/extensions/development/accessibility/popupSwitchMenuItem.js)
+<<< @/../src/extensions/development/accessibility/popupSwitchMenuItem.js#snippet{9-47 js}
+
 
 The `PopupMenu.PopupSwitchMenuItem` is given the role `Atk.Role.CHECK_MENU_ITEM`
 by default, while the state is kept in sync with the `PopupMenu.Switch`. Also
@@ -141,4 +142,5 @@ The menu item also handles the case where the switch is disabled. If
 the item will change roles to `Atk.Role.MENU_ITEM`, the `Atk.StateType.CHECKED`
 state is removed and the switch is replaced with a status label.
 
-@[code{50-138} js](@src/extensions/development/accessibility/popupSwitchMenuItem.js)
+<<< @/../src/extensions/development/accessibility/popupSwitchMenuItem.js#snippet{50-138 js}
+

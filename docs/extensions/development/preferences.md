@@ -56,7 +56,7 @@ $ touch schemas/org.gnome.shell.extensions.example.gschema.xml
 Then using your editor, create a schema describing the keys and type of values
 they can hold:
 
-@[code xml](@src/extensions/development/preferences/schemas/org.gnome.shell.extensions.example.gschema.xml)
+<<< @/../src/extensions/development/preferences/schemas/org.gnome.shell.extensions.example.gschema.xml{xml}
 
 [GVariant]: https://docs.gtk.org/glib/gvariant-format-strings.html
 
@@ -101,17 +101,17 @@ defining the [`settings-schema`](../overview/anatomy.md#settings-schema) key in
 `metadata.json`. This allows GNOME Shell to automatically use the correct
 schema ID when `ExtensionsBase.prototype.getSettings()` is called.
 
-@[code json{8}](@src/extensions/development/preferences/metadata.json)
+<<< @/../src/extensions/development/preferences/metadata.json{8 json}
 
 Otherwise, you should call `ExtensionBase.prototype.getSettings()` with a
 valid GSettings schema ID.
 
 ::: details <code>getSettings()</code> in <code>extension.js</code>
-@[code js{6}](@src/extensions/development/preferences/getSettingsExtension.js)
+<<< @/../src/extensions/development/preferences/getSettingsExtension.js{6 js}
 :::
 
 ::: details <code>getSettings()</code> in <code>prefs.js</code>
-@[code js{6}](@src/extensions/development/preferences/getSettingsPreferences.js)
+<<< @/../src/extensions/development/preferences/getSettingsPreferences.js{6 js}
 :::
 
 ### `extension.js`
@@ -125,7 +125,7 @@ Simple types like `Boolean` can be bound directly to a [GObject Property] with
 connect to [`Gio.Settings::changed`] with the property name as the signal detail
 (e.g. `changed::show-indicator`).
 
-@[code js{24-37,43}](@src/extensions/development/preferences/extension.js)
+<<< @/../src/extensions/development/preferences/extension.js{24-37,43 js}
 
 
 [GVariant Guide]: ../../guides/glib/gvariant.md
@@ -150,7 +150,7 @@ that make building a preferences dialog easier. You may also use any of the
 Extensions should implement `fillPreferencesWindow()`, which is passed a new
 instance of [`Adw.PreferencesWindow`] before it is displayed to the user.
 
-@[code js](@src/extensions/development/preferences/prefs.js)
+<<< @/../src/extensions/development/preferences/prefs.js{js}
 
 [`Adw.PreferencesWindow`]: https://gjs-docs.gnome.org/adw1/adw.preferenceswindow
 [Adwaita Widget Gallery]: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/widget-gallery.html
@@ -160,7 +160,7 @@ instance of [`Adw.PreferencesWindow`] before it is displayed to the user.
 The preference dialog can be opened with `gnome-extensions prefs`, or any other
 tool for managing extensions:
 
-<img :src="$withBase('/assets/img/gnome-extensions-example-prefs.png')" />
+<img src="/assets/img/gnome-extensions-example-prefs.png" />
 
 ### Debugging `prefs.js`
 

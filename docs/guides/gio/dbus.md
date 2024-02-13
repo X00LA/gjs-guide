@@ -198,7 +198,7 @@ watch for the well-known name to become owned by a name owner. Note that you can
 still hold a client proxy and be connected to signals while a service is
 unavailable though.
 
-@[code js](@src/guides/gio/dbus/gdbusNameWatcher.js)
+<<< @/../src/guides/gio/dbus/gdbusNameWatcher.js{js}
 
 ### Direct Calls
 
@@ -223,7 +223,7 @@ steps:
 3. Unpacking the method reply
 4. Handling D-Bus errors
 
-@[code js](@src/guides/gio/dbus/gdbusConnectionMethods.js)
+<<< @/../src/guides/gio/dbus/gdbusConnectionMethods.js{js}
 
 #### Properties
 
@@ -232,7 +232,7 @@ made to the standard `org.freedesktop.DBus.Properties` interface. The name of
 the interface holding the property is passed as the first argument of the method
 arguments.
 
-@[code js](@src/guides/gio/dbus/gdbusConnectionProperties.js)
+<<< @/../src/guides/gio/dbus/gdbusConnectionProperties.js{js}
 
 
 #### Signal Connections
@@ -241,7 +241,7 @@ Connecting signal handlers directly on a connection is also possible. See the
 [`Gio.DBusConnection.signal_subscribe()`][conn-signal-subscribe] documentation
 for details about signal matching.
 
-@[code js](@src/guides/gio/dbus/gdbusConnectionSignals.js)
+<<< @/../src/guides/gio/dbus/gdbusConnectionSignals.js{js}
 
 [conn-signal-subscribe]: https://gjs-docs.gnome.org/gio20/gio.dbusconnection#method-signal_subscribe
 
@@ -260,7 +260,7 @@ getting the D-Bus connection and caching the initial property values. To avoid
 this, you can use asynchronous constructors like `Gio.DBusProxy.new()` and
 `Gio.DBusProxy.new_for_bus()`.
 
-@[code js](@src/guides/gio/dbus/gdbusProxy.js)
+<<< @/../src/guides/gio/dbus/gdbusProxy.js{js}
 
 [g-interface-info]: https://gjs-docs.gnome.org/gio20/gio.dbusproxy#property-g_interface_info
 
@@ -277,7 +277,7 @@ proxies.
 
 Below is an example of how a proxy wrapper is created from an XML interface:
 
-@[code{4-23} js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
+<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js{4-23 js}
 
 Now that we have created a reusable class, we can easily create client proxies
 for an interface. The proxy will be created synchronously or asynchronously
@@ -300,7 +300,7 @@ The arguments passed to the `asyncCallback` are as follows:
 
 Here are examples for both synchronous and asynchronous construction:
 
-@[code{26-44} js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
+<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js{26-44 js}
 
 #### Using a Proxy Wrapper
 
@@ -308,7 +308,7 @@ With our proxy wrapper class, we can create a `Gio.DBusProxy` that has methods,
 properties and signals all set up for us. Below are some examples of how to use
 a proxy created from a wrapper:
 
-@[code{47-106} js](@src/guides/gio/dbus/gdbusProxyWrapper.js)
+<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js{47-106 js}
 
 
 ## Services
@@ -325,7 +325,7 @@ The first thing we're going to cover is how to acquire a well-known name on a
 bus connection and at what point you will want to actually export your service.
 This is similar to watching a name:
 
-@[code js](@src/guides/gio/dbus/gdbusNameOwner.js)
+<<< @/../src/guides/gio/dbus/gdbusNameOwner.js{js}
 
 
 ### Exporting Interfaces
@@ -334,7 +334,8 @@ Now that we know how to own a well-known name, let's get to exporting our
 service interface. We'll use the same XML definition from the earlier example,
 since it has one of everything:
 
-@[code{5-20} js](@src/guides/gio/dbus/gdbusService.js)
+<<< @/../src/guides/gio/dbus/gdbusService.js#snippet{5-20 js}
+
 
 GJS provides a convenience function for creating a service, which takes an XML
 definition and a class instance. The function is called
@@ -345,7 +346,7 @@ The class can be either a plain JavaScript class or a GObject subclass, as long
 as it implements the defined methods and properties. Changes to property values
 and other signals must be emitted manually.
 
-@[code{23-61} js](@src/guides/gio/dbus/gdbusService.js)
+<<< @/../src/guides/gio/dbus/gdbusService.js{23-61 js}
 
 When a property is set by a client of your service, the setter will be passed
 the return value of [`GLib.Variant.deepUnpack()`][gjs-deepunpack]. When a client
@@ -360,7 +361,7 @@ and signals.
 If you choose to follow the same pattern, just be sure that is done before you
 export the service:
 
-@[code{64-93} js](@src/guides/gio/dbus/gdbusService.js)
+<<< @/../src/guides/gio/dbus/gdbusService.js{64-93 js}
 
 [gjs-deepunpack]: https://gjs.guide/guides/glib/gvariant.html#deepunpack
 [gjs-wrapjsobject]: https://gjs-docs.gnome.org/gjs/overrides.md#gio-dbusexportedobject-wrapjsobject
@@ -398,13 +399,13 @@ supports both of these.
 
 Below are a few examples of how to create each type of action:
 
-@[code{5-34} js](@src/guides/gio/dbus/gdbusGAction.js)
+<<< @/../src/guides/gio/dbus/gdbusGAction.js{5-34 js}
 
 Once you've created actions, you will want to add them to a group so that they
 can be exported over D-Bus. The exported actions will be playing the part of the
 "server" in this case.
 
-@[code{37-51} js](@src/guides/gio/dbus/gdbusGAction.js)
+<<< @/../src/guides/gio/dbus/gdbusGAction.js{37-51 js}
 
 Now any number of other processes can act as clients by using a
 [`Gio.DBusActionGroup`][gdbusactiongroup]. This class implements the
@@ -412,7 +413,7 @@ Now any number of other processes can act as clients by using a
 clients can activate actions and change their state value, but they can not
 enable, disable, add or remove them.
 
-@[code js](@src/guides/gio/dbus/gdbusGActionImport.js)
+<<< @/../src/guides/gio/dbus/gdbusGAction.js{js}
 
 What makes `Gio.Action` even more convenient, is that GTK already knows how to
 do all of this for you. Simply insert the `Gio.ActionGroup` into any
@@ -420,7 +421,7 @@ do all of this for you. Simply insert the `Gio.ActionGroup` into any
 [`Gtk.Actionable`][gtkactionable] interface can activate or set the state of the
 action.
 
-@[code js](@src/guides/gio/dbus/gdbusGActionWindow.js)
+<<< @/../src/guides/gio/dbus/gdbusGActionWindow.js{js}
 
 [gaction]: https://gjs-docs.gnome.org/gio20/gio.action
 [gactiongroup]: https://gjs-docs.gnome.org/gio20/gio.actiongroup
@@ -442,12 +443,12 @@ and icon names. It's also possible to define menu models in XML UI files, but
 we're only going to cover the basic API usage in GJS here because we're really
 just covering this for D-Bus usage.
 
-@[code js](@src/guides/gio/dbus/gdbusGMenuExport.js)
+<<< @/../src/guides/gio/dbus/gdbusGMenuExport.js{js}
 
 Now, assuming we have a remote process exporting both the action group and menu
 model from above, we can get clients for both and populate a menu:
 
-@[code js](@src/guides/gio/dbus/gdbusGMenuWindow.js)
+<<< @/../src/guides/gio/dbus/gdbusGMenuWindow.js{js}
 
 [gmenu]: https://gjs-docs.gnome.org/gio20/gio.menu
 [gmenumodel]: https://gjs-docs.gnome.org/gio20/gio.menumodel

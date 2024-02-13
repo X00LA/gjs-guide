@@ -57,12 +57,12 @@ The topic of Gettext and the `locale/` directory is explained on the
 information about the extension such as its UUID, name and description. Below is
 a minimal example:
 
-@[code json](@src/extensions/overview/anatomy/metadataRequired.json)
+<<< @/../src/extensions/overview/anatomy/metadataRequired.json{json}
 
 There are a number of other, optional fields that `metadata.json` may contain.
 Below is a complete example, demonstrating all current possible fields:
 
-@[code json](@src/extensions/overview/anatomy/metadata.json)
+<<< @/../src/extensions/overview/anatomy/metadata.json{json}
 
 ### Required Fields
 
@@ -241,7 +241,7 @@ of the base `Extension` and implement the `enable()` and `disable()` methods. If
 your subclass overrides the `constructor()` method, it must also call `super()`
 and pass the `metadata` argument to the parent class.
 
-@[code js](@src/extensions/overview/anatomy/extension.js)
+<<< @/../src/extensions/overview/anatomy/extension.js{js}
 
 [legacy-extension]: ../upgrading/legacy-documentation.md#extension
 
@@ -268,7 +268,7 @@ GNOME Shell and Extensions use ESModules as of GNOME 45. Please see the
 not present, there will simply be no preferences button in GNOME Extensions or
 the [GNOME Extensions Website](https://extensions.gnome.org/local/).
 
-@[code js](@src/extensions/overview/anatomy/prefs.js)
+<<< @/../src/extensions/overview/anatomy/prefs.js{js}
 
 Something that's important to understand:
 
@@ -304,11 +304,11 @@ extension preferences or any other application.
 in `extension.js` or GNOME Shell as a whole. For example, if you had the
 following widgets:
 
-@[code js](@src/extensions/overview/anatomy/stylesheet.js)
+<<< @/../src/extensions/overview/anatomy/stylesheet.js{js}
 
 You could have this in your `stylesheet.css`:
 
-@[code css](@src/extensions/overview/anatomy/stylesheet.css)
+<<< @/../src/extensions/overview/anatomy/stylesheet.css{css}
 
 [GNOME Extensions Website]: https://extensions.gnome.org
 [`Gio.Settings`]: https://gjs-docs.gnome.org/gio20/gio.settings

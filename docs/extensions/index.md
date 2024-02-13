@@ -103,7 +103,7 @@ How to add quick settings to an extension.
 
 ### [Search Provider](topics/search-provider.md)
 
-How to add a [Search Provider](search-provider) to an extension.
+How to add a [Search Provider][search-provider] to an extension.
 
 ### [Session Modes](topics/session-modes.md)
 

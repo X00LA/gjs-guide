@@ -26,7 +26,8 @@ GNOME Shell extensions can register search providers directly.
 
 The following imports should be all most developers need for Search Providers:
 
-@[code{1-4} js](@src/extensions/topics/search-provider/extension.js)
+<<< @/../src/extensions/topics/search-provider/extension.js#snippet{1-4 js}
+
 
 ## Example Usage
 
@@ -50,7 +51,8 @@ be an [`St.Icon`], and the scale factor should be accounted for.
 Implementations can call [`St.ThemeContext.get_for_stage()`] on [`global.stage`]
 to get the current scale and use it as a multiplier for the `size` argument.
 
-@[code{7-15} js](@src/extensions/topics/search-provider/extension.js)
+<<< @/../src/extensions/topics/search-provider/extension.js#snippet{7-15 js}
+
 
 [`Clutter.Actor`]: https://gjs-docs.gnome.org/clutter13/clutter.actor
 [`St.Icon`]: https://gjs-docs.gnome.org/st13/st.icon
@@ -63,7 +65,8 @@ The `ResultMeta` object is a light-weight metadata object, used to represent a
 search result in the search view. Search providers must return objects of this
 type when `SearchProvider.prototype.getResultMetas()` is called.
 
-@[code{18-26} js](@src/extensions/topics/search-provider/extension.js)
+<<< @/../src/extensions/topics/search-provider/extension.js#snippet{18-26 js}
+
 
 The `id` is a unique ID for the result identifier, that may be passed as an
 argument to `SearchProvider.prototype.activateResult()`.
@@ -80,7 +83,7 @@ Below is a fully documented implementation of a search provider class. An
 extension may implement this interface as part of its default export, so long
 as it still implements `enable()` and `disable()`.
 
-@[code{35-247} js](@src/extensions/topics/search-provider/extension.js)
+<<< @/../src/extensions/topics/search-provider/extension.js{35-247 js}
 
 ### Registration
 
@@ -88,4 +91,4 @@ Search providers from GNOME Shell extensions must be registered before they
 will receive search queries. Registration should be performed in the extension's
 `enable()` method and unregistered in `disable()`.
 
-@[code{250-260} js](@src/extensions/topics/search-provider/extension.js)
+<<< @/../src/extensions/topics/search-provider/extension.js{250-260 js}

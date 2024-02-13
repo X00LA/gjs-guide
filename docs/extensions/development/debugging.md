@@ -79,7 +79,7 @@ controlled by setting environment variables used when
 specifically the `MUTTER_DEBUG_DUMMY_MODE_SPECS` variable which can be used to
 set the display resolution:
 
-@[code sh](@src/extensions/development/debugging/gnome-nested.sh)
+<<< @/../src/extensions/development/debugging/gnome-nested.sh{sh}
 
 ### Restarting GNOME Shell
 

@@ -113,11 +113,11 @@ requirements.
 
 ### `metadata.json`
 
-@[code json](@src/extensions/development/creating/metadata.json)
+<<< @/../src/extensions/development/creating/metadata.json{json}
 
 ### `extension.js`
 
-@[code js](@src/extensions/development/creating/extension.js)
+<<< @/../src/extensions/development/creating/extension.js{js}
 
 ## Testing the Extension
 
@@ -169,7 +169,7 @@ and then restart GNOME Shell to reload extensions.
 
 3. **Press <kbd>Alt</kbd>+<kbd>F2</kbd> and run the built-in `restart` command**
 
-    <img :src="$withBase('/assets/img/gnome-shell-run-dialog.png')" />
+    <img src="/assets/img/gnome-shell-run-dialog.png" />
 
 ## Next Steps
 

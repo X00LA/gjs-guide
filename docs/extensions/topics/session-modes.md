@@ -24,7 +24,7 @@ documentation.
 Here is an example of a `metadata.json` for an extension that can run in the
 regular `user` mode and in the `unlock-dialog` mode (when the screen is locked).
 
-@[code json](@src/extensions/topics/session-modes/metadata.json)
+<<< @/../src/extensions/topics/session-modes/metadata.json{json}
 
 Be aware that when the session mode changes between `user` and `unlock-dialog`,
 GNOME Shell may call `disable()` and `enable()` on extensions. Extensions
@@ -36,4 +36,4 @@ background. Note that GNOME Shell may use custom user modes other than `user`,
 so the parent mode must be checked as well.
 
 
-@[code js](@src/extensions/topics/session-modes/extension.js)
+<<< @/../src/extensions/topics/session-modes/extension.js{js}

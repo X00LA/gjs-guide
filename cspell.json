@@ -19,14 +19,27 @@
         "skillset",
         "subclassing",
         "toolkits",
-        "uncollectable"
+        "uncollectable",
+        "gobject",
+        "gtype",
+        "gvalue",
+        "gvariant",
+        "prefs",
+        "gmenu",
+        "gtask",
+        "gaction",
+        "dbus",
+        "gdbus",
+        "gfile",
+        "unref"
     ],
     "flagWords": [
         "hte"
     ],
     "ignorePaths": [
         "docs/extensions/upgrading/gnome-shell-*.md",
-        "docs/guides/gtk/**/*.md"
+        "docs/guides/gtk/**/*.md",
+        "docs/public/**/*"
     ],
     "patterns": [
 		{

@@ -53,24 +53,24 @@ Below we create a `GtkLabel` and assign it to the variable `myLabel`. By assigni
 it to a variable we are "tracing" a reference to it, preventing the JS Object
 from being garbage collected and the GObject from being freed:
 
-@[code{6-8} js:no-line-numbers](@src/guides/gjs/memory-management/tracingValue.js)
+<<< @/../src/guides/gjs/memory-management/tracingValue.js{js}
 
 Because `let` has block scope, `myLabel` would stop being traced when the
 scope is left. If the GObject is not assigned to a variable in a parent scope,
 it will be collected and freed.
 
-@[code{6-28} js:no-line-numbers](@src/guides/gjs/memory-management/tracingScope.js)
+<<< @/../src/guides/gjs/memory-management/tracingScope.js{js}
 
 Other GObjects can hold a reference to GObjects, such as a container object.
 This means that even if it can not be traced from a JavaScript variable, it
 will have a positive reference count and not be freed.
 
-@[code{6-21} js:no-line-numbers](@src/guides/gjs/memory-management/tracingGObject.js)
+<<< @/../src/guides/gjs/memory-management/tracingGObject.js{js}
 
 However, if the only thing preventing a GObject from being collected is another
 GObject holding a reference, once it drops that reference it will be freed.
 
-@[code{6-18} js:no-line-numbers](@src/guides/gjs/memory-management/tracingGObjectUnref.js)
+<<< @/../src/guides/gjs/memory-management/tracingGObjectUnref.js{js}
 
 ## Use After Free
 
@@ -86,7 +86,7 @@ such an object will raise a critical error and print a stack trace to the log.
 Below is a simple example of how you can continue to trace a reference to a
 GObject that has already been freed:
 
-@[code{4-19} js:no-line-numbers](@src/guides/gjs/memory-management/tracingDestroy.js)
+<<< @/../src/guides/gjs/memory-management/tracingDestroy.js{js}
 
 ## Leaking References
 
@@ -106,7 +106,7 @@ The following example demonstrates how reference leaks often occur in
 returns the ID to the `indicator` object is collected, and we have lost our
 ability to destroy the object when `disable()` is called.
 
-@[code js](@src/guides/gjs/memory-management/extensionReferenceScope.js)
+<<< @/../src/guides/gjs/memory-management/extensionReferenceScope.js{js}
 
 Here's another example. Although the principle of the code below is
 sound, we are leaking a reference to a GObject we are responsible for (and thus
@@ -114,7 +114,7 @@ memory). The leak below is fairly easy to spot; what's important is how and why
 that reference was leaked. Mistakes like these are often easier to make and
 harder to track down.
 
-@[code js](@src/guides/gjs/memory-management/extensionReferenceId.js)
+<<< @/../src/guides/gjs/memory-management/extensionReferenceId.js{js}
 
 ::: details Having trouble to find the leak? 
 Even though the author of the code above had an intention of storing references
@@ -141,7 +141,7 @@ So in this case, the leak is caused by the main loop holding a reference to the
 source callback is invoked, it will try to access the object after it has been
 destroyed, causing a critical error.
 
-@[code js](@src/guides/gjs/memory-management/leakEventSource.js)
+<<< @/../src/guides/gjs/memory-management/leakEventSource.js{js}
 
 ### Signal Callbacks
 
@@ -156,7 +156,7 @@ after `constructor()` returns. In fact, even after we set `myObject` to `null`
 in `disable()`, the dictionary is still be traced from within the signal
 callback.
 
-@[code js](@src/guides/gjs/memory-management/leakSignalClosure.js)
+<<< @/../src/guides/gjs/memory-management/leakSignalClosure.js{js}
 
 ## Cairo
 
@@ -165,5 +165,5 @@ memory of a `CairoContext` at the end of a drawing method. This is simple to
 do, but forgetting to do it can leak a lot of memory because widgets can be
 redrawn quite often.
 
-@[code{7-15} js:no-line-numbers](@src/guides/gjs/memory-management/leakCairo.js)
+<<< @/../src/guides/gjs/memory-management/leakCairo.js{js}
 

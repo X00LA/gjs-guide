@@ -23,7 +23,7 @@ following files:
 
 ### `metadata.json`
 
-@[code json](@src/extensions/development/typescript/metadata.json)
+<<< @/../src/extensions/development/typescript/metadata.json{json}
 
 This file does not contain anything different when compared to the one created
 in the [Getting Started](creating.html#manual-creation), but is necessary for
@@ -35,7 +35,7 @@ extension management system).
 
 Attention: this file goes inside a `schemas` folder.
 
-@[code xml](@src/extensions/development/typescript/schemas/org.gnome.shell.extensions.my-extension.gschema.xml)
+<<< @/../src/extensions/development/typescript/schemas/org.gnome.shell.extensions.my-extension.gschema.xml{xml}
 
 This is a schema, as described in the [Preferences](preferences.html) section.
 It is not necessary for an extension to work, but will be used in the example to
@@ -50,7 +50,7 @@ counterparts. Create the following files:
 
 ### `package.json`
 
-@[code json](@src/extensions/development/typescript/package.json)
+<<< @/../src/extensions/development/typescript/package.json{json}
 
 In this file, it is important to set `"type": "module"`. You can set `version`
 to whatever you want, as it is not used.
@@ -68,13 +68,13 @@ npm install @girs/gjs @girs/gnome-shell
 
 ### `tsconfig.json`
 
-@[code json](@src/extensions/development/typescript/tsconfig.json)
+<<< @/../src/extensions/development/typescript/tsconfig.json{json}
 
 The TypeScript compiler configuration. Modifying it may break the build process.
 
 ### `ambient.d.ts`
 
-@[code typescript](@src/extensions/development/typescript/ambient.d.ts)
+<<< @/../src/extensions/development/typescript/ambient.d.ts{typescript}
 
 This file makes it possible to use the usual import paths in your TypeScript
 files instead of referencing `@girs/*` directly.
@@ -86,7 +86,7 @@ code. Create the following files:
 
 ### `extension.ts`
 
-@[code typescript](@src/extensions/development/typescript/extension.ts)
+<<< @/../src/extensions/development/typescript/extension.ts{typescript}
 
 Thanks to `@girs`, the TypeScript code is basically what it would be if it were
 JavaScript + type information. If you have been following the tutorial, your LSP
@@ -102,7 +102,7 @@ resulting in many calls to those methods.
 
 ### `prefs.ts`
 
-@[code typescript](@src/extensions/development/typescript/prefs.ts)
+<<< @/../src/extensions/development/typescript/prefs.ts{typescript}
 
 This is also a good example of a minimal preference pane: a default-exported
 class that extends `ExtensionPreferences` and implements
@@ -118,7 +118,7 @@ following file:
 
 ### `Makefile`
 
-@[code](@src/extensions/development/typescript/Makefile)
+<<< @/../src/extensions/development/typescript/Makefile
 
 You can now run `make` to compile your code and generate the files
 `extension.js` and `prefs.js` inside the `dist` folder. If needed, it will

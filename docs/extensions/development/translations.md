@@ -32,17 +32,17 @@ The recommended method for initializing translations is by defining the
 [`gettext-domain`] key in `metadata.json`. This allows GNOME Shell to
 automatically initialize translations when your extension is loaded.
 
-@[code json{7}](@src/extensions/development/translations/metadata.json)
+<<< @/../src/extensions/development/translations/metadata.json{7 json}
 
 Otherwise, you should call `ExtensionBase.prototype.initTranslations()` in the
 `constructor()` of your `Extension` and `ExtensionPreferences` subclasses.
 
 ::: details <code>initTranslations()</code> in <code>extension.js</code>
-@[code js{8}](@src/extensions/development/translations/initTranslationsExtension.js)
+<<< @/../src/extensions/development/translations/initTranslationsExtension.js{8 js}
 :::
 
 ::: details <code>initTranslations()</code> in <code>prefs.js</code>
-@[code js{10}](@src/extensions/development/translations/initTranslationsPreferences.js)
+<<< @/../src/extensions/development/translations/initTranslationsPreferences.js{10 js}
 :::
 
 [`gettext-domain`]: ../overview/anatomy.md#gettext-domain
@@ -84,7 +84,7 @@ method for translations.
 The translation functions are imported from the same module as the `Extension`
 base class, and `gettext()` can be aliased to `_()` at the same time.
 
-@[code js{3,23-36}](@src/extensions/development/translations/extension.js)
+<<< @/../src/extensions/development/translations/extension.js{3,23-36 js}
 
 [`printf`]: https://wikipedia.org/wiki/Printf_format_string
 [Template Literals]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Template_literals
@@ -118,7 +118,7 @@ $ xgettext --from-code=UTF-8 --output=po/example@gjs.guide.pot *.js
 ```
 
 ::: details Generated <code>example@gjs.guide.pot</code>
-@[code sh](@src/extensions/development/translations/po/example@gjs.guide.pot)
+<<< @/../src/extensions/development/translations/po/example@gjs.guide.pot{sh}
 :::
 
 Translators can use the `.pot` file to create a `.po` file translated for their

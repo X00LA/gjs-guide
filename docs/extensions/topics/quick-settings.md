@@ -20,7 +20,8 @@ and entry points for preferences to the System Menu.
 
 The following imports should be all most developers need for Quick Settings:
 
-@[code{6-9} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{6-9 js}
+
 
 ## Example Usage
 
@@ -40,13 +41,15 @@ if they choose not to add an icon.
 The `QuickSettings.SystemIndicator` class is used to manage quick settings
 items, and may also be used to display an icon:
 
-@[code{124-139} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{124-139 js}
+
 
 Add any quick settings items to the `quickSettingsItems` array, then call
 `Panel.addExternalIndicator()` to have your indicator and items added to
 an appropriate place:
 
-@[code{142-155} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{142-155 js}
+
 
 ### Basic Toggle
 
@@ -57,7 +60,8 @@ See the [`NightLightToggle`] for an example in GNOME Shell.
 The most basic quick settings item is a simple toggle button. Examples in
 GNOME Shell include *Dark Style*, *Night Light* and *Airplane Mode*.
 
-@[code{12-28} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{12-28 js}
+
 
 [`NightLightToggle`]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/status/nightLight.js
 
@@ -71,7 +75,8 @@ For features with a few more settings or options, you may want to add a submenu
 to the toggle. The `QuickSettings.QuickMenuToggle` includes a built-in
 [Popup Menu](popup-menu.md), that supports the standard menu functions:
 
-@[code{30-68} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{30-68 js}
+
 
 [`BluetoothToggle`]: https://gitlab.gnome.org/GNOME/gnome-shell/blob/main/js/ui/status/bluetooth.js
 
@@ -85,7 +90,8 @@ The quick settings API also comes with a new class for sliders, for settings
 like brightness or volume. The `QuickSettings.QuickSlider` class has a number
 of features available, demonstrated below:
 
-@[code{70-108} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{70-108 js}
+
 
 When adding the slider to the menu, you will usually want it to span two
 columns, like the default volume slider:
@@ -109,7 +115,8 @@ so consider carefully before adding more items.
 It's also possible to add action buttons to the top of the quick settings, such
 as the *Lock Screen* or *Settings* button.
 
-@[code{110-122} js](@src/extensions/topics/quick-settings/extension.js)
+<<< @/../src/extensions/topics/quick-settings/extension.js#snippet{110-122 js}
+
 
 Unlike other quick settings items, action buttons must be added manually:
 

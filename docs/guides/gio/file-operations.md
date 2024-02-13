@@ -18,7 +18,7 @@ This document uses asynchronous methods wrapped with
 [`Gio._promisify()`](../gjs/asynchronous-programming.md#promisify-helper).
 
 ::: details Copy & Paste
-@[code js](@src/guides/gio/file-operations/promisify.js)
+<<< @/../src/guides/gio/file-operations/promisify.js{js}
 :::
 
 [gfile]: https://gjs-docs.gnome.org/gio20/gio.file
@@ -30,14 +30,14 @@ Before you can create, read or write a file you need to create a `Gio.File`
 object to operate on. Below is a simple example of create a `Gio.File` instance
 for a file path:
 
-@[code js](@src/guides/gio/file-operations/gfileNewPath.js)
+<<< @/../src/guides/gio/file-operations/gfileNewPath.js{js}
 
 You can also create a `Gio.File` instance from a URI, such as `file://` URIs.
 Note that this function will never fail to return a `Gio.File` object for
 a well-formed URI, but operations on the file will only succeed if the URI type
 is supported.
 
-@[code js](@src/guides/gio/file-operations/gfileNewUri.js)
+<<< @/../src/guides/gio/file-operations/gfileNewUri.js{js}
 
 [gfilenewforpath]: https://gjs-docs.gnome.org/gio20/gio.file#method-new_for_path
 [gfilenewforuri]: https://gjs-docs.gnome.org/gio20/gio.file#method-new_for_uri
@@ -48,7 +48,8 @@ is supported.
 A `Gio.File` object is only a representation of a file. To create a regular file
 on disk, you can use [`Gio.File.create()`][gfilecreate]:
 
-@[code{0-8} js](@src/guides/gio/file-operations/gfileCreate.js)
+<<< @/../src/guides/gio/file-operations/gfileCreate.js#snippet{0-8 js}
+
 
 If the file already exists, then `Gio.File.create()` will throw an error. If you
 want to replace an existing file, use [`Gio.File.replace()`][gfilereplace]
@@ -59,19 +60,20 @@ Both `Gio.File.create()` and `Gio.File.replace()` open the file in write mode
 and return a [`Gio.FileOutputStream`][gfileoutputstream] so that you can follow
 these calls by writing to the stream:
 
-@[code{10-12} js](@src/guides/gio/file-operations/gfileCreate.js)
+<<< @/../src/guides/gio/file-operations/gfileCreate.js#snippet{10-12 js}
+
 
 To create a directory instead, you can use
 [`Gio.File.make_directory()`][gfilemakedirectory]:
 
-@[code js](@src/guides/gio/file-operations/gfileMakeDirectory.js)
+<<< @/../src/guides/gio/file-operations/gfileMakeDirectory.js{js}
 
 Note that this function will not make directories recursively, so you must use
 [`Gio.File.make_directory_with_parents()`][gfilemakedirectorywithparents] if you
 do want to do this manually. Unfortunately, there is no asynchronous version of
 this method in GIO.
 
-@[code js](@src/guides/gio/file-operations/gfileMakeDirectoryWithParents.js)
+<<< @/../src/guides/gio/file-operations/gfileMakeDirectoryWithParents.js{js}
 
 [gfilecreate]: https://gjs-docs.gnome.org/gio20/gio.file#method-create
 [gfileoutputstream]: https://gjs-docs.gnome.org/gio20/gio.fileoutputstream
@@ -92,7 +94,7 @@ To read the contents of a file, you can use
 will be a [`Uint8Array`][uint8array]. To convert this to a string, you can use
 [`TextDecoder()`][textdecoder]:
 
-@[code js](@src/guides/gio/file-operations/gfileLoadContents.js)
+<<< @/../src/guides/gio/file-operations/gfileLoadContents.js{js}
 
 [gfileloadcontents]: https://gjs-docs.gnome.org/gio20/gio.file#method-load_contents
 [textdecoder]: https://gjs-docs.gnome.org/gjs/encoding.md#textdecoder
@@ -109,7 +111,7 @@ use [`Gio.File.replace_contents_bytes_async()`][gfilereplacecontentsbytesasync].
 Not doing so may lead to file corruption if you are not very careful with the
 lifetime of the data.
 
-@[code js](@src/guides/gio/file-operations/gfileReplaceContents.js)
+<<< @/../src/guides/gio/file-operations/gfileReplaceContents.js{js}
 
 [gfilereplacecontents]: https://gjs-docs.gnome.org/gio20/gio.file#method-replace_contents
 [gfilereplacecontentsbytesasync]: https://gjs-docs.gnome.org/gio20~2.66p/gio.file#method-replace_contents_bytes_async
@@ -125,14 +127,14 @@ For example, to open file in read-only mode you can use
 [`Gio.FileInputStream`][gfileinputstream] so that you can follow this call by
 reading from the stream:
 
-@[code js](@src/guides/gio/file-operations/gfileRead.js)
+<<< @/../src/guides/gio/file-operations/gfileRead.js{js}
 
 To open file in read-write mode instead, you can use
 [`Gio.File.open_readwrite()`][gfileopenreadwrite]. This will return a
 [`Gio.FileIOStream`][gfileiostream], which holds both a `Gio.FileInputStream`
 you can use for reading and a `Gio.FileOutputStream` you can use for writing:
 
-@[code js](@src/guides/gio/file-operations/gfileOpenReadWrite.js)
+<<< @/../src/guides/gio/file-operations/gfileOpenReadWrite.js{js}
 
 There are several other comparable methods you can use, depending on what
 operations you want to perform. See the documentation for the following methods
@@ -164,13 +166,13 @@ select the correct flags for the operation you want to perform.
 Note that `Gio.File.copy()` will not copy non-empty directories, nor will it
 recursively copy files. To do that you must recursively copy files manually.
 
-@[code js](@src/guides/gio/file-operations/gfileCopy.js)
+<<< @/../src/guides/gio/file-operations/gfileCopy.js{js}
 
 If you want to move a file instead of copying it, you can use
 [`Gio.File.move()`][gfilemove]. Unlike `Gio.File.copy()`, this function can move
 entire directories of files.
 
-@[code js](@src/guides/gio/file-operations/gfileMove.js)
+<<< @/../src/guides/gio/file-operations/gfileMove.js{js}
 
 [gfilecopy]: https://gjs-docs.gnome.org/gio20/gio.file#method-copy
 [gfilecopyflags]: https://gjs-docs.gnome.org/gio20/gio.filecopyflags
@@ -181,7 +183,7 @@ entire directories of files.
 
 To delete files, you can use [`Gio.File.delete()`][gfiledelete]:
 
-@[code js](@src/guides/gio/file-operations/gfileDelete.js)
+<<< @/../src/guides/gio/file-operations/gfileDelete.js{js}
 
 Note that `Gio.File.delete()` will not delete non-empty directories, nor will it
 recursively delete files. To do that you must recursively delete files
@@ -190,7 +192,7 @@ manually.
 You may, however, use [`Gio.File.trash()`][gfiletrash] to send entire
 directories of files to the user's Trash:
 
-@[code js](@src/guides/gio/file-operations/gfileTrash.js)
+<<< @/../src/guides/gio/file-operations/gfileTrash.js{js}
 
 [gfiledelete]: https://gjs-docs.gnome.org/gio20/gio.file#method-delete
 [gfiletrash]: https://gjs-docs.gnome.org/gio20/gio.file#method-trash
@@ -216,7 +218,7 @@ For attributes in the `standard` namespace there are convenience methods like
 [`Gio.FileInfo.get_size()`][gfileinfogetsize], but others require methods like
 [`Gio.FileInfo.get_attribute_uint32()`][gfileinfogetattributeuint32].
 
-@[code js](@src/guides/gio/file-operations/gfileQueryInfo.js)
+<<< @/../src/guides/gio/file-operations/gfileQueryInfo.js{js}
 
 [gfilequeryinfo]: https://gjs-docs.gnome.org/gio20/gio.file#method-query_info
 [gfileinfo]: https://gjs-docs.gnome.org/gio20/gio.fileinfo
@@ -231,7 +233,7 @@ you're looking for. The [`Gio.File.get_child()`][gfilegetchild] and
 [`Gio.File.get_parent()`][gfilegetparent] methods take a string and return a
 `Gio.File` object for that path:
 
-@[code js](@src/guides/gio/file-operations/gfileGetChildParent.js)
+<<< @/../src/guides/gio/file-operations/gfileGetChildParent.js{js}
 
 If you don't know the files you're looking for, you can instead list the files
 and iterate them with [`Gio.File.enumerate_children()`][gfileenumeratechildren].
@@ -243,12 +245,12 @@ As of GJS 1.74 (GNOME 43), `Gio.FileEnumerator` supports the JavaScript
 asynchronous and synchronous iterator protocols, making iterating directories
 very straight-forward:
 
-@[code js](@src/guides/gio/file-operations/gfileEnumeratorIterator.js)
+<<< @/../src/guides/gio/file-operations/gfileEnumeratorIterator.js{js}
 
 The only benefit to enumerating files manually, is the ability to query
 multiple files in a single call, which may have better performance:
 
-@[code{3-} js](@src/guides/gio/file-operations/gfileEnumerator.js)
+<<< @/../src/guides/gio/file-operations/gfileEnumerator.js{3- js}
 
 [gfilegetchild]: https://gjs-docs.gnome.org/gio20/gio.file#method-get_child
 [gfilegetparent]: https://gjs-docs.gnome.org/gio20/gio.file#method-get_parent
@@ -271,7 +273,7 @@ changes.
 Be sure to review the [`Gio.FileMonitorFlags`][gfilemonitorflags] documentation,
 to select the correct flags for the operations you want to monitor.
 
-@[code js](@src/guides/gio/file-operations/gfileMonitor.js)
+<<< @/../src/guides/gio/file-operations/gfileMonitor.js{js}
 
 [gfilemonitor]: https://gjs-docs.gnome.org/gio20/gio.file#method-monitor
 [gfilemonitorobj]: https://gjs-docs.gnome.org/gio20/gio.filemonitor
@@ -291,5 +293,5 @@ Trash, deleting an entire directory of files is still a pretty common task.
 It is also useful way to demonstrate how to walk a tree of files and call a
 function on each file based on its type.
 
-@[code js](@src/guides/gio/file-operations/gfileRecursive.js)
+<<< @/../src/guides/gio/file-operations/gfileRecursive.js{js}
 

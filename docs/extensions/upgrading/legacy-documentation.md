@@ -9,7 +9,7 @@ changes to GNOME Shell. For example, how preferences worked before GTK4 and
 Adwaita, or how extensions worked before GNOME Shell began using ESModules.
 
 If you are trying to migrate an extension to a newer version of GNOME Shell,
-please see the available [Porting Guides](../README.md#porting-guides) instead.
+please see the available [Porting Guides](../#porting-guides) instead.
 
 ## Imports and Modules
 

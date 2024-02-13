@@ -83,7 +83,7 @@ Below is a fully documented implementation of a search provider class. An
 extension may implement this interface as part of its default export, so long
 as it still implements `enable()` and `disable()`.
 
-<<< @/../src/extensions/topics/search-provider/searchProvider.js{35-247 js}
+<<< @/../src/extensions/topics/search-provider/extension.js{35-247 js}
 
 ### Registration
 

@@ -19,7 +19,10 @@
         "skillset",
         "subclassing",
         "toolkits",
-        "uncollectable"
+        "uncollectable",
+        "gobject",
+        "gtype",
+        "gvalue"
     ],
     "flagWords": [
         "hte"

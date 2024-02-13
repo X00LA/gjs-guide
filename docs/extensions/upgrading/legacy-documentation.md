@@ -27,7 +27,7 @@ The basic rules of exporting with GJS's import system are that anything defined
 with `var` will be exported, while anything defined with `const` or `let` will
 NOT be exported.
 
-<<< @/../src/extensions/upgrading/legacy-documentation/importsModulesExporting.js{1- js}
+<<< @/../src/extensions/upgrading/legacy-documentation/importsModulesExporting.js{1 js}
 
 #### Importing Modules
 

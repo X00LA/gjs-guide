@@ -187,6 +187,7 @@ const upgrading = {
     collapsible: true,
 
     children: [
+    	'/extensions/upgrading/gnome-shell-46.md',
     	'/extensions/upgrading/gnome-shell-45.md',
     	'/extensions/upgrading/gnome-shell-44.md',
         '/extensions/upgrading/gnome-shell-43.md',

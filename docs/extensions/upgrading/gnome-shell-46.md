@@ -135,6 +135,17 @@ not when the alignment is set to `Clutter.ActorAlign.FILL`.
 
 `St.Button` label now defaults to plain text not Pango markup.
 
+### `Clutter.cairo` Hellpers
+
+GNOME Shell 46 dropped `Clutter.cairo` helpers. If you are using 
+`Clutter.cairo_set_source_color()` in `St.DrawingArea`, `cairo.Context` can use
+`setSourceColor()` instead (`cr.setSourceColor()`).
+
+### `Meta.Barrier.display`
+
+`Meta.Barrier.display` is now deprecated. To get the backend barrier you can use
+`global.backend` which returns `Meta.Barrier.backend`.
+
 ## GJS
 
 ### `Clutter.Container`

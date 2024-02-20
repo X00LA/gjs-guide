@@ -6,13 +6,13 @@ title: Port Extensions to GNOME Shell 43
 ## Metadata
 
 ::: tip
-There were no revelant changes to `metadata.json` in GNOME 43.
+There were no relevant changes to `metadata.json` in GNOME 43.
 :::
 
 ## Extension
 
 ::: tip
-There were no revelant changes to `extension.js` in GNOME 43.
+There were no relevant changes to `extension.js` in GNOME 43.
 :::
 
 ## GNOME Shell

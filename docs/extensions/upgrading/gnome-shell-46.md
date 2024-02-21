@@ -150,10 +150,21 @@ GNOME Shell 46 dropped `Clutter.cairo` helpers. If you are using
 
 ### `Clutter.Container`
 
+`Clutter.Container` was removed. To feature test you can do:
+
+```js
+if (Clutter.Container === undefined) {
+    console.log('No Clutter Container');
+}
+```
+
 [`Clutter.Container.add_actor()`][clutter-add-actor] and
 [`Clutter.Container.remove_actor()`][clutter-remove-actor] are deprecated and
 you should use [`Clutter.Actor.add_child()`][clutter-add-child] and
 [`Clutter.Actor.remove_child()`][clutter-remove-child] instead.
+
+So, instead of `actor-added` and `actor-removed` signals you can use
+`child-added` and `child-removed`.
 
 [clutter-add-actor]: https://gjs-docs.gnome.org/clutter13~13/clutter.container#method-add_actor
 [clutter-remove-actor]: https://gjs-docs.gnome.org/clutter13~13/clutter.container#method-remove_actor

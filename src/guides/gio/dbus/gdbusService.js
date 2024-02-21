@@ -1,7 +1,7 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 
-
+// #region interface
 const interfaceXml = `
 <node>
   <interface name="guide.gjs.Test">
@@ -18,7 +18,7 @@ const interfaceXml = `
     <property name="ReadWriteProperty" type="b" access="readwrite"/>
   </interface>
 </node>`;
-
+// #endregion interface
 
 class Service {
     // Properties

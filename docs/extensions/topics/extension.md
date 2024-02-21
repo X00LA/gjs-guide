@@ -229,7 +229,7 @@ method as its only argument, and should return a new method to replace it with.
 
 #### Example
 
-<<< @/../src/extensions/topics/extension/injectionManager.js#snippet{3-40 js}
+<<< @/../src/extensions/topics/extension/injectionManager.js#example{js}
 
 
 [`CreateOverrideFunc`]: #createoverridefunc

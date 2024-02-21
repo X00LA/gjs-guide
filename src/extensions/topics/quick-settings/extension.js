@@ -3,12 +3,14 @@ import Gio from 'gi://Gio';
 import St from 'gi://St';
 
 import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+// #region imports
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js';
+// #endregion imports
 
-
+// #region example-toggle
 const ExampleToggle = GObject.registerClass(
 class ExampleToggle extends QuickSettings.QuickToggle {
     _init(extensionObject) {
@@ -26,7 +28,9 @@ class ExampleToggle extends QuickSettings.QuickToggle {
             Gio.SettingsBindFlags.DEFAULT);
     }
 });
+// #endregion example-toggle
 
+// #region example-menu-toggle
 const ExampleMenuToggle = GObject.registerClass(
 class ExampleMenuToggle extends QuickSettings.QuickMenuToggle {
     _init(extensionObject) {
@@ -66,7 +70,9 @@ class ExampleMenuToggle extends QuickSettings.QuickMenuToggle {
         this.menu._settingsActions[extensionObject.uuid] = settingsItem;
     }
 });
+// #endregion example-menu-toggle
 
+// #region example-slider
 const ExampleSlider = GObject.registerClass(
 class ExampleSlider extends QuickSettings.QuickSlider {
     _init(extensionObject) {
@@ -106,7 +112,9 @@ class ExampleSlider extends QuickSettings.QuickSlider {
         this._settings.set_uint('slider-value', percent);
     }
 });
+// #endregion example-slider
 
+// #region example-button
 const ExampleButton = GObject.registerClass(
 class ExampleButton extends QuickSettings.QuickSettingsItem {
     _init() {
@@ -120,7 +128,9 @@ class ExampleButton extends QuickSettings.QuickSettingsItem {
         this.connect('clicked', () => console.log('activated'));
     }
 });
+// #endregion example-button
 
+// #region example-indicator
 const ExampleIndicator = GObject.registerClass(
 class ExampleIndicator extends QuickSettings.SystemIndicator {
     _init(extensionObject) {
@@ -137,8 +147,9 @@ class ExampleIndicator extends QuickSettings.SystemIndicator {
             Gio.SettingsBindFlags.DEFAULT);
     }
 });
+// #endregion example-indicator
 
-
+// #region example-extension
 export default class ExampleExtension extends Extension {
     enable() {
         this._indicator = new ExampleIndicator(this);
@@ -153,3 +164,4 @@ export default class ExampleExtension extends Extension {
         this._indicator = null;
     }
 }
+// #endregion example-extension

@@ -7,6 +7,7 @@ import Gio from 'gi://Gio';
 /*
  * Variables and Exports
  */
+// #region variable-mutability
 const elementCount = 10;
 const elements = [];
 
@@ -15,8 +16,10 @@ for (let i = 0; i < elementCount; i++)
 
 for (const element of elements)
     console.log(`Element #${element + 1}`);
+// #endregion variable-mutability
 
 
+// #region variable-exports
 export const PUBLIC_CONSTANT = 100;
 
 export const PublicObject = GObject.registerClass(
@@ -24,11 +27,13 @@ class PublicObject extends GObject.Object {
     frobnicate() {
     }
 });
+// #endregion variable-exports
 
 
 /*
  * Classes and Functions
  */
+// #region class-definition
 class MyObject {
     frobnicate() {
     }
@@ -44,8 +49,10 @@ class MySubclass extends GObject.Object {
     frobnicate() {
     }
 });
+// #endregion class-definition
 
 
+// #region arrow-functions
 class MyClock {
     constructor() {
         this._settings = new Gio.Settings({
@@ -64,3 +71,5 @@ class MyClock {
         this.showWeekdays = this._settings.get_boolean('clock-show-weekdays');
     }
 }
+// #endregion arrow-functions
+

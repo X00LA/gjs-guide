@@ -1,8 +1,10 @@
 const {Gio, GObject} = imports.gi;
 
+// #region imports
 const Main = imports.ui.main;
 const PopupMenu = imports.ui.popupMenu;
 const QuickSettings = imports.ui.quickSettings;
+// #endregion imports
 
 // This are the live instances of the Quick Settings menu and action area
 const QuickSettingsMenu = Main.panel.statusArea.quickSettings;
@@ -11,6 +13,7 @@ const QuickSettingsActions = QuickSettingsMenu._system._indicator.child;
 const ExtensionUtils = imports.ui.misc.extensionUtils;
 
 
+// #region menu-placement
 function addQuickSettingsItems(items) {
     // Add the items with the built-in function
     QuickSettingsMenu._addItems(items);
@@ -21,8 +24,10 @@ function addQuickSettingsItems(items) {
             QuickSettingsMenu._backgroundApps.quickSettingsItems[0]);
     }
 }
+// #endregion menu-placement
 
 
+// #region basic-toggle
 const ExampleToggle = GObject.registerClass(
 class ExampleToggle extends QuickSettings.QuickToggle {
     _init() {
@@ -43,7 +48,9 @@ class ExampleToggle extends QuickSettings.QuickToggle {
             Gio.SettingsBindFlags.DEFAULT);
     }
 });
+// #endregion basic-toggle
 
+// #region toggle-menu
 const ExampleMenuToggle = GObject.registerClass(
 class ExampleMenuToggle extends QuickSettings.QuickMenuToggle {
     _init() {
@@ -75,7 +82,9 @@ class ExampleMenuToggle extends QuickSettings.QuickMenuToggle {
         this.menu._settingsActions[Extension.uuid] = settingsItem;
     }
 });
+// #endregion toggle-menu
 
+// #region slider
 const ExampleSlider = GObject.registerClass(
 class ExampleSlider extends QuickSettings.QuickSlider {
     _init() {
@@ -111,7 +120,9 @@ class ExampleSlider extends QuickSettings.QuickSlider {
         this._settings.set_uint('feature-range', percent);
     }
 });
+// #endregion slider
 
+// #region action-button
 const FeatureButton = GObject.registerClass(
 class FeatureButton extends QuickSettings.QuickSettingsItem {
     _init() {
@@ -128,7 +139,9 @@ class FeatureButton extends QuickSettings.QuickSettingsItem {
         QuickSettingsActions.add_child(this);
     }
 });
+// #endregion action-button
 
+// #region indicator
 const ExampleIndicator = GObject.registerClass(
 class ExampleIndicator extends QuickSettings.SystemIndicator {
     _init() {
@@ -157,8 +170,10 @@ class ExampleIndicator extends QuickSettings.SystemIndicator {
         QuickSettingsMenu._addItems(this.quickSettingsItems);
     }
 });
+// #endregion indicator
 
 
+// #region extension
 class Extension {
     enable() {
         this._indicator = new ExampleIndicator();
@@ -173,3 +188,4 @@ class Extension {
 function init() {
     return new Extension();
 }
+// #endregion extension

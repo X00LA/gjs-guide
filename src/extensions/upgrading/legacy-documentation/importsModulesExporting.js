@@ -1,4 +1,5 @@
 /* eslint-disable func-style */
+// #region snippet
 /* exported: exportedFunction, exportedFunctionWrapper, ExportedClass */
 
 // Any imports this module needs itself must also be imported here
@@ -36,3 +37,4 @@ var ExportedClass = class ExportedClass extends _PrivateClass {
         Object.assign(this, params);
     }
 };
+// #endregion snippet

@@ -122,9 +122,11 @@ See the examples for [`Extension`](#example-1) and
 :::
 
 Using `Extension` static methods:
+
 <<< @/../src/extensions/topics/extension/extensionBaseExtension.js{js}
 
 Using `ExtensionPreferences` static methods:
+
 <<< @/../src/extensions/topics/extension/extensionBasePreferences.js{js}
 
 ### `Extension`
@@ -229,7 +231,7 @@ method as its only argument, and should return a new method to replace it with.
 
 #### Example
 
-<<< @/../src/extensions/topics/extension/injectionManager.js#snippet{3-40 js}
+<<< @/../src/extensions/topics/extension/injectionManager.js#example{js}
 
 
 [`CreateOverrideFunc`]: #createoverridefunc

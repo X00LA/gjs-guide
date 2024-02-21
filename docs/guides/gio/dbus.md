@@ -334,7 +334,7 @@ Now that we know how to own a well-known name, let's get to exporting our
 service interface. We'll use the same XML definition from the earlier example,
 since it has one of everything:
 
-<<< @/../src/guides/gio/dbus/gdbusService.js#snippet{5-20 js}
+<<< @/../src/guides/gio/dbus/gdbusService.js#interface{js}
 
 
 GJS provides a convenience function for creating a service, which takes an XML

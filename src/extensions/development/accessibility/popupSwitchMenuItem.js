@@ -5,7 +5,7 @@ import St from 'gi://St';
 
 import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-
+// #region example-switch
 const Switch = GObject.registerClass({
     Properties: {
         'state': GObject.ParamSpec.boolean(
@@ -45,8 +45,9 @@ const Switch = GObject.registerClass({
         this.state = !this.state;
     }
 });
+// #endregion example-switch
 
-
+// #region example-popup-switch-menu-item
 const PopupSwitchMenuItem = GObject.registerClass({
     Signals: {'toggled': {param_types: [GObject.TYPE_BOOLEAN]}},
 }, class PopupSwitchMenuItem extends PopupBaseMenuItem {
@@ -136,3 +137,4 @@ const PopupSwitchMenuItem = GObject.registerClass({
         }
     }
 });
+// #endregion example-popup-switch-menu-item

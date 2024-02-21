@@ -1,6 +1,6 @@
 import GObject from 'gi://GObject';
 
-
+// #region snippet
 const SubclassOne = GObject.registerClass({
 }, class SubclassOne extends GObject.Object {
 });
@@ -15,3 +15,4 @@ console.log(SubclassOne.$gtype.name);
 
 // expected output: 'CustomName'
 console.log(SubclassTwo.$gtype.name);
+// #endregion snippet

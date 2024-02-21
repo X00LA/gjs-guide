@@ -4,7 +4,7 @@ import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extension
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Panel} from 'resource:///org/gnome/shell/ui/panel.js';
 
-
+// #region example
 export default class ExampleExtension extends Extension {
     enable() {
         this._injectionManager = new InjectionManager();
@@ -35,3 +35,4 @@ export default class ExampleExtension extends Extension {
         this._injectionManager = null;
     }
 }
+// #endregion example

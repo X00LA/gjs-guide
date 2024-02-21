@@ -1,9 +1,11 @@
+// #region imports
 import St from 'gi://St';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+// #endregion imports
 
-
+// #region create-icon
 /**
  * Create an icon for a search result.
  *
@@ -13,8 +15,9 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
  * @param {number} size - The requested size of the icon
  * @returns {Clutter.Actor} An icon
  */
+// #endregion create-icon
 
-
+// #region result-meta
 /**
  * @typedef ResultMeta
  * @type {object}
@@ -24,7 +27,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
  * @property {string} [clipboardText] - optional clipboard content
  * @property {CreateIcon} createIcon - creates an icon for the result
  */
-
+// #endregion result-meta
 
 /**
  * A base class for search providers.
@@ -32,6 +35,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
  * An extension may implement this interface as part of its default export,
  * so long as it still implements `enable()` and `disable()`.
  */
+// #region search-provider
 class SearchProvider {
     constructor(extension) {
         this._extension = extension;
@@ -245,8 +249,9 @@ class SearchProvider {
         return results.slice(0, maxResults);
     }
 }
+// #endregion search-provider
 
-
+// #region registration
 export default class ExampleExtension extends Extension {
     enable() {
         this._provider = new SearchProvider(this);
@@ -258,3 +263,4 @@ export default class ExampleExtension extends Extension {
         this._provider = null;
     }
 }
+// #endregion registration

@@ -42,35 +42,35 @@
         "docs/public/**/*"
     ],
     "patterns": [
-		{
-			"name": "htmlCode",
-			"pattern": "/<code>[^<]*<\\/code>/gi"
+        {
+            "name": "htmlCode",
+            "pattern": "/<code>[^<]*<\\/code>/gi"
         },
         {
             "name": "htmlMiscellaneous",
             "pattern": "/<[^>]*>/g"
         },
-		{
-			"name": "markdownCodeBlock",
-			"pattern": "/```[\\s\\S]*?```(?=\\n|$)/gi"
-		},
-		{
-			"name": "markdownInlineCode",
-			"pattern": "/`[^`]*`/gi"
-		},
-		{
-			"name": "nounAbbreviation",
-			"pattern": "/\\b([A-Z]+)\\b/g"
-		},
-		{
-			"name": "nounLibrary",
-			"pattern": "/\\b(lib[a-z]+)\\b/g"
-		},
-		{
-			"name": "nounProper",
-			"pattern": "/(?:\\s*\\b([A-Z][a-z]+)\\b)+/g"
-		}
-	],
+        {
+            "name": "markdownCodeBlock",
+            "pattern": "/```[\\s\\S]*?```(?=\\n|$)/gi"
+        },
+        {
+            "name": "markdownInlineCode",
+            "pattern": "/`[^`]*`/gi"
+        },
+        {
+            "name": "nounAbbreviation",
+            "pattern": "/\\b([A-Z]+)\\b/g"
+        },
+        {
+            "name": "nounLibrary",
+            "pattern": "/\\b(lib[a-z]+)\\b/g"
+        },
+        {
+            "name": "nounProper",
+            "pattern": "/(?:\\s*\\b([A-Z][a-z]+)\\b)+/g"
+        }
+    ],
     "languageSettings": [
         {
             "languageId": "markdown",

@@ -120,3 +120,4 @@ GObject.ParamSpec.jsobject(
     'A property holding a JavaScript object',
     GObject.ParamFlags.READWRITE);
 // #endregion jsobject
+

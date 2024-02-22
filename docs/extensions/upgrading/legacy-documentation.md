@@ -27,7 +27,7 @@ The basic rules of exporting with GJS's import system are that anything defined
 with `var` will be exported, while anything defined with `const` or `let` will
 NOT be exported.
 
-<<< @/../src/extensions/upgrading/legacy-documentation/importsModulesExporting.js{1 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/importsModulesExporting.js#snippet{js}
 
 #### Importing Modules
 
@@ -174,7 +174,7 @@ referenced in the [`js/ui/status/`] directory.
 
 These are the relevant imports and class instances for Quick Settings:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{3-9 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#imports{js}
 
 
 #### Basic Toggle
@@ -187,20 +187,20 @@ property will continue to work, except as a construct property.
 Here is an example of a simple on/off toggle, similar to what the Night Light
 uses in GNOME Shell:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{26-45 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#basic-toggle{js}
 
 
 You may also want your extension to show a panel indicator when the feature is
 enabled. The `QuickSettings.SystemIndicator` class is used to display an icon
 and also manages quick setting items:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{132-159 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#indicator{js}
 
 
 Since the code for adding the indicator and toggle item is contained in the
 `FeatureIndicator` class, the code for the extension is quite simple:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{162-175 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#extension{js}
 
 
 #### Toggle Menu
@@ -214,7 +214,7 @@ For features with a few more settings or options, you may want to add a submenu
 to the toggle. The `QuickSettings.QuickMenuToggle` includes a built-in
 [Popup Menu](../topics/popup-menu.md), that supports the standard menu functions:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{47-77 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#toggle-menu{js}
 
 
 #### Slider
@@ -223,7 +223,7 @@ The quick settings API also comes with a new class for sliders, for settings
 like brightness or volume. The `QuickSettings.QuickSlider` class is fairly
 straight forward to use:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{79-113 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#slider{js}
 
 
 When adding the slider to the menu, you will usually want it to span two
@@ -242,7 +242,7 @@ as the *Lock Screen* or *Settings* button. Note that this is a very prominent
 location in the UI with limited space, so you should consider carefully before
 adding more buttons here.
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{115-130 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#action-button{js}
 
 
 #### Menu Placement
@@ -252,14 +252,14 @@ which looks different from the other tiles. If you want your toggle placed above
 the *Background Apps* menu (or any other widget), you can move it after adding
 it with the built-in function:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#snippet{14-23 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/quickSettings44.js#menu-placement{js}
 
 
 
 ## Search Provider
 
 ::: tip
-This documentation covers Quick Settings for GNOME 43 to GNOME 44, since there
+This documentation covers Search Providers for GNOME 43 to GNOME 44, since there
 were no breaking changes between those releases.
 :::
 
@@ -269,9 +269,9 @@ search providers, which may each return a set of search results.
 
 #### Imports
 
-These are the relevant imports and class instances for Quick Settings:
+These are the relevant imports and class instances for Search Providers:
 
-<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{1-6 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#imports{js}
 
 
 #### `ResultMeta`
@@ -280,7 +280,7 @@ The `ResultMeta` object is a light-weight metadata object, used to represent a
 search result in the search view. Search providers must return objects of this
 type when `SearchProvider.prototype.getResultMetas()` is called.
 
-<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{9-17 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#result-meta{js}
 
 
 The `id` is the result identifier, as returned by the provider.
@@ -329,14 +329,14 @@ used by GNOME Shell to populate the results displayed to the user.
 Search providers are constructed and then [registered](#registration) with GNOME
 Shell, before they start receiving search requests.
 
-<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{20-228 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#search-provider{js}
 
 
 Search providers from GNOME Shell extensions must be registered before they
 become active. Registration should be performed in the `enable()` function and
 then later unregistered in `disable()`.
 
-<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#snippet{231-248 js}
+<<< @/../src/extensions/upgrading/legacy-documentation/searchProvider43.js#extension{js}
 
 
 

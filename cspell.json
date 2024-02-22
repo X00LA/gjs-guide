@@ -69,6 +69,10 @@
         {
             "name": "nounProper",
             "pattern": "/(?:\\s*\\b([A-Z][a-z]+)\\b)+/g"
+        },
+        {
+            "name": "vitepressSnippet",
+            "pattern": "/<<< @.*/gi"
         }
     ],
     "languageSettings": [
@@ -81,7 +85,8 @@
                 "markdownInlineCode",
                 "nounAbbreviation",
                 "nounLibrary",
-                "nounProper"
+                "nounProper",
+                "vitepressSnippet"
             ]
         }
     ]

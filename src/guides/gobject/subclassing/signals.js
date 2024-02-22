@@ -196,3 +196,4 @@ accumulatorExample.connect('example-signal', () => {
  */
 accumulatorExample.emit('example-signal');
 // #endregion accumulator-connect
+

@@ -16,3 +16,4 @@ console.log(SubclassOne.$gtype.name);
 // expected output: 'CustomName'
 console.log(SubclassTwo.$gtype.name);
 // #endregion snippet
+

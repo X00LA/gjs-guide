@@ -39,3 +39,4 @@ export default class ExampleExtension extends Extension {
     }
 }
 // #endregion example
+

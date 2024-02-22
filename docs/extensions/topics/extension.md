@@ -122,9 +122,11 @@ See the examples for [`Extension`](#example-1) and
 :::
 
 Using `Extension` static methods:
+
 <<< @/../src/extensions/topics/extension/extensionBaseExtension.js{js}
 
 Using `ExtensionPreferences` static methods:
+
 <<< @/../src/extensions/topics/extension/extensionBasePreferences.js{js}
 
 ### `Extension`

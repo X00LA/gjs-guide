@@ -1,11 +1,14 @@
+// #region imports
 const {St} = imports.gi;
 
 const Main = imports.ui.main;
 
 // This is the live instance of the Search Results view
 const SearchResults = Main.overview._overview._controls._searchController._searchResults;
+// #endregion imports
 
 
+// #region result-meta
 /**
  * @typedef ResultMeta
  * @type {object}
@@ -15,8 +18,10 @@ const SearchResults = Main.overview._overview._controls._searchController._searc
  * @property {string} [clipboardText] - optional clipboard content
  * @property {Function} createIcon - creates an icon for the result
  */
+// #endregion result-meta
 
 
+// #region search-provider
 class SearchProvider {
     /**
      * The application of the provider.
@@ -226,8 +231,10 @@ class SearchProvider {
         return results.slice(0, maxResults);
     }
 }
+// #endregion search-provider
 
 
+// #region extension
 class Extension {
     enable() {
         this._provider = new SearchProvider();
@@ -246,3 +253,4 @@ class Extension {
 function init() {
     return new Extension();
 }
+// #endregion extension

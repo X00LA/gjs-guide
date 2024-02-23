@@ -20,7 +20,6 @@ const gjs = {
       link: '/guides/gjs/asynchronous-programming.md',
     },
     { text: 'Style Guide', link: '/guides/gjs/style-guide.md' },
-    { text: 'Legacy Class Syntax', link: '/guides/gjs/legacy-class-syntax.md' },
     { text: 'Memory Management', link: '/guides/gjs/memory-management.md' },
   ],
 } satisfies DefaultTheme.SidebarItem;
@@ -44,6 +43,7 @@ const gobject = {
     { text: 'Subclassing', link: '/guides/gobject/subclassing.md' },
     { text: 'GType', link: '/guides/gobject/gtype.md' },
     { text: 'GValue', link: '/guides/gobject/gvalue.md' },
+    { text: 'Advanced', link: '/guides/gobject/advanced.md' },
   ],
 } satisfies DefaultTheme.SidebarItem;
 
@@ -136,7 +136,7 @@ const development = {
   collapsed: false,
 
   items: [
-    { text: 'Creating', link: '/extensions/development/creating.md' },
+    { text: 'Getting Started', link: '/extensions/development/creating.md' },
     { text: 'Translations', link: '/extensions/development/translations.md' },
     { text: 'Preferences', link: '/extensions/development/preferences.md' },
     { text: 'Accessibility', link: '/extensions/development/accessibility.md' },
@@ -145,6 +145,7 @@ const development = {
       text: 'Targeting Older GNOME',
       link: '/extensions/development/targeting-older-gnome.md',
     },
+    { text: 'TypeScript and LSP', link: '/extensions/development/typescript.md' },
   ],
 } satisfies DefaultTheme.SidebarItem;
 

@@ -921,7 +921,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^18.0.0":
+"@types/node@npm:^18.19.0":
   version: 18.19.18
   resolution: "@types/node@npm:18.19.18"
   dependencies:
@@ -2813,7 +2813,7 @@ __metadata:
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
     "@orama/plugin-vitepress": ^2.0.5
-    "@types/node": ^18.0.0
+    "@types/node": ^18.19.0
     typescript: 5.3.3
     vitepress: ^1.0.0-rc.42
   languageName: unknown

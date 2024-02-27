@@ -45,16 +45,19 @@
 
  :root {
   --c-brand: #4a86cf;
+  --c-brand-text: #404040;
+  --c-brand-hover: #5fa1f1;
+  --c-brand-trans: #4a86cf43;
 
   --vp-c-default-1: var(--vp-c-gray-1);
   --vp-c-default-2: var(--vp-c-gray-2);
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  --vp-c-brand-1: var(--c-brand);
+  --vp-c-brand-1: var(--c-brand-text);
   --vp-c-brand-2: var(--c-brand);
-  --vp-c-brand-3: var(--c-brand);
-  --vp-c-brand-soft: var(--c-brand);
+  --vp-c-brand-3: var(--c-brand-hover);
+  --vp-c-brand-soft: var(--c-brand-trans);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-2: var(--vp-c-brand-2);

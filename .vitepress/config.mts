@@ -8,6 +8,7 @@ import navbar from './navbar.mts';
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: 'GNOME JavaScript',
+  base: process.env.VITEPRESS_BASE_URL ?? '/',
   description: 'A Guide To GNOME JavaScript!',
   srcDir: 'docs',
   outDir: 'public',

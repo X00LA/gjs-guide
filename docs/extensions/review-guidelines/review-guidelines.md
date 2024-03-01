@@ -152,10 +152,6 @@ For extensions that include a GSettings Schema:
 - The Schema XML file **MUST** be included in the extension ZIP file.
 - The Schema XML filename **MUST** follow pattern of `<schema-id>.gschema.xml`.
 
-### Gtk and Gdk imports
-
-Extensions supporting GNOME Shell 45 and later **MUST NOT** import `Gtk` and `Gdk` to the shell process.
-
 ## Legal Restrictions
 
 ### Licensing

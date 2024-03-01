@@ -6,13 +6,9 @@ import {Panel} from 'resource:///org/gnome/shell/ui/panel.js';
 
 
 export default class ExampleExtension extends Extension {
-    constructor(metadata) {
-        super(metadata);
-
-        this._injectionManager = new InjectionManager();
-    }
-
     enable() {
+        this._injectionManager = new InjectionManager();
+
         // Overriding a method with an *arrow function*
         this._injectionManager.overrideMethod(Panel.prototype, 'toggleCalendar',
             originalMethod => {
@@ -36,5 +32,6 @@ export default class ExampleExtension extends Extension {
 
     disable() {
         this._injectionManager.clear();
+        this._injectionManager = null;
     }
 }

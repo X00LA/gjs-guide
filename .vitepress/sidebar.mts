@@ -60,18 +60,26 @@ const gio = {
 } satisfies DefaultTheme.SidebarItem;
 
 /**
- * GTK3 sub-section
+ * GTK4 sub-section
  */
 
 const gtk4 = {
   text: 'GTK4',
   items: [
     {
+      text: 'Gnome Developer Getting Started',
+      link: 'https://developer.gnome.org/documentation/tutorials/beginners/getting_started.html',
+    },
+    {
       text: 'GTK4 Book',
       link: 'https://rmnvgr.gitlab.io/gtk4-gjs-book/',
     },
   ],
 } satisfies DefaultTheme.SidebarItem;
+
+/**
+ * GTK3 sub-section
+ */
 
 const gtk3 = {
   text: 'GTK3',
@@ -145,7 +153,10 @@ const development = {
       text: 'Targeting Older GNOME',
       link: '/extensions/development/targeting-older-gnome.md',
     },
-    { text: 'TypeScript and LSP', link: '/extensions/development/typescript.md' },
+    {
+      text: 'TypeScript and LSP',
+      link: '/extensions/development/typescript.md',
+    },
   ],
 } satisfies DefaultTheme.SidebarItem;
 

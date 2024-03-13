@@ -131,6 +131,14 @@ preferences process.
 These libraries are only for use in the GNOME Shell process (`extension.js`)
 and will conflict with `Gtk` and other libraries.
 
+### Avoid interfering with the Extension System
+
+Extensions which modify, reload or interact with other extensions or the
+extension system are generally discouraged.
+
+While not strictly prohibited, these extensions will be reviewed on a
+case-by-case basis and may be rejected at the reviewer's discretion.
+
 ### Code must not be obfuscated
 
 Extension code **MUST** be readable and reviewable JavaScript.

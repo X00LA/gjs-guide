@@ -3,10 +3,6 @@ title: Port Extensions to GNOME Shell 46
 ---
 # Port Extensions to GNOME Shell 46
 
-::: warning
-This page may get updated in case we have more changes in GNOME Shell 46.
-:::
-
 ## Metadata
 
 ::: tip

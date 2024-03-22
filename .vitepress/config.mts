@@ -20,7 +20,7 @@ export default defineConfig({
   },
   themeConfig: {
     siteTitle: false,
-    logo: '/logo.svg',
+    logo: { light: '/logo.svg', dark: '/logo-dark.svg' },
     // https://vitepress.dev/reference/default-theme-config
     nav: navbar,
     footer: {

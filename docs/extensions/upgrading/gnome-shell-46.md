@@ -142,6 +142,11 @@ GNOME Shell 46 dropped `Clutter.cairo` helpers. If you are using
 `Meta.Barrier.display` is now deprecated. To get the backend barrier you can use
 `global.backend` which returns `Meta.Barrier.backend`.
 
+### `Shell.BlurEffect`
+
+The `sigma` in `Shell.BlurEffect` should be replaced by `radius`.
+Since the sigma value is `radius / 2.0`, the `radius` value will be `sigma * 2.0`.
+
 ## GJS
 
 ### `Clutter.Container`

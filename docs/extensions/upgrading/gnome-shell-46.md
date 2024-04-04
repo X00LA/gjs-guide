@@ -167,8 +167,13 @@ you should use [`Clutter.Actor.add_child()`][clutter-add-child] and
 So, instead of `actor-added` and `actor-removed` signals you can use
 `child-added` and `child-removed`.
 
+### `Gio.UnixInputStream`
+
+`Gio.UnixInputStream` is moved to [GioUnix] and you should use `GioUnix.InputStream` instead.
+
 [clutter-add-actor]: https://gjs-docs.gnome.org/clutter13~13/clutter.container#method-add_actor
 [clutter-remove-actor]: https://gjs-docs.gnome.org/clutter13~13/clutter.container#method-remove_actor
 [clutter-add-child]: https://gjs-docs.gnome.org/clutter13~13/clutter.actor#method-add_child
 [clutter-remove-child]: https://gjs-docs.gnome.org/clutter13~13/clutter.actor#method-remove_child
+[GioUnix]: https://gjs-docs.gnome.org/giounix20~2.0/
 

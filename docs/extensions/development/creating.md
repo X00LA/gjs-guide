@@ -34,7 +34,7 @@ $ gnome-extensions create --interactive
 
 1. **Choose a name:**
 
-   ```sh:no-line-numbers
+   ```no-line-numbers
    Name should be a very short (ideally descriptive) string.
    Examples are: “Click To Focus”, “Adblock”, “Shell Window Shrinker”
    Name: Example Extension
@@ -42,7 +42,7 @@ $ gnome-extensions create --interactive
 
 2. **Choose a description:**
 
-   ```sh:no-line-numbers
+   ```no-line-numbers
    Description is a single-sentence explanation of what your extension does.
    Examples are: “Make windows visible on click”, “Block advertisement popups”, “Animate windows shrinking on minimize”
    Description: An example extension
@@ -50,7 +50,7 @@ $ gnome-extensions create --interactive
 
 3. **Choose a UUID for your extension:**
 
-   ```sh:no-line-numbers
+   ```no-line-numbers
    UUID is a globally-unique identifier for your extension.
    This should be in the format of an email address (clicktofocus@janedoe.example.com)
    UUID: example@gjs.guide
@@ -58,7 +58,7 @@ $ gnome-extensions create --interactive
 
 4. **Choose the starting template:**
 
-   ```sh:no-line-numbers
+   ```no-line-numbers
    Choose one of the available templates:
    1) Plain       –  An empty extension
    2) Indicator   –  Add an icon to the top bar
@@ -67,7 +67,7 @@ $ gnome-extensions create --interactive
 
 The whole process looks like this on the command line:
 
-```sh:no-line-numbers
+```no-line-numbers
 $ gnome-extensions create --interactive
 Name should be a very short (ideally descriptive) string.
 Examples are: “Click To Focus”, “Adblock”, “Shell Window Shrinker”

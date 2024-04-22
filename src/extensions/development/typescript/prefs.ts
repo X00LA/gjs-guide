@@ -11,7 +11,7 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
 
     const page = new Adw.PreferencesPage({
       title: _('General'),
-      icon_name: 'dialog-information-symbolic',
+      iconName: 'dialog-information-symbolic',
     });
 
     const animationGroup = new Adw.PreferencesGroup({
@@ -38,7 +38,7 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
       adjustment: new Gtk.Adjustment({
         lower: 0,
         upper: 1000,
-        step_increment: 1
+        stepIncrement: 1
       })
     });
     paddingGroup.add(paddingInner);

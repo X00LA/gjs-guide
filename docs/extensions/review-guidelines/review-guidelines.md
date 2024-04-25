@@ -158,6 +158,16 @@ used for important messages and errors.
 If a reviewer determines that an extension is writing excessively to the log,
 the extension will be rejected.
 
+### Extensions should not force dispose a GObject
+
+Extensions **SHOULD NOT** call [`GObject.Object.run_dispose()`] unless
+absolutely necessary.
+
+If absolutely necessary, any call to this method **MUST** have a comment
+explaining the real-world situation that makes it a requirement.
+
+[`GObject.Object.run_dispose()`]: https://gjs-docs.gnome.org/gobject20/gobject.object#method-run_dispose
+
 ### Scripts and Binaries
 
 Use of external scripts and binaries is strongly discouraged. In cases where

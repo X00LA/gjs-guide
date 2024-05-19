@@ -20,6 +20,7 @@ const interfaceXml = `
 </node>`;
 // #endregion interface
 
+// #region service
 class Service {
     // Properties
     get ReadOnlyProperty() {
@@ -59,8 +60,9 @@ class Service {
             new GLib.Variant('(sb)', ['string', true]));
     }
 }
+// #endregion service
 
-
+// #region usage
 let serviceInstance = null;
 let exportedObject = null;
 
@@ -91,3 +93,4 @@ const ownerId = Gio.bus_own_name(
     onBusAcquired,
     onNameAcquired,
     onNameLost);
+// #endregion usage

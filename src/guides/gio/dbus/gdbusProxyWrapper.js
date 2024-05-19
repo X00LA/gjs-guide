@@ -1,6 +1,6 @@
 import Gio from 'gi://Gio';
 
-
+// #region create
 const interfaceXml = `
 <node>
   <interface name="guide.gjs.Test">
@@ -21,8 +21,10 @@ const interfaceXml = `
 
 // Pass the XML string to create a proxy class for that interface
 const TestProxy = Gio.DBusProxy.makeProxyWrapper(interfaceXml);
+// #endregion create
 
 
+// #region construct
 // Synchronous, blocking method
 const proxySync = TestProxy(Gio.DBus.session, 'guide.gjs.Test',
     '/guide/gjs/Test');
@@ -52,8 +54,10 @@ try {
 } catch (e) {
     logError(e, 'Constructing proxy');
 }
+// #endregion construct
 
 
+// #region usage
 // Properties work just like regular JavaScript object properties:
 log(`ReadOnlyProperty: ${proxy.ReadOnlyProperty}`);
 log(`ReadWriteProperty: ${proxy.ReadWriteProperty}`);
@@ -104,3 +108,4 @@ const handlerId = proxy.connectSignal('TestSignal', (_proxy, nameOwner, args) =>
 
     proxy.disconnectSignal(handlerId);
 });
+// #endregion usage

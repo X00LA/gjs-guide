@@ -2,6 +2,7 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 
 
+// #region action
 // This is the most basic an action can be. It has a name and can be activated
 // with no parameters, which results in the callback being invoked.
 const basicAction = new Gio.SimpleAction({
@@ -32,8 +33,10 @@ const stateAction = new Gio.SimpleAction({
 stateAction.connect('notify::state', (action, _pspec) => {
     console.log(`${action.name} changed: ${action.state.print(true)}`);
 });
+// #endregion action
 
 
+// #region action-group
 // Adding actions to an action group
 const actionGroup = new Gio.SimpleActionGroup();
 actionGroup.add_action(basicAction);
@@ -49,3 +52,4 @@ const groupId = connection.export_action_group('/guide/gjs/Test',
 
 // Once exported, action groups can be unexported using the returned ID
 connection.unexport_action_group(groupId);
+// #endregion action-group

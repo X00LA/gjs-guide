@@ -305,11 +305,24 @@ Here are examples for both synchronous and asynchronous construction:
 #### Using a Proxy Wrapper
 
 With our proxy wrapper class, we can create a `Gio.DBusProxy` that has methods,
-properties and signals all set up for us. Below are some examples of how to use
-a proxy created from a wrapper:
+properties and signals all set up for us.
 
-<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js#usage{js}
+Methods are defined for three variants: a synchronous variant, asynchronous
+with callback, and a variant that returns a `Promise`:
 
+<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js#methods{js}
+
+Properties work like native JavaScript properties and you can watch the
+[`g-properties-changed`] signal to be notified of changes:
+
+<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js#properties{js}
+
+Signals are connected and disconnected with the functions `connectSignal()`
+and `disconnectSignal()`, so they don't conflict with the GObject methods:
+
+<<< @/../src/guides/gio/dbus/gdbusProxyWrapper.js#signals{js}
+
+[`g-properties-changed`]: https://gjs-docs.gnome.org/gio20/gio.dbusproxy#signal-g-properties-changed
 
 ## Services
 

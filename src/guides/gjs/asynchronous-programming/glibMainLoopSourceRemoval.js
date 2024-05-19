@@ -23,4 +23,4 @@ const removeId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
     return GLib.SOURCE_REMOVE;
 });
 
-loop.run();
+await loop.runAsync();

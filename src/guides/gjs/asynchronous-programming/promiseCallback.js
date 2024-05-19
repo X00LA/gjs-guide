@@ -32,4 +32,4 @@ unreliablePromise().then(result => {
 unreliablePromise().catch(logError);
 
 
-loop.run();
+await loop.runAsync();

@@ -12,6 +12,6 @@ const sourceId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
 log('Starting the main loop');
 
 // This function will return when GLib.MainLoop.quit() is called
-loop.run();
+await loop.runAsync();
 
 log('The main loop stopped');

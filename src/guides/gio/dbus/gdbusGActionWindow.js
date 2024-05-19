@@ -55,4 +55,4 @@ box.append(check);
 
 // Open up the window
 window.present();
-loop.run();
+await loop.runAsync();

@@ -16,4 +16,4 @@ file.delete_async(GLib.PRIORITY_DEFAULT, null, (_file, result) => {
     }
 });
 
-loop.run();
+await loop.runAsync();

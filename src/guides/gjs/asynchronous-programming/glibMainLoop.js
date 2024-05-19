@@ -15,4 +15,4 @@ const sourceId = GLib.timeout_add_seconds(
 );
 
 // Here we're starting the loop, instructing it to process sources (events)
-loop.run();
+await loop.runAsync();

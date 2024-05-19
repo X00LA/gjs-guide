@@ -40,4 +40,4 @@ async function exampleAsyncFunction() {
 exampleAsyncFunction();
 
 
-loop.run();
+await loop.runAsync();

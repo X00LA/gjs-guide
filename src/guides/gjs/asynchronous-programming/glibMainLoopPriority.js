@@ -15,4 +15,4 @@ const defaultId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
     return GLib.SOURCE_REMOVE;
 });
 
-loop.run();
+await loop.runAsync();

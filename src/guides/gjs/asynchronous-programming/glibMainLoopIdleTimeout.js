@@ -19,4 +19,4 @@ const idleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
     return GLib.SOURCE_REMOVE;
 });
 
-loop.run();
+await loop.runAsync();

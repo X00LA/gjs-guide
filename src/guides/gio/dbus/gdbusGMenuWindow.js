@@ -42,4 +42,4 @@ headerBar.pack_end(menuButton);
 
 // Show the window and start the event loop
 window.present();
-loop.run();
+await loop.runAsync();

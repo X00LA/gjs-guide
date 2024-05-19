@@ -28,4 +28,4 @@ stdinSource.set_callback(() => {
 const sourceId = stdinSource.attach(null);
 
 // Start processing input
-loop.run();
+await loop.runAsync();

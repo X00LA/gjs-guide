@@ -75,6 +75,10 @@
   --vp-c-danger-soft: var(--vp-c-red-soft);
 }
 
+.dark {
+  --c-brand-text: #fff;
+}
+
 /**
  * Component: Button
  * -------------------------------------------------------------------------- */

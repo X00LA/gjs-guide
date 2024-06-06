@@ -21,10 +21,10 @@ export default class ExampleExtension extends Extension {
         // Overriding a method with a *function expression*
         this._injectionManager.overrideMethod(Panel.prototype, 'toggleQuickSettings',
             originalMethod => {
-                const {extensionName} = this.metadata;
+                const metadata = this.metadata;
 
-                return function (args) {
-                    console.debug(`${extensionName}: toggling quick settings`);
+                return function (...args) {
+                    console.debug(`${metadata.name}: toggling quick settings`);
                     originalMethod.call(this, ...args);
                 };
             });

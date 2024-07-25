@@ -210,6 +210,7 @@ const upgrading = {
   collapsed: false,
 
   items: [
+    { text: 'GNOME Shell 47', link: '/extensions/upgrading/gnome-shell-47.md' },
     { text: 'GNOME Shell 46', link: '/extensions/upgrading/gnome-shell-46.md' },
     { text: 'GNOME Shell 45', link: '/extensions/upgrading/gnome-shell-45.md' },
     { text: 'GNOME Shell 44', link: '/extensions/upgrading/gnome-shell-44.md' },

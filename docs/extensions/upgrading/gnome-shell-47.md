@@ -1,0 +1,49 @@
+---
+title: Port Extensions to GNOME Shell 47
+---
+# Port Extensions to GNOME Shell 47
+
+## Metadata
+
+::: tip
+There were no relevant changes to `metadata.json` in GNOME 47.
+:::
+
+## Extension
+
+::: tip
+There were no relevant changes to `extension.js` in GNOME 47.
+:::
+
+## GNOME Shell
+
+### `GtkNotificationDaemonAppSource`
+
+There is a new dbus parameter for the
+`ui/notificationDaemon.js/GtkNotificationDaemonAppSource.constructor()`.
+
+Also, there is a new `emitActionInvoked()` method in
+this class to emit the `ActionInvoked` signal to the dbus.
+
+### `overviewControls`
+
+`ui/overviewControls.js/ControlsManagerLayout` class no longer uses `_spacing`
+property. Instead, the `spacing` parameter added to the
+`_computeWorkspacesBoxForState()` and `_getAppDisplayBoxForState()` methods.
+
+### `PopupBaseMenuItem`
+
+`PopupBaseMenuItem` no longer uses `selected` style class name when
+the menu item is selected. Instead, it is using `:selected` pseudo class.
+
+### `misc/util.js`
+
+`ui/messageList.js/_fixMarkup()` moved to `misc/util.js/fixMarkup()`.
+
+## GJS
+
+## `Clutter.Color`
+
+`Clutter.Color` is deprecated and you should use [`Cogl.Color()`] instead.
+
+[`Cogl.Color()`]: https://gjs-docs.gnome.org/cogl14~14/cogl.color

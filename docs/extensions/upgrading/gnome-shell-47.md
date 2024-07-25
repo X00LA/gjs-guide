@@ -17,9 +17,33 @@ There were no relevant changes to `extension.js` in GNOME 47.
 
 ## GNOME Shell
 
+### `GtkNotificationDaemonAppSource`
+
+There is a new dbus parameter for the
+`ui/notificationDaemon.js/GtkNotificationDaemonAppSource.constructor()`.
+
+Also, there is a new `emitActionInvoked()` method in
+this class to emit the `ActionInvoked` signal to the dbus.
+
+### `overviewControls`
+
+`ui/overviewControls.js/ControlsManagerLayout` class no longer uses `_spacing`
+property. Instead, the `spacing` parameter added to the
+`_computeWorkspacesBoxForState()` and `_getAppDisplayBoxForState()` methods.
+
+### `PopupBaseMenuItem`
+
+`PopupBaseMenuItem` No longer uses `selected` class name when the menu item
+is selected. Instead, it is using `:selected` pseudo class.
+
+### `misc/util.js`
+
+`ui/messageList.js/_fixMarkup()` moved to `misc/util.js/fixMarkup()`.
 
 ## GJS
 
-::: tip
-There were no relevant changes to GJS in GNOME 47.
-:::
+## `Clutter.Color`
+
+`Clutter.Color` is deprecated and you should use [`Cogl.Color()`] instead.
+
+[`Cogl.Color()`]: https://gjs-docs.gnome.org/cogl14~14/cogl.color

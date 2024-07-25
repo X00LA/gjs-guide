@@ -15,6 +15,10 @@ There were no relevant changes to `metadata.json` in GNOME 47.
 There were no relevant changes to `extension.js` in GNOME 47.
 :::
 
+## Preferences
+
+`getPreferencesWidget` and `fillPreferencesWindow` in `prefs.js` are now awaited when the preference window is opened.
+
 ## GNOME Shell
 
 ### `GtkNotificationDaemonAppSource`

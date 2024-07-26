@@ -10,7 +10,7 @@ You can build an run the site locally with [yarn](https://classic.yarnpkg.com/):
 
 ```
 # Clone gjs-guide
-git clone https://gitlab.gnome.org/ewlsh/gjs-guide.git
+git clone https://gitlab.gnome.org/World/javascript/gjs-guide.git
 cd gjs-guide
 
 # Build with yarn (https://classic.yarnpkg.com/en/docs/install/)

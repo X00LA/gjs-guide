@@ -85,7 +85,7 @@ production:
     - *setup
     - *build
   rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PROJECT_NAMESPACE == "world-javascript"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PROJECT_NAMESPACE == "World/javascript"'
       when: on_success
       allow_failure: false
   script:

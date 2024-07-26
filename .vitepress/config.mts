@@ -33,7 +33,7 @@ export default defineConfig({
         icon: {
           svg: GitLabSVG,
         },
-        link: 'https://gitlab.gnome.org/ewlsh/gjs-guide',
+        link: 'https://gitlab.gnome.org/World/javascript/gjs-guide',
       },
     ],
   },

@@ -39,7 +39,7 @@ use this configuration, be sure your project has a `package.json` file with
 
 [ESLint]: https://eslint.org
 [`global`]: https://gjs-docs.gnome.org/shell13/shell.global
-[recommended configuration]: https://gitlab.gnome.org/ewlsh/gjs-guide/blob/main/src/guides/gjs/style-guide/eslint.config.js
+[recommended configuration]: https://gitlab.gnome.org/World/javascript/gjs-guide/blob/main/src/guides/gjs/style-guide/eslint.config.js
 
 ### Continuous Integration
 

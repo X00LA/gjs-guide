@@ -63,7 +63,7 @@ and `-st-accent-fg-color`:
 
 ## `Clutter.Color`
 
-`Clutter.Color` is deprecated and you should use [`Cogl.Color()`] instead.
+`Clutter.Color` was merged into [`Cogl.Color()`]. So you need to switch to the later now.
 
-[`Cogl.Color()`]: https://gjs-docs.gnome.org/cogl14~14/cogl.color
+[`Cogl.Color()`]: https://gjs-docs.gnome.org/cogl15~15/cogl.color
 

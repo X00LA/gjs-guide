@@ -44,6 +44,20 @@ the menu item is selected. Instead, it is using `:selected` pseudo class.
 
 `ui/messageList.js/_fixMarkup()` moved to `misc/util.js/fixMarkup()`.
 
+### Accent Color
+
+GNOME Shell 47 added the accent color to the Settings.
+The selected accent color is stored in the
+`org.gnome.desktop.interface.accent-color`.
+
+To apply the accent color in `stylesheet.css`, you can use `-st-accent-color`:
+
+```css
+#panel {
+    background-color: -st-accent-color;
+}
+```
+
 ## GJS
 
 ## `Clutter.Color`

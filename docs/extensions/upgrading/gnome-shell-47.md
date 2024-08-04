@@ -50,7 +50,8 @@ GNOME Shell 47 added the accent color to the Settings.
 The selected accent color is stored in the
 `org.gnome.desktop.interface.accent-color`.
 
-To apply the accent color in `stylesheet.css`, you can use `-st-accent-color`:
+To apply the accent color in `stylesheet.css`, you can use `-st-accent-color`
+and `-st-accent-fg-color`:
 
 ```css
 #panel {
@@ -65,3 +66,4 @@ To apply the accent color in `stylesheet.css`, you can use `-st-accent-color`:
 `Clutter.Color` is deprecated and you should use [`Cogl.Color()`] instead.
 
 [`Cogl.Color()`]: https://gjs-docs.gnome.org/cogl14~14/cogl.color
+

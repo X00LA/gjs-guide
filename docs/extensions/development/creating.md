@@ -152,8 +152,12 @@ tested without disrupting the current session.
 
 ### X11 Sessions
 
-X11 does not support running nested sessions, so we will enable the extension
-and then restart GNOME Shell to reload extensions.
+X11 does not support running nested sessions, so we will restart GNOME Shell
+to load the extension and then enable it.
+
+1. **Press <kbd>Alt</kbd>+<kbd>F2</kbd> and run the built-in `restart` command**
+
+    <img src="/assets/img/gnome-shell-run-dialog.png" />
 
 1. **Enable the extension**
 
@@ -161,15 +165,15 @@ and then restart GNOME Shell to reload extensions.
     $ gnome-extensions enable example@gjs.guide
     ```
 
-2. **Monitor the output of GNOME Shell**
+1. **Monitor the output of GNOME Shell**
 
     ```sh:no-line-numbers
     $ journalctl -f -o cat /usr/bin/gnome-shell
     ```
 
-3. **Press <kbd>Alt</kbd>+<kbd>F2</kbd> and run the built-in `restart` command**
-
-    <img src="/assets/img/gnome-shell-run-dialog.png" />
+Loaded extensions are cached by the JavaScript engine.  Therefore, after any
+change to the extension code, these steps have to be repeated to load the
+changes.
 
 ## Next Steps
 

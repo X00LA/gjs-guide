@@ -3,6 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk?version=4.0';
 
 
+// #region array-store
 const ArrayStore = GObject.registerClass({
     Implements: [Gio.ListModel],
 }, class ArrayStore extends GObject.Object {
@@ -62,8 +63,10 @@ const ArrayStore = GObject.registerClass({
         this.items_changed(position, 1, 0);
     }
 });
+// #endregion array-store
 
 
+// #region orientable-object
 const OrientableObject = GObject.registerClass({
     Implements: [Gtk.Orientable],
     Properties: {
@@ -86,8 +89,10 @@ const OrientableObject = GObject.registerClass({
         this.notify('orientation');
     }
 });
+// #endregion orientable-object
 
 
+// #region orientable-widget
 const OrientableWidget = GObject.registerClass({
     Implements: [Gio.ListModel, Gtk.Orientable],
     Properties: {
@@ -128,3 +133,4 @@ const OrientableWidget = GObject.registerClass({
         return this._children.length;
     }
 });
+// #endregion orientable-widget

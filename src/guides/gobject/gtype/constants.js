@@ -1,6 +1,6 @@
 import GObject from 'gi://GObject';
 
-
+// #region gtype-jsobject
 const ExampleSubclass = GObject.registerClass({
     Properties: {
         'example-property': GObject.ParamSpec.jsobject(
@@ -35,3 +35,4 @@ const ExampleSubclass = GObject.registerClass({
         this.emit('example-signal', obj);
     }
 });
+// #endregion gtype-jsobject

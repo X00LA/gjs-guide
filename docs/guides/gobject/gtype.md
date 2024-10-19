@@ -15,21 +15,18 @@ the given type. This is the proper way to find the GType for an object class or
 instance. If an instance of the class has been constructed, you could also call
 [`GObject.type_from_name()`].
 
-<<< @/../src/guides/gobject/gtype/object.js#snippet{5-11 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gtype/object.js#gtype-from-name{js}
 
 To check the GType of a class instance, you can use the [`instanceof`] operator
 to compare it to a constructor object. This will return `true` for any parent
 type, including interfaces like `Gio.Icon`.
 
-<<< @/../src/guides/gobject/gtype/object.js#snippet{14-18 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gtype/object.js#gtype-instanceof{js}
 
 In many cases, you can pass the constructor object instead of a GType, which is
 often more convenient and idiomatic in JavaScript.
 
-<<< @/../src/guides/gobject/gtype/object.js#snippet{21-28 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gtype/object.js#gtype-from-constructor{js}
 
 [`GObject.type_from_name()`]: https://gjs-docs.gnome.org/gobject20/gobject.type_from_name
 [`constructor`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object/constructor
@@ -42,8 +39,7 @@ name passed to [`GObject.type_from_name()`]). This is the proper way to find the
 type name for an object class or instance. By default, the GType name of a
 subclass in GJS will be the JavaScript class name prefixed with `Gjs_`:
 
-<<< @/../src/guides/gobject/gtype/name.js#snippet{8-21 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gtype/name.js#gtype-name{js}
 
 In most cases you will not need to specify your own name, however, this may be
 useful when creating a GtkBuilder template class. To set the GType name, pass
@@ -57,9 +53,7 @@ it as the value for the `GTypeName` property to `GObject.registerClass()`.
 </interface>
 ```
 
-<<< @/../src/guides/gobject/gtype/name.js#snippet{27-37 js:no-line-numbers}
-
-
+<<< @/../src/guides/gobject/gtype/name.js#gtype-gtkbuilder{js}
 
 ## JavaScript Types
 
@@ -78,7 +72,7 @@ This means that you may use `Object` and `Array` types, but also more complex
 types such as `Date` and `Function`. However, it will not allow you to use
 JavaScript [primitive data types] like `BigInt` or `Symbol`.
 
-<<< @/../src/guides/gobject/gtype/constants.js{js}
+<<< @/../src/guides/gobject/gtype/constants.js#gtype-jsobject{3-8,11-13 js:no-line-numbers}
 
 [`Object`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
 [`Gio.ListModel`]: https://gjs-docs.gnome.org/gio20/gio.listmodel

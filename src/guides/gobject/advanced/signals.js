@@ -4,35 +4,32 @@ import Gtk from 'gi://Gtk?version=4.0';
 
 Gtk.init();
 
-/*
- * Introspection
- */
-// Listing signals
+// #region signals-lookup
 for (const signalId of GObject.signal_list_ids(Gtk.Widget))
     console.log(`Found signal: ${signalId}`);
 
-// Looking up a signal by canonical name
 const notifyId = GObject.signal_lookup('notify', GObject.Object);
 
 if (notifyId !== 0)
     console.log(`Found signal: ${notifyId}`);
+// #endregion signals-lookup
 
-// Looking up a signal for an instance
+// #region signals-lookup-instance
 const exampleBox = new Gtk.Box();
 const destroyId = GObject.signal_lookup('destroy', exampleBox.constructor);
 
 if (destroyId !== 0)
     console.log(`Found signal: ${destroyId}`);
+// #endregion signals-lookup-instance
 
-// Query signal metadata
+// #region signals-query
 const destroyQuery = GObject.signal_query(destroyId);
 
 if (destroyQuery !== null)
     console.log(`Found signal: ${destroyQuery.itype.name}::${destroyQuery.signal_name}`);
+// #endregion signals-query
 
-/*
- * Signal Handlers
- */
+// #region signals-handler-find
 function notifyCallback(obj, pspec) {
     console.log(pspec.name);
 }
@@ -47,10 +44,9 @@ const result = GObject.signal_handler_find(objectInstance, {
 });
 
 console.assert(result === handlerId);
+// #endregion signals-handler-find
 
-/*
- * Blocking Signals
- */
+// #region signals-blocking
 function notifyLabelCallback(object, _pspec) {
     console.log('notify::label emitted');
 
@@ -76,10 +72,9 @@ const upperCaseLabel = new Gtk.Label();
 const notifyLabelId = upperCaseLabel.connect('notify::label',
     notifyLabelCallback);
 upperCaseLabel.label = 'example';
+// #endregion signals-blocking
 
-/*
- * Stopping Signals
- */
+// #region signals-stopping
 const linkLabel = new Gtk.Label({label: 'Example'});
 linkLabel.connect('activate-current-link', (label, _uri) => {
     console.log('First handler that will be run');
@@ -91,4 +86,5 @@ linkLabel.connect('activate-current-link', (_label, _uri) => {
     console.log('Second handler that will not be run');
 });
 linkLabel.emit('activate-current-link');
+// #endregion signals-stopping
 

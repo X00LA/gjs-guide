@@ -2,6 +2,7 @@ import Gio from 'gi://Gio';
 
 Gio._promisify(Gio.DBusObjectManagerClient, 'new_for_bus');
 
+// #region constructor-initable
 try {
     const proc = Gio.Subprocess.new(['unknown-command'],
         Gio.SubprocessFlags.NONE);
@@ -9,7 +10,9 @@ try {
     // GLib.SpawnError: Failed to execute child process “unknown-command” (No such file or directory)
     console.error(e);
 }
+// #endregion constructor-initable
 
+// #region constructor-initable-init
 try {
     const proc = new Gio.Subprocess({
         argv: ['ls'],
@@ -23,7 +26,9 @@ try {
     // Gio.IOErrorEnum: Operation was cancelled
     console.error(e);
 }
+// #endregion constructor-initable-init
 
+// #region constructor-initable-async
 try {
     const manager = await Gio.DBusObjectManagerClient.new_for_bus(
         Gio.BusType.SYSTEM,
@@ -39,3 +44,4 @@ try {
     // Gio.DBusError: Sender is not authorized to send message
     console.error(e);
 }
+// #endregion constructor-initable-async

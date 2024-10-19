@@ -20,20 +20,17 @@ require using `GObject.Value` directly.
 Before a newly created GValue can be used, it must be initialized to hold a
 specific [GType](gtype.md#type-constants):
 
-<<< @/../src/guides/gobject/gvalue/basic.js#snippet{4-8 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gvalue/basic.js#gvalue-init{js}
 
 The value can then be set directly, or passed to a function that takes it as an
 argument and sets the value.
 
-<<< @/../src/guides/gobject/gvalue/basic.js#snippet{11-17 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gvalue/basic.js#gvalue-set{js}
 
 The type of an initialized `GObject.Value` can be checked by calling
 [`GObject.type_check_value_holds()`]:
 
-<<< @/../src/guides/gobject/gvalue/basic.js#snippet{20-27 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gvalue/basic.js#gvalue-check{js}
 
 [`GObject.type_check_value_holds()`]: https://gjs-docs.gnome.org/gobject20/gobject.type_check_value_holds
 
@@ -44,8 +41,7 @@ the `GObject.Object.get_property()` and `GObject.Object.set_property()` methods
 can be used to work with a `GObject.Value` that will be passed to another
 function.
 
-<<< @/../src/guides/gobject/gvalue/properties.js#snippet{5-21 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/gvalue/properties.js#gvalue-properties{js}
 
 ## Return Values and Callback Arguments
 
@@ -57,5 +53,5 @@ functions or passed as callback arguments, they will be automatically unpacked.
 Below is a non-functional example of Drag-n-Drop, where the `GObject.Value` is
 automatically unpacked for the `Gtk.DropTarget::drop` signal:
 
-<<< @/../src/guides/gobject/gvalue/other.js#snippet{6-31 js:no-line-numbers}
+<<< @/../src/guides/gobject/gvalue/other.js#gvalue-return-args{js}
 

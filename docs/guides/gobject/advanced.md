@@ -23,7 +23,7 @@ In JavaScript object construction is usually non-blocking and non-failable.
 GObject classes can support failable and asynchronous construction by
 implementing the [`Gio.Initable`] or [`Gio.AsyncInitable`] interfaces.
 
-<<< @/../src/guides/gobject/advanced/construction.js#snippet{5-11 js:no-line-numbers}
+<<< @/../src/guides/gobject/advanced/construction.js#constructor-initable{js}
 
 
 Most classes will provide constructor methods that call `Gio.Initable.init()`
@@ -31,15 +31,13 @@ or `Gio.AsyncInitable.init_async()`, but the interface methods may be called
 directly if necessary. Below is an example of calling `Gio.Initable.init()`
 to pass in a `Gio.Cancellable`.
 
-<<< @/../src/guides/gobject/advanced/construction.js#snippet{13-25 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/construction.js#constructor-initable-init{js}
 
 [`Gio.DBusObjectManagerClient`] is an example of a class that implements
 `Gio.AsyncInitable` and can be constructed using asynchronous JavaScript. If
 construction fails, the `Promise` will reject with the error.
 
-<<< @/../src/guides/gobject/advanced/construction.js#snippet{27-41 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/construction.js#constructor-initable-async{js}
 
 [`Gio.AsyncInitable`]: https://gjs-docs.gnome.org/gio20/gio.asyncinitable
 [`Gio.Initable`]: https://gjs-docs.gnome.org/gio20/gio.initable
@@ -53,13 +51,11 @@ construction fails, the `Promise` will reject with the error.
 You can list the properties for a class with `GObject.Object.list_properties()`
 or lookup a property by name with `GObject.Object.find_property()`.
 
-<<< @/../src/guides/gobject/advanced/properties.js#snippet{10-19 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/properties.js#property-lookup{js}
 
 To lookup a property for an instance, use the `constructor` property:
 
-<<< @/../src/guides/gobject/advanced/properties.js#snippet{21-25 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/properties.js#property-lookup-instance{js}
 
 **API Documentation**
 
@@ -78,8 +74,7 @@ emissions of [`GObject.Object::notify`].
 until [`GObject.Object.thaw_notify()`] is called. Duplicate notifications are
 squashed so that at most one signal is emitted for each property.
 
-<<< @/../src/guides/gobject/advanced/properties.js#snippet{30-46 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/properties.js#property-freeze-notify{js}
 
 **API Documentation**
 
@@ -98,18 +93,16 @@ squashed so that at most one signal is emitted for each property.
 You can list the signal IDs for a class with [`GObject.signal_list_ids()`] or
 lookup a signal ID by name with [`GObject.signal_lookup()`].
 
-<<< @/../src/guides/gobject/advanced/signals.js#snippet{10-18 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/signals.js#signals-lookup{js}
 
 To lookup a signal for an instance, use the `constructor` property:
 
-<<< @/../src/guides/gobject/advanced/signals.js#snippet{21-25 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/signals.js#signals-lookup-instance{js}
 
 Passing the signal ID to [`GObject.signal_query()`] will return the signal
 information as a [`GObject.SignalQuery`] object.
 
-<<< @/../src/guides/gobject/advanced/signals.js#snippet{28-31 js:no-line-numbers}
+<<< @/../src/guides/gobject/advanced/signals.js#signals-query{js}
 
 
 **API Documentation**
@@ -140,8 +133,7 @@ be specified for a successful match.
 * `detail` (`String`) — A signal detail, such as prop in notify::prop.
 * `func` (`Function`) — A signal callback function.
 
-<<< @/../src/guides/gobject/advanced/signals.js#snippet{36-49 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/signals.js#signals-handler-find{js}
 
 [`Function.prototype.bind()`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Function/bind
 
@@ -153,8 +145,7 @@ A signal can blocked from being emitted for a period of time by calling
 can prevent reentrancy issues when a signal handler may cause the same signal
 to be re-emitted.
 
-<<< @/../src/guides/gobject/advanced/signals.js#snippet{54-78 js:no-line-numbers}
-
+<<< @/../src/guides/gobject/advanced/signals.js#signals-blocking{js}
 
 **API Documentation**
 
@@ -174,7 +165,7 @@ A signal emission can be stopped from inside a signal handler by calling
 [`GObject.signal_stop_emission_by_name()`]. This prevents any remaining signal
 handlers from being invoked for the current emission.
 
-<<< @/../src/guides/gobject/advanced/signals.js#snippet{83-93 js:no-line-numbers}
+<<< @/../src/guides/gobject/advanced/signals.js#signals-stopping{js}
 
 
 **API Documentation**

@@ -1,7 +1,7 @@
 import GObject from 'gi://GObject';
 import Gio from 'gi://Gio';
 
-
+// #region simple-interface
 const SimpleInterface = GObject.registerClass({
     GTypeName: 'SimpleInterface',
     Requires: [GObject.Object],
@@ -42,8 +42,10 @@ const SimpleInterface = GObject.registerClass({
         throw new GObject.NotImplementedError();
     }
 });
+// #endregion simple-interface
 
 
+// #region simple-implementation
 const SimpleImplementation = GObject.registerClass({
     Implements: [SimpleInterface],
     Properties: {
@@ -59,8 +61,10 @@ const SimpleImplementation = GObject.registerClass({
         console.log('requiredMethod() implemented');
     }
 });
+// #endregion simple-implementation
 
 
+// #region complex-interface
 const ComplexInterface = GObject.registerClass({
     GTypeName: 'ComplexInterface',
     Requires: [Gio.ListModel, SimpleInterface],
@@ -78,8 +82,10 @@ const ComplexInterface = GObject.registerClass({
         throw new GObject.NotImplementedError();
     }
 });
+// #endregion complex-interface
 
 
+// #region complex-implementation
 const ComplexImplementation = GObject.registerClass({
     Implements: [Gio.ListModel, SimpleInterface, ComplexInterface],
     Properties: {
@@ -105,8 +111,10 @@ const ComplexImplementation = GObject.registerClass({
         console.log('requiredMethod() implemented');
     }
 });
+// #endregion complex-implementation
 
 
+// #region simple-instance
 const simpleInstance = new SimpleImplementation();
 
 if (simpleInstance instanceof GObject.Object)
@@ -117,8 +125,10 @@ if (simpleInstance instanceof SimpleInterface)
 
 if (!(simpleInstance instanceof Gio.ListModel))
     console.log('Not an implementation of a list model');
+// #endregion simple-instance
 
 
+// #region complex-instance
 let complexInstance = new ComplexImplementation();
 
 if (complexInstance instanceof GObject.Object &&
@@ -129,3 +139,4 @@ if (complexInstance instanceof Gio.ListModel &&
     complexInstance instanceof SimpleInterface &&
     complexInstance instanceof ComplexInterface)
     console.log('An instance implementing three interfaces');
+// #endregion complex-instance

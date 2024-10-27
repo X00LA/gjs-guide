@@ -206,6 +206,7 @@ subclasses. Simply pass the class prototype, the "async" function name and the
 
 <<< @/../src/guides/gjs/asynchronous-programming/gtaskPromisify.js#snippet{5-6 js}
 
+The "finish" function parameter shouldn't end with "async" and can be ommited.
 
 The function may then be used like any other `Promise` without the need for a
 custom wrapper, simply by leaving out the callback argument:

@@ -145,11 +145,12 @@ console that can run arbitrary JavaScript in the current GNOME Shell process. It
 has command history, tab completion and automatically saves the return values of
 expressions and function calls.
 
+#### Imports
+
 The libraries `GLib`, `GObject`, `Gio`, `Clutter`, `Meta`, `St` and `Shell` are
-imported. Additionally, the following are defined:
+imported, as well as `Main` (`main.js`). Additionally, the following are defined:
 
 * `stage` - An alias for `global.stage`
-* `Main` - An alias for `imports.ui.main`
 * `inspect(x = 0, y = 0)` - Get the `Clutter.Actor` at `(x, y)`
 * `r(index = 0)` - Get the return value of a previous command at `index`
 

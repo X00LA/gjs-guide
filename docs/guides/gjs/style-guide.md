@@ -37,7 +37,14 @@ use this configuration, be sure your project has a `package.json` file with
 <<< @/../src/guides/gjs/style-guide/eslint.config.js{js}
 :::
 
+To use the [ESLint CLI] to lint your project:
+
+```sh
+npx eslint .
+```
+
 [ESLint]: https://eslint.org
+[ESLint CLI]: https://eslint.org/docs/latest/use/command-line-interface
 [`global`]: https://gjs-docs.gnome.org/shell13/shell.global
 [recommended configuration]: https://gitlab.gnome.org/World/javascript/gjs-guide/blob/main/src/guides/gjs/style-guide/eslint.config.js
 

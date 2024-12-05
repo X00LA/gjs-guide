@@ -71,7 +71,7 @@ Advanced usage of GObject, properties and signals.
 
 ### [Actions and Menus](gio/actions-and-menus.md)
 
-D-Bus inter-process communication in GJS
+High-level activatable and stateful actions, for menus or UI
 
 ### [D-Bus](gio/dbus.md)
 

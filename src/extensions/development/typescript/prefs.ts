@@ -6,7 +6,7 @@ import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/
 export default class GnomeRectanglePreferences extends ExtensionPreferences {
   _settings?: Gio.Settings
 
-  fillPreferencesWindow(window: Adw.PreferencesWindow) {
+  fillPreferencesWindow(window: Adw.PreferencesWindow): Promise<void> {
     this._settings = this.getSettings();
 
     const page = new Adw.PreferencesPage({
@@ -47,5 +47,7 @@ export default class GnomeRectanglePreferences extends ExtensionPreferences {
 
     this._settings!.bind('animate', animationEnabled, 'active', Gio.SettingsBindFlags.DEFAULT);
     this._settings!.bind('padding-inner', paddingInner, 'value', Gio.SettingsBindFlags.DEFAULT);
+
+    return Promise.resolve();
   }
 }

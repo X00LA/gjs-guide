@@ -108,13 +108,10 @@ session.send_and_read_async(
 );
 ```
 
-For more information, you can read [the migrating guide for Soup 2 to 3][soup2to3].
-
 [ggo-quick-settings]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/quickSettings.js
 [quick-settings]: ../topics/quick-settings.html
 [misc-signals]: https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/misc/signals.js
-[soup3-docs]: https://gjs-docs.gnome.org/soup30/
-[soup2to3]: https://libsoup.org/libsoup-3.0/migrating-from-libsoup-2.html
+[soup3-docs]: https://gjs-docs.gnome.org/soup30~3.0/
 
 ## GJS
 

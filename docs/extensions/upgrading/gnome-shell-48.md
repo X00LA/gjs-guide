@@ -21,6 +21,27 @@ There were no relevant changes to `extension.js` in GNOME 48.
 There were no relevant changes to `prefs.js` in GNOME 48.
 :::
 
+## GNOME Shell
+
+### Custom Logger
+
+For convenience, `ExtensionBase` added the new `getLogger()` method to provide
+a better logging experience for extensions. By using the logger class,
+you get the extension name as a prefix in the logs.
+
+These are the supported methods, which you can use in the same way
+you use the `console` methods:
+
+- `log()`
+- `warn()`
+- `error()`
+- `info()`
+- `debug()`
+- `assert()`
+- `trace()`
+- `group()`
+- `groupEnd()`
+
 ## GJS
 
 ### `Clutter.Image`

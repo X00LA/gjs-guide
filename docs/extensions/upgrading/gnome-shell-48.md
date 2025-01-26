@@ -66,6 +66,10 @@ The following icon names also changed for `/ui/keyboard.js/Keyboard`:
 | `keyboard-caps-lock-symbolic` | `osk-caps-lock-symbolic` |
 | `keyboard-shift-symbolic`     | `osk-shift-symbolic`     |
 
+### `Cogl.SnippetHook`
+
+`Cogl.SnippetHook` is exposed in version 45 and later,
+use `Cogl.SnippetHook.FRAGMENT` instead of `Shell.SnippetHook.FRAGMENT`.
 
 ## GJS
 

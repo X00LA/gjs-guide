@@ -86,6 +86,17 @@ use `Cogl.SnippetHook.FRAGMENT` instead of `Shell.SnippetHook.FRAGMENT`.
 
 The new separator also has the `quick-toggle-separator` style class name.
 
+### `WindowManager`
+
+These methods in `ui/windowManager.js/WindowManager` now include an `event`
+parameter as their third argument:
+
+- `_startSwitcher()`
+- `_startA11ySwitcher()`
+- `_switchToApplication()`
+- `_openNewApplicationWindow()`
+- `_showWorkspaceSwitcher()`
+
 ## GJS
 
 ### `Clutter.Image`

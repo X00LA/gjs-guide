@@ -42,6 +42,15 @@ you use the `console` methods:
 - `group()`
 - `groupEnd()`
 
+### `InputSourceManager`
+
+The `/ui/status/keyboard.js/InputSourceManager._switchInputSource()` method
+ now includes an `event` parameter:
+
+| Old                                            | New                                                   |
+| ---------------------------------------------- | ----------------------------------------------------- |
+| `_switchInputSource(display, window, binding)` | `_switchInputSource(display, window, event, binding)` |
+
 ## GJS
 
 ### `Clutter.Image`

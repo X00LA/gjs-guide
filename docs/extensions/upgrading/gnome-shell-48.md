@@ -71,6 +71,10 @@ The following icon names also changed for `/ui/keyboard.js/Keyboard`:
 `Cogl.SnippetHook` is exposed in version 45 and later,
 use `Cogl.SnippetHook.FRAGMENT` instead of `Shell.SnippetHook.FRAGMENT`.
 
+### `MessageTray`
+
+`/ui/messageTray.js/Notification` now has a new `removeAction()` method.
+
 ## GJS
 
 ### `Clutter.Image`

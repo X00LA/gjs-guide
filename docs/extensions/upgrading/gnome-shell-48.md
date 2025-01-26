@@ -45,11 +45,27 @@ you use the `console` methods:
 ### `InputSourceManager`
 
 The `/ui/status/keyboard.js/InputSourceManager._switchInputSource()` method
- now includes an `event` parameter:
+now includes an `event` parameter:
 
 | Old                                            | New                                                   |
 | ---------------------------------------------- | ----------------------------------------------------- |
 | `_switchInputSource(display, window, binding)` | `_switchInputSource(display, window, event, binding)` |
+
+### Keyboard
+
+The `/ui/keyboard.js/Key` box pointer style class name changed from
+`keyboard-subkeys` to `keyboard-subkeys-boxpointer`.
+
+Also `/ui/keyboard.js/EmojiSelection` key style class name changed from
+`keyboard-hide-symbolic` to `osk-hide-symbolic`.
+
+The following icon names also changed for `/ui/keyboard.js/Keyboard`:
+
+| Old                           | New                      |
+| ----------------------------- | ------------------------ |
+| `keyboard-caps-lock-symbolic` | `osk-caps-lock-symbolic` |
+| `keyboard-shift-symbolic`     | `osk-shift-symbolic`     |
+
 
 ## GJS
 

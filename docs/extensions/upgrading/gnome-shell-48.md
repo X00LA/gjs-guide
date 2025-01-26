@@ -75,6 +75,17 @@ use `Cogl.SnippetHook.FRAGMENT` instead of `Shell.SnippetHook.FRAGMENT`.
 
 `/ui/messageTray.js/Notification` now has a new `removeAction()` method.
 
+### `QuickMenuToggle`
+
+`/ui/quickSettings.js/QuickMenuToggle` changed class names:
+
+| Old                              | New                                    |
+| -------------------------------- | -------------------------------------- |
+| `quick-menu-toggle`              | `quick-toggle-has-men`                 |
+| `quick-toggle-arrow icon-button` | `quick-toggle-menu-button icon-button` |
+
+The new separator also has the `quick-toggle-separator` style class name.
+
 ## GJS
 
 ### `Clutter.Image`

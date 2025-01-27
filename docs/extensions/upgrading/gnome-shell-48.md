@@ -97,6 +97,16 @@ parameter as their third argument:
 - `_openNewApplicationWindow()`
 - `_showWorkspaceSwitcher()`
 
+### St Widgets Orientation
+
+St widgets now use the `orientation` property with [`Clutter.Orientation`]
+values instead of `vertical`.
+
+For example, use `orientation: Clutter.Orientation.VERTICAL`
+instead of `vertical: true`.
+
+[`Clutter.Orientation`]: https://gjs-docs.gnome.org/clutter15~15-orientation/
+
 ## GJS
 
 ### `Clutter.Image`

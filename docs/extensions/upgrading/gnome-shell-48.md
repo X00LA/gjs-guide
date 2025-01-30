@@ -88,7 +88,7 @@ The new separator also has the `quick-toggle-separator` style class name.
 
 ### `WindowManager`
 
-These methods in `ui/windowManager.js/WindowManager` now include an `event`
+These methods in `/ui/windowManager.js/WindowManager` now include an `event`
 parameter as their third argument:
 
 - `_startSwitcher()`
@@ -106,6 +106,24 @@ For example, use `orientation: Clutter.Orientation.VERTICAL`
 instead of `vertical: true`.
 
 [`Clutter.Orientation`]: https://gjs-docs.gnome.org/clutter15~15-orientation/
+
+### Time Limit and Break Manager
+
+GNOME Shell 48 includes new
+`/misc/breakManager.js` and `/misc/timeLimitsManager.js` files
+for break reminders and screen time statistics.
+
+The main instances of the break manager and time limit manager
+can be accessed directly in `/ui/main.js/` with:
+
+| Variable Name            | Type                                              | Description                                                       |
+| ------------------------ | ------------------------------------------------- | ----------------------------------------------------------------- |
+| `breakManager`           | `/misc/breakManager.js/BreakManager`              | Tracks active/inactive time and signals break times.              |
+| `breakManagerDispatcher` | `/misc/breakManager.js/BreakDispatcher`           | Converts break status to notify a break event.                    |
+| `timeLimitsManager`      | `/misc/timeLimitsManager.js/TimeLimitsManager`    | Tracks active/inactive time and signals daily time limit reached. |
+| `timeLimitsDispatcher`   | `/misc/timeLimitsManager.js/TimeLimitsDispatcher` | Converts time limit status to a notify event.                     |
+
+There is also `/ui/shellDBus.js/ScreenTimeDBus` for the screen time D-Bus interface.
 
 ## GJS
 

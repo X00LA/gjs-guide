@@ -144,5 +144,6 @@ These `Meta` functions have been renamed and moved to the new namespace:
 | `Meta.get_top_window_group_for_display` | `Meta.Compositor.get_top_window_group` |
 | `Meta.get_window_actors`                | `Meta.Compositor.get_window_actors`    |
 | `Meta.get_window_group_for_display`     | `Meta.Compositor.get_window_group`     |
+| `Meta.CursorTracker.get_for_display()`  | `global.backend.get_cursor_tracker()`  |
 
 [`St.ImageContent`]: https://gjs-docs.gnome.org/st15~15/st.imagecontent

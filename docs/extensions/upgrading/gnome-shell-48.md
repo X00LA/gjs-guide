@@ -81,7 +81,7 @@ use `Cogl.SnippetHook.FRAGMENT` instead of `Shell.SnippetHook.FRAGMENT`.
 
 | Old                              | New                                    |
 | -------------------------------- | -------------------------------------- |
-| `quick-menu-toggle`              | `quick-toggle-has-men`                 |
+| `quick-menu-toggle`              | `quick-toggle-has-menu`                 |
 | `quick-toggle-arrow icon-button` | `quick-toggle-menu-button icon-button` |
 
 The new separator also has the `quick-toggle-separator` style class name.

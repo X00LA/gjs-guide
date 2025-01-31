@@ -77,7 +77,7 @@ use `Cogl.SnippetHook.FRAGMENT` instead of `Shell.SnippetHook.FRAGMENT`.
 
 ### `QuickMenuToggle`
 
-`/ui/quickSettings.js/QuickMenuToggle` changed class names:
+`/ui/quickSettings.js/QuickMenuToggle` changed style class names:
 
 | Old                              | New                                    |
 | -------------------------------- | -------------------------------------- |

@@ -99,8 +99,9 @@ parameter as their third argument:
 
 ### St Widgets Orientation
 
-St widgets now use the `orientation` property with [`Clutter.Orientation`]
-values instead of `vertical`.
+The `vertical` property of St widgets is deprecated and will be removed in
+a future GNOME Shell release (potentially version 50). Replace its usage with
+the `orientation` property, using [`Clutter.Orientation`] values.
 
 For example, use `orientation: Clutter.Orientation.VERTICAL`
 instead of `vertical: true`.

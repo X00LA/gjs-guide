@@ -149,4 +149,6 @@ These `Meta` functions have been renamed and moved to the new namespace:
 
 You can get the `Meta.Compositor` using `global.compositor`.
 
+Also, `Meta.get_clutter_debug_flags()` has been removed, and you should use `Clutter.get_debug_flags()` instead.
+
 [`St.ImageContent`]: https://gjs-docs.gnome.org/st15~15/st.imagecontent

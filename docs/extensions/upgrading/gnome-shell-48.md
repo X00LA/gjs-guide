@@ -134,6 +134,10 @@ There is also `/ui/shellDBus.js/ScreenTimeDBus` for the screen time D-Bus interf
 There is no need to version check for `St.ImageContent`
 as it's already available in GNOME Shell 45 and higher.
 
+`St.ImageContent.set_bytes()` now has a new parameter, and the first parameter
+is now a `Cogl.Context`. You can get the instance from
+`global.stage.context.get_backend().get_cogl_context()`.
+
 ### `Meta`
 
 These `Meta` functions have been renamed and moved to the new namespace:

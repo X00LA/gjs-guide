@@ -135,6 +135,42 @@ supported and will be removed in future updates, you should use the new one:
 | -------------------------- | -------------------------------------- |
 | `net.hadess.PowerProfiles` | `org.freedesktop.UPower.PowerProfiles` |
 
+### Notifications Per App Group
+
+GNOME Shell 48 introduces grouped notifications, with the following changes:
+
+- `/ui/calendar.js/NotificationMessage` has been moved to `/ui/messageList.js`.
+
+- `/ui/calendar.js/CalendarMessageList` no longer using section list
+    and uses `/ui/messageList.js/MessageView` instead.
+    `MessageView` is using `message-view` style class name.
+
+- `/ui/mpris.js/MediaMessage` has been moved to `/ui/messageList.js`.
+
+- `/ui/mpris.js/MediaSection` has been renamed to `/ui/mpris.js/MprisSource`.
+
+- The maximum number of notifications per source for
+    `/ui/messageTray.js/MAX_NOTIFICATIONS_PER_SOURCE` has been increased
+    from 3 to 10.
+
+- The `/ui/messageList.js/MessageListSection` class has been removed and
+    replaced by the `NotificationMessageGroup`. This new class provides
+    `expand()` and `colapse()` methods for controlling
+    the expansion state of the message group. This class emits an
+    `expand-toggle-requested` signal for that.
+
+    These are the style class names using by this class:
+
+    | name                          | description                                 |
+    | ----------------------------- | ------------------------------------------- |
+    | `.message-group-header`       | Box layout for the message group header.    |
+    | `.message-notification-group` | Widget for the group expander layout.       |
+    | `.message-group-title`        | Label for the message group title.          |
+    | `.message-collapse-button`    | Button for collapsing the group's messages. |
+
+- `/ui/messageList.js/NotificationMessageGroup` uses
+    `/ui/messageList.js/MessageGroupExpanderLayout` to manage its layout.
+
 ## GJS
 
 ### `Clutter.Image`

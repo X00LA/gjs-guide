@@ -174,6 +174,12 @@ as it's already available in GNOME Shell 45 and higher.
 and the first parameter is now a `Cogl.Context`. You can get the instance from
 `global.stage.context.get_backend().get_cogl_context()`.
 
+### `Clutter.Stage.get_key_focus()`
+
+`Clutter.Stage.get_key_focus()` now always matches the `key_focus` property.
+If no explicit focus is set, it will return `null`, rather than
+the `stage` itself.
+
 ### `Meta`
 
 These `Meta` functions have been renamed and moved to the new namespace:

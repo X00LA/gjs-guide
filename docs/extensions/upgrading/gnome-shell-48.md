@@ -126,15 +126,6 @@ can be accessed directly in `/ui/main.js/` with:
 
 There is also `/ui/shellDBus.js/ScreenTimeDBus` for the screen time D-Bus interface.
 
-### Power Profiles
-
-Power profiles use the new D-Bus API for status. While the old one is still
-supported and will be removed in future updates, you should use the new one:
-
-| Old                        | New                                    |
-| -------------------------- | -------------------------------------- |
-| `net.hadess.PowerProfiles` | `org.freedesktop.UPower.PowerProfiles` |
-
 ### Notifications Per App Group
 
 GNOME Shell 48 introduces grouped notifications, with the following changes:

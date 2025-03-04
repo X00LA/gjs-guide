@@ -19,6 +19,11 @@ documentation.
 
 [legacy-sessionmodes]: ../upgrading/legacy-documentation.md#session-modes
 
+#### See Also
+
+* [Enable machine-wide extensions](https://help.gnome.org/admin/system-admin-guide/stable/extensions-enable.html.en)
+* [Lock down enabled extensions](https://help.gnome.org/admin/system-admin-guide/stable/extensions-lockdown.html.en)
+
 ## Example Usage
 
 Here is an example of a `metadata.json` for an extension that can run in the

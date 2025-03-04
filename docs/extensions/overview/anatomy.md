@@ -182,6 +182,9 @@ The current possible session modes are:
 Extensions that want to support other session modes must provide a justification
 to be approved during review for distribution from the GNOME Extensions website.
 
+Use of this field is optional and documented in the
+[Session Modes](../topics/session-modes.html) page.
+
 #### `version`
 
 ::: tip

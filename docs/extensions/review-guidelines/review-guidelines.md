@@ -248,6 +248,11 @@ For extensions that include a GSettings Schema:
 - The Schema XML file **MUST** be included in the extension ZIP file.
 - The Schema XML filename **MUST** follow pattern of `<schema-id>.gschema.xml`.
 
+### Do not use telemetry tools
+
+Extensions **MUST NOT** use any telemetry tools to track users and share
+the user data online.
+
 ## Legal Restrictions
 
 ### Licensing

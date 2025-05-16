@@ -107,13 +107,13 @@ Extensions **MUST NOT** import deprecated modules.
 |-------------------|----------------------------------------------------------|
 | `ByteArray`       | [`TextDecoder`] and [`TextEncoder`]                      |
 | `Lang`            | [ES6 Classes] and [`Function.prototype.bind()`]          |
-| `Mainloop`        | [`GLib.MainLoop`], [`GLib.timeout_add()`], etc           |
+| `Mainloop`        | [`GLib.timeout_add()`], [`setTimeout()`], etc            |
 
 [`TextDecoder`]: https://gjs-docs.gnome.org/gjs/encoding.md#textdecoder
 [`TextEncoder`]: https://gjs-docs.gnome.org/gjs/encoding.md#textencoder
 [ES6 Classes]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes
 [`Function.prototype.bind()`]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Function/bind
-[`GLib.MainLoop`]: https://gjs-docs.gnome.org/glib20/glib.mainloop
+[`setTimeout()`]: https://developer.mozilla.org/docs/Web/API/Window/setTimeout
 [`GLib.timeout_add()`]: https://gjs-docs.gnome.org/glib20/glib.timeout_add
 
 ### Do not import GTK libraries in GNOME Shell

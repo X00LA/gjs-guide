@@ -75,7 +75,8 @@ underscore (`_`) and hyphen (`-`).
 The first part should be a short string like "click-to-focus". The second part
 must be some namespace under your control, such as `username.github.io`. Common
 examples are `click-to-focus@username.github.io` and
-`adblock@account.gmail.com`.
+`adblock@username.gmail.com`. Extensions are prohibited from using `gnome.org`
+without express permission from the GNOME Foundation.
 
 An extension's files must be installed to a folder with the same name as `uuid`
 to be recognized by GNOME Shell:

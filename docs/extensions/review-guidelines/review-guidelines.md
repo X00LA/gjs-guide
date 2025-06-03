@@ -213,7 +213,7 @@ and accurately reflect the extension.
 | Key | Description |
 | :-- | :-- |
 | name | This should not conflict with another extension if possible. If it is a fork of another extension it **MUST** have a unique name to distinguish it. |
-| uuid | This must be of the form `extension-id@user-domain`. `extension-id` and `user-domain` **MUST** only contain numbers, letters, period (`.`), underscore (`_`) and dash (`-`). `user-domain` **MUST** be a domain or namespace you control and be separated from `extension-id` with an `@` symbol. |
+| uuid | This must be of the form `extension-id@namespace`. `extension-id` and `namespace` **MUST** only contain numbers, letters, period (`.`), underscore (`_`) and dash (`-`). Extensions **MUST NOT** use `gnome.org` as the namespace, but may use a registered web domain or accounts such as `username.github.io` and `username.gmail.com`. |
 | description | This should be a reasonable length, but may contain a few paragraphs separated with `\n` literals or a bullet point list made with `*` characters. |
 | version | **Deprecated:** This field is set for internal use by `extensions.gnome.org`. |
 | shell-version | This **MUST** only contain stable releases and up to one development release. Extensions must not claim to support future GNOME Shell versions. As of GNOME 40, an entry may simply be a major version like `40` to cover the entire release. |

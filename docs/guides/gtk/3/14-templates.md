@@ -5,9 +5,12 @@ date: 2018-07-25 16:10:11
 
 # Loading User Interface Files In GJS
 
-The user interface file you have created, `window.ui`, is a template for your application. To use this template and its widgets we need to load it. 
+::: tip
+Before you continue make sure you've read
+[Subclassing GObject](../../gobject/subclassing.html#subclassing-gobject)
+:::
 
-*Before you continue make sure you've read [Extending GObject Classes in GJS](../../gjs/transition.html#extending-gobject-classes)*
+The user interface file you have created, `window.ui`, is a template for your application. To use this template and its widgets we need to load it.
 
 ## Loading the template
 

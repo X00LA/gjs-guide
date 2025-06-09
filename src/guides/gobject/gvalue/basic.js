@@ -16,6 +16,11 @@ stringValue.set_string('string value');
 console.log(stringValue.get_string());
 // #endregion gvalue-set
 
+// #region gvalue-ctor
+const intValue = new GObject.Value(GObject.TYPE_INT, 1);
+console.log(intValue.get_int());
+// #endregion gvalue-ctor
+
 // #region gvalue-check
 const doubleValue = new GObject.Value();
 doubleValue.init(GObject.TYPE_DOUBLE);

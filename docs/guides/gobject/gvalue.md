@@ -27,6 +27,11 @@ argument and sets the value.
 
 <<< @/../src/guides/gobject/gvalue/basic.js#gvalue-set{js}
 
+As of GJS 1.84 (GNOME 48), a `GObject.Value` can be initialized and set with
+the constructor:
+
+<<< @/../src/guides/gobject/gvalue/basic.js#gvalue-ctor{js}
+
 The type of an initialized `GObject.Value` can be checked by calling
 [`GObject.type_check_value_holds()`]:
 

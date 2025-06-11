@@ -194,7 +194,10 @@ Extensions that access the clipboard, with or without user interaction, **MUST**
 declare it in the description.
 
 An extension **MUST NOT** share clipboard data with a third-party without
-explicit user interaction (e.g. button click, keyboard shortcut).
+explicit user interaction (e.g. button click, a user-defined keyboard shortcut).
+
+An extension **MUST NOT** ship with default keyboard shortcuts
+for sharing clipboard data.
 
 ### Privileged Subprocess must not be user-writable
 

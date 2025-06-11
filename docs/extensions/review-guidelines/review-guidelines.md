@@ -188,6 +188,14 @@ Extensions may install modules from well-known services such as `pip`, `npm` or
 preferences may include a page which describes the modules to be installed with
 a button.
 
+### Clipboard Access must be declared
+
+Extensions that access the clipboard, with or without user interaction, **MUST**
+declare it in the description.
+
+An extension **MUST NOT** share clipboard data with a third-party without
+explicit user interaction (e.g. button click, keyboard shortcut).
+
 ### Privileged Subprocess must not be user-writable
 
 Spawning privileged subprocesses should be avoided at all costs.

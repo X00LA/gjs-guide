@@ -266,6 +266,20 @@ the user data online.
 
 ## Legal Restrictions
 
+### Code of Conduct
+
+Extensions distributed on the [extensions.gnome.org][ego] website are subject
+to the [Code of Conduct][coc]. While extensions may be used to download, access
+or operate on external content, anything distributed from GNOME infrastructure
+**MUST NOT** violate the CoC. This includes:
+
+* Extension name and description
+* Text content, icons, emojis and other media
+* Screenshots
+
+If an extension passes review, but contains content violating the Code of
+Conduct, please [open a Code of Conduct report][coc-report].
+
 ### Licensing
 
 GNOME Shell is licensed under the terms of the `GPL-2.0-or-later`, which means
@@ -328,6 +342,8 @@ There are several ways for you to get help with your extension.
 - Ask on StackOverflow using the [gnome-shell-extensions][stackoverflow-extensions] and/or [gjs][stackoverflow-gjs] tags
 
 [ego]: https://extensions.gnome.org
+[coc]: https://conduct.gnome.org
+[coc-report]: https://conduct.gnome.org
 [gjsg]: https://gjs.guide
 [javascript]: https://wiki.gnome.org/JavaScript
 [gitlab]: https://wiki.gnome.org/GitLab

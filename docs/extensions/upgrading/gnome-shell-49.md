@@ -22,19 +22,34 @@ There were no relevant changes to `prefs.js` in GNOME 49.
 :::
 
 ## GNOME Shell
+
 ### Brightness Manager
 
-GNOME Shell 49 includes the new `/misc/brightnessManager.js` file for monitor brightness management which was previously handled in gnome-settings-daemon.
+GNOME Shell 49 includes the new `/misc/brightnessManager.js` file for
+monitor brightness management which was previously handled
+in gnome-settings-daemon.
 
-The main instances of the brightness manager can be accessed with `Main.brightnessManager`. The QS brightness slider in `ui/status/brightness.js` was adjusted accordingly and a `org.gnome.Shell.Brightness` D-Bus interface was added in `ui/shellDBus.js`.
+The main instances of the brightness manager can be accessed with
+`Main.brightnessManager`. The QS brightness slider in `ui/status/brightness.js`
+was adjusted accordingly and a `org.gnome.Shell.Brightness` D-Bus interface
+was added in `ui/shellDBus.js`.
 
 ## GJS
 
 ### `Meta`
 
-`Meta.LogicalMonitor` and `Meta.Monitor` have been added. Their use is rather limited at the moment but they are compatible with monitor related functions on `Meta.Display` via `Meta.LogicalMonitor.get_number`. The monitor related functions on `Meta.Display` will get phased out in future releases. They can be accessed via `meta.MonitorManager.get_logical_monitors`, `meta.MonitorManager.get_monitors`, `Meta.LogicalMonitor.get_monitors` and `Meta.Backend.get_current_logical_monitor`.
+`Meta.LogicalMonitor` and `Meta.Monitor` have been added. Their use is rather 
+limited at the moment but they are compatible with monitor related functions on
+`Meta.Display` via `Meta.LogicalMonitor.get_number`. The monitor related
+functions on `Meta.Display` will get phased out in future releases. They can
+be accessed via `meta.MonitorManager.get_logical_monitors`,
+`meta.MonitorManager.get_monitors`, `Meta.LogicalMonitor.get_monitors` and
+`Meta.Backend.get_current_logical_monitor`.
 
-`Meta.Backlight` has been added. The backlights can be accessed via `Meta.Monitor.get_backlight` and replace the backlight handling previously done in gnome-settings-daemon. See the GNOME Shell section for the abstraction over the backlights.
+`Meta.Backlight` has been added. The backlights can be accessed via
+`Meta.Monitor.get_backlight` and replace the backlight handling previously done
+in gnome-settings-daemon. See the GNOME Shell section for the abstraction
+over the backlights.
 
 ## Extension Tools
 

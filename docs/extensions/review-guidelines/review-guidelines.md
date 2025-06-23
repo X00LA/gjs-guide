@@ -280,6 +280,17 @@ or operate on external content, anything distributed from GNOME infrastructure
 If an extension passes review, but contains content violating the Code of
 Conduct, please [open a Code of Conduct report][coc-report].
 
+### Political Statements
+
+Extensions **MUST NOT** promote national or international political agendas.
+A reviewer **MAY** request that particular content be removed before approval
+or decide to reject an extension entirely.
+
+This policy exists to protect community members and users that live under
+duress of national and/or international sanctions. In some cases, even accessing
+parts of a website containing particular political sentiments is a criminal
+offense.
+
 ### Licensing
 
 GNOME Shell is licensed under the terms of the `GPL-2.0-or-later`, which means

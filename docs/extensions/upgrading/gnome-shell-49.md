@@ -38,6 +38,8 @@ was added in `ui/shellDBus.js`.
 
 ### `Meta`
 
+#### `Meta.LogicalMonitor` and `Meta.Monitor`
+
 `Meta.LogicalMonitor` and `Meta.Monitor` have been added. Their use is rather 
 limited at the moment but they are compatible with monitor related functions on
 `Meta.Display` via `Meta.LogicalMonitor.get_number`. The monitor related
@@ -46,10 +48,24 @@ be accessed via `meta.MonitorManager.get_logical_monitors`,
 `meta.MonitorManager.get_monitors`, `Meta.LogicalMonitor.get_monitors` and
 `Meta.Backend.get_current_logical_monitor`.
 
+#### `Meta.Backlight`
+
 `Meta.Backlight` has been added. The backlights can be accessed via
 `Meta.Monitor.get_backlight` and replace the backlight handling previously done
 in gnome-settings-daemon. See the GNOME Shell section for the abstraction
 over the backlights.
+
+#### `Meta.Window`
+
+`Meta.Window` removes the `Meta.MaximizeFlags` from the parameters
+for `maximize()` and `unmaximize()`. Also `get_maximized()` is removed and
+you can use `is_maximized()` instead.
+
+The existing API also moved to:
+
+- `get_maximize_flags()`
+- `set_maximize_flags()`
+- `set_unmaximize_flags()`
 
 ## Extension Tools
 

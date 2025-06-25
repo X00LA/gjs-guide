@@ -38,6 +38,10 @@ was added in `ui/shellDBus.js`.
 
 ### `Meta`
 
+#### `Meta.WaylandClient`
+
+`Meta.WaylandClient` was redesigned and now exists for all wayland clients. The previous use case of spawning a subprocess as a wayland client can be achieved using `Meta.WaylandClient.new_subprocess`. Previous `Meta.WaylandClient` functionality can be achieved via `Meta.WaylandClient.owns_window` and new API exposed on `Meta.Window`.
+
 #### `Meta.LogicalMonitor` and `Meta.Monitor`
 
 `Meta.LogicalMonitor` and `Meta.Monitor` have been added. Their use is rather 
@@ -66,6 +70,8 @@ The existing API also moved to:
 - `get_maximize_flags()`
 - `set_maximize_flags()`
 - `set_unmaximize_flags()`
+
+`Meta.Window.set_type`, `Meta.Window.hide_from_window_list` and `Meta.Window.show_in_window_list` were added which replaces functionality previously existing on `Meta.WaylandClient`.
 
 ## Extension Tools
 

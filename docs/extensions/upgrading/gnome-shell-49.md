@@ -23,6 +23,24 @@ There were no relevant changes to `prefs.js` in GNOME 49.
 
 ## GNOME Shell
 
+### Accessibility Toggles
+
+GNOME Shell 49 added some new quick toggles to the `ui/status/accessibility.js`:
+
+- `HighContrastToggle`
+- `MagnifierToggle`
+- `LargeTextToggle`
+- `ScreenReaderToggle`
+- `ScreenKeyboardToggle`
+- `VisualBellToggle`
+- `StickyKeysToggle`
+- `SlowKeysToggle`
+- `BounceKeysToggle`
+- `MouseKeysToggle`
+
+For this version, they are only used in the GDM accessibility menu,
+but they will eventually find their way into quick settings in GNOME Shell 50.
+
 ### Brightness Manager
 
 GNOME Shell 49 includes the new `/misc/brightnessManager.js` file for
@@ -30,9 +48,9 @@ monitor brightness management which was previously handled
 in gnome-settings-daemon.
 
 The main instances of the brightness manager can be accessed with
-`Main.brightnessManager`. The QS brightness slider in `ui/status/brightness.js`
-was adjusted accordingly and a `org.gnome.Shell.Brightness` D-Bus interface
-was added in `ui/shellDBus.js`.
+`Main.brightnessManager`. The Quick settings brightness slider in
+`ui/status/brightness.js` was adjusted accordingly and
+a `org.gnome.Shell.Brightness` D-Bus interface was added in `ui/shellDBus.js`.
 
 ## GJS
 
@@ -40,7 +58,11 @@ was added in `ui/shellDBus.js`.
 
 #### `Meta.WaylandClient`
 
-`Meta.WaylandClient` was redesigned and now exists for all wayland clients. The previous use case of spawning a subprocess as a wayland client can be achieved using `Meta.WaylandClient.new_subprocess`. Previous `Meta.WaylandClient` functionality can be achieved via `Meta.WaylandClient.owns_window` and new API exposed on `Meta.Window`.
+`Meta.WaylandClient` was redesigned and now exists for all wayland clients.
+The previous use case of spawning a subprocess as a wayland client can be
+achieved using `Meta.WaylandClient.new_subprocess`.
+Previous `Meta.WaylandClient` functionality can be achieved via
+`Meta.WaylandClient.owns_window` and new API exposed on `Meta.Window`.
 
 #### `Meta.LogicalMonitor` and `Meta.Monitor`
 
@@ -71,7 +93,9 @@ The existing API also moved to:
 - `set_maximize_flags()`
 - `set_unmaximize_flags()`
 
-`Meta.Window.set_type`, `Meta.Window.hide_from_window_list` and `Meta.Window.show_in_window_list` were added which replaces functionality previously existing on `Meta.WaylandClient`.
+`Meta.Window.set_type`, `Meta.Window.hide_from_window_list` and
+`Meta.Window.show_in_window_list` were added which replaces functionality
+previously existing on `Meta.WaylandClient`.
 
 ## Extension Tools
 

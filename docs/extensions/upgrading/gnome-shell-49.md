@@ -41,6 +41,9 @@ GNOME Shell 49 added some new quick toggles to the `ui/status/accessibility.js`:
 For this version, they are only used in the GDM accessibility menu,
 but they will eventually find their way into quick settings in GNOME Shell 50.
 
+Since the accessibility button moved to bottom of GDM, `a11y` was removed
+from the right side of GDM panel.
+
 ### Brightness Manager
 
 GNOME Shell 49 includes the new `/misc/brightnessManager.js` file for
@@ -58,6 +61,15 @@ The `DoNotDisturbSwitch` class in `ui/calendar.js` has been removed.
 Its functionality has been replaced by the new `DoNotDisturbToggle`
 quick settings toggle button, which you can now find in
 `ui/status/doNotDisturb.js`.
+
+### `WorkspaceSwitcherPopup`
+
+There's a new `MonitorWorkspaceSwitcherPopup` class,
+in `ui/workspaceSwitcherPopup.js`. The `WorkspaceSwitcherPopup` now uses this
+new class to create workspace switcher popups for all or primary monitors.
+
+As a result of this change, the `_redisplay()` method in
+`WorkspaceSwitcherPopup` has been renamed to `_redisplayAllPopups()`.
 
 ## GJS
 

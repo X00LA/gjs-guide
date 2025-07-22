@@ -52,6 +52,13 @@ The main instances of the brightness manager can be accessed with
 `ui/status/brightness.js` was adjusted accordingly and
 a `org.gnome.Shell.Brightness` D-Bus interface was added in `ui/shellDBus.js`.
 
+### Do Not Disturb Toggle
+
+The `DoNotDisturbSwitch` class in `ui/calendar.js` has been removed.
+Its functionality has been replaced by the new `DoNotDisturbToggle`
+quick settings toggle button, which you can now find in
+`ui/status/doNotDisturb.js`.
+
 ## GJS
 
 ### `Meta`

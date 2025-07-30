@@ -77,6 +77,12 @@ new class to create workspace switcher popups for all or primary monitors.
 As a result of this change, the `_redisplay()` method in
 `WorkspaceSwitcherPopup` has been renamed to `_redisplayAllPopups()`.
 
+### `Meta.Rectangle`
+
+Since GNOME Shell 45, `Meta.Rectangle` was deprecated. GNOME Shell 49 removed
+`Meta.Rectangle`, and if you are still using it, it should be replaced
+with `Mtk.Rectangle`.
+
 ## GJS
 
 ### `Meta`

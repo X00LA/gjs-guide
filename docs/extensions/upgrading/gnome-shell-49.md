@@ -44,6 +44,9 @@ but they will eventually find their way into quick settings in GNOME Shell 50.
 Since the accessibility button moved to bottom of GDM, `a11y` was removed
 from the right side of GDM panel.
 
+Also the accessibility indicator icon name renamed from
+`org.gnome.Settings-accessibility-symbolic` to `accessibility-menu-symbolic`.
+
 ### Brightness Manager
 
 GNOME Shell 49 includes the new `/misc/brightnessManager.js` file for

@@ -83,6 +83,11 @@ Since GNOME Shell 45, `Meta.Rectangle` was deprecated. GNOME Shell 49 removed
 `Meta.Rectangle`, and if you are still using it, it should be replaced
 with `Mtk.Rectangle`.
 
+### Screenshot Notification
+
+Screenshot now uses its own notification source. You can get the soruce with
+`ui/screenshot.js/getScreenshotNotificationSource()`.
+
 ## GJS
 
 ### `Meta`

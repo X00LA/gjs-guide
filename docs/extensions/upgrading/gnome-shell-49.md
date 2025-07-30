@@ -65,6 +65,9 @@ Its functionality has been replaced by the new `DoNotDisturbToggle`
 quick settings toggle button, which you can now find in
 `ui/status/doNotDisturb.js`.
 
+Also, message indicator in date menu, now only uses
+`message-indicator-symbolic` icon name when it is visiable.
+
 ### `WorkspaceSwitcherPopup`
 
 There's a new `MonitorWorkspaceSwitcherPopup` class,

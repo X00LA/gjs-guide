@@ -123,12 +123,6 @@ over the backlights.
 for `maximize()` and `unmaximize()`. Also `get_maximized()` is removed and
 you can use `is_maximized()` instead.
 
-The existing API also moved to:
-
-- `get_maximize_flags()`
-- `set_maximize_flags()`
-- `set_unmaximize_flags()`
-
 `Meta.Window.set_type`, `Meta.Window.hide_from_window_list` and
 `Meta.Window.show_in_window_list` were added which replaces functionality
 previously existing on `Meta.WaylandClient`.

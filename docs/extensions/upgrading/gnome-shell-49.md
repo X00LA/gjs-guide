@@ -88,6 +88,12 @@ with `Mtk.Rectangle`.
 Screenshot now uses its own notification source. You can get the soruce with
 `ui/screenshot.js/getScreenshotNotificationSource()`.
 
+### App Menu Button
+
+GNOME Shell 49 removes the `AppMenuButton` from `js/ui/panel.js`. This button
+was unused since GNOME Shell 45. So if your extension still relies on that code,
+you'll need to implement or copy it.
+
 ## GJS
 
 ### `Meta`

@@ -66,7 +66,7 @@ quick settings toggle button, which you can now find in
 `ui/status/doNotDisturb.js`.
 
 Also, message indicator in date menu, now only uses
-`message-indicator-symbolic` icon name when it is visiable.
+`message-indicator-symbolic` icon name when it is visible.
 
 ### `WorkspaceSwitcherPopup`
 
@@ -85,7 +85,7 @@ with `Mtk.Rectangle`.
 
 ### Screenshot Notification
 
-Screenshot now uses its own notification source. You can get the soruce with
+Screenshot now uses its own notification source. You can get the source with
 `ui/screenshot.js/getScreenshotNotificationSource()`.
 
 ### App Menu Button

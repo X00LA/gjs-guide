@@ -127,7 +127,9 @@ over the backlights.
 
 `Meta.Window` removes the `Meta.MaximizeFlags` from the parameters
 for `maximize()` and `unmaximize()`. Also `get_maximized()` is removed and
-you can use `is_maximized()` instead.
+you can use `is_maximized()` instead. To maximize or unmaximize the window
+horizontally or vertically, you can call new methods `set_maximize_flags()`
+and `set_unmaximize_flags()`.
 
 `Meta.Window.set_type`, `Meta.Window.hide_from_window_list` and
 `Meta.Window.show_in_window_list` were added which replaces functionality

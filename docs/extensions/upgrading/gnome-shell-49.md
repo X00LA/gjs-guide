@@ -94,6 +94,12 @@ GNOME Shell 49 removes the `AppMenuButton` from `js/ui/panel.js`. This button
 was unused since GNOME Shell 45. So if your extension still relies on that code,
 you'll need to implement or copy it.
 
+### `CaptivePortalHandler`
+
+`CaptivePortalHandler._portalHelperDone()` method in `ui/status/network.js`
+renamed to `_portalHelperStatusChanged()` and it's getting called when the
+`StatusChanged` signal is getting emitted from portal helper.
+
 ## GJS
 
 ### `Meta`

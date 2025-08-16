@@ -118,6 +118,13 @@ replaced by `inhibit_cursor_visibility` and `uninhibit_cursor_visibility`,
 `ScreenShield` class in `ui/screenShield.js` added a new `_hidePointer()`
 method to hide the pointer.
 
+### `NotificationsBox` players
+
+GNOME Shell 49 added the ability to quickly pause or resume media in
+unlock dialog. To do that, `NotificationsBox` class in `ui/unlockDialog.js`
+added two methods: `_addPlayer()` and `_removePlayer()`. Added players
+are stored in `_players` property.
+
 ## GJS
 
 ### `Meta`

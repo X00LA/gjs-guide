@@ -111,6 +111,13 @@ To show the OSD on any combination of monitors, `OsdWindowManager` in
 
 You can use `showOne()` method if you still want to use the monitor index.
 
+### `ScreenShield`
+
+Since the `Meta.CursorTracker.set_pointer_visible()` method has been
+replaced by `inhibit_cursor_visibility` and `uninhibit_cursor_visibility`,
+`ScreenShield` class in `ui/screenShield.js` added a new `_hidePointer()`
+method to hide the pointer.
+
 ## GJS
 
 ### `Meta`

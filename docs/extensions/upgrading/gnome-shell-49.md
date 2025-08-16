@@ -100,6 +100,17 @@ you'll need to implement or copy it.
 renamed to `_portalHelperStatusChanged()` and it's getting called when the
 `StatusChanged` signal is getting emitted from portal helper.
 
+### `OsdWindowManager`
+
+To show the OSD on any combination of monitors, `OsdWindowManager` in
+`ui/osdWindow.js` now uses three show methods:
+
+- `show()`
+- `showOne()`
+- `showAll()`
+
+You can use `showOne()` method if you still want to use the monitor index.
+
 ## GJS
 
 ### `Meta`

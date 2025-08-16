@@ -113,10 +113,8 @@ You can use `showOne()` method if you still want to use the monitor index.
 
 ### `ScreenShield`
 
-Since the `Meta.CursorTracker.set_pointer_visible()` method has been
-replaced by `inhibit_cursor_visibility` and `uninhibit_cursor_visibility`,
-`ScreenShield` class in `ui/screenShield.js` added a new `_hidePointer()`
-method to hide the pointer.
+To adapt `Meta.CursorTracker` changes, `ScreenShield` class in
+`ui/screenShield.js` added a new `_hidePointer()` method to hide the pointer.
 
 ### `NotificationsBox` players
 
@@ -165,6 +163,11 @@ and `set_unmaximize_flags()`.
 `Meta.Window.set_type`, `Meta.Window.hide_from_window_list` and
 `Meta.Window.show_in_window_list` were added which replaces functionality
 previously existing on `Meta.WaylandClient`.
+
+#### `Meta.CursorTracker`
+
+`Meta.CursorTracker.set_pointer_visible()` method has been
+replaced by `inhibit_cursor_visibility()` and `uninhibit_cursor_visibility()`.
 
 ## Extension Tools
 

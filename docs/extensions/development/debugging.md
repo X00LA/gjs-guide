@@ -66,11 +66,20 @@ little isolation.
 
 A nested instance is wrapped in a new D-Bus session, which allows GNOME Shell to
 export D-Bus services and other tasks that would normally conflict with the host
-system. Start a nested instance by running the command below in a new terminal:
+system. You can use development kit to start a nested instance by running
+the command below in a new terminal:
 
+::: details GNOME 49 and later {open}
+```sh
+dbus-run-session -- gnome-shell --devkit
+```
+:::
+
+::: details GNOME 48 and earlier
 ```sh
 dbus-run-session -- gnome-shell --nested --wayland
 ```
+:::
 
 GNOME Shell and Mutter will log many debug messages and harmless warnings to the
 terminal, and display a new desktop in a window. The process can be further
@@ -248,7 +257,7 @@ binary is not a JavaScript document that it can run. Instead, a debugger like
 `gdb` can be used to start the process:
 
 ```sh
-$ dbus-run-session -- gdb --args gnome-shell --nested --wayland
+$ dbus-run-session -- gdb --args gnome-shell --devkit
 ```
 
 Be sure to install any missing debug symbols, including those for mozjs, then
@@ -256,7 +265,7 @@ enter `run` at the prompt:
 
 ```sh
 (gdb) run
-Starting program: /usr/bin/gnome-shell --nested --wayland
+Starting program: /usr/bin/gnome-shell --devkit
 ...
 Thread 1 "gnome-shell" received signal SIGTRAP, Trace/breakpoint trap.
 JS::MutableHandle<JS::Value>::set (v=..., this=<optimized out>, this=<optimized out>, v=...) at /usr/include/mozjs-102/js/RootingAPI.h:708
@@ -322,7 +331,7 @@ code, but this time with `console.error('Serious Stuff!')`:
 ```sh
 (gdb) set env G_DEBUG=fatal-criticals
 (gdb) run
-Starting program: /usr/bin/gnome-shell --nested --wayland
+Starting program: /usr/bin/gnome-shell --devkit
 ...
 Thread 1 "gnome-shell" received signal SIGTRAP, Trace/breakpoint trap.
 _g_log_abort (breakpoint=<optimized out>) at ../glib/gmessages.c:555

@@ -123,6 +123,16 @@ unlock dialog. To do that, `NotificationsBox` class in `ui/unlockDialog.js`
 added two methods: `_addPlayer()` and `_removePlayer()`. Added players
 are stored in `_players` property.
 
+### Debugging
+
+Since X11 is disabled by default, the nested mode is no longer available.
+
+To get a nested shell instance you can use development kit:
+
+```bash
+dbus-run-session -- gnome-shell --devkit
+```
+
 ## GJS
 
 ### `Meta`

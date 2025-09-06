@@ -179,6 +179,13 @@ previously existing on `Meta.WaylandClient`.
 `Meta.CursorTracker.set_pointer_visible()` method has been
 replaced by `inhibit_cursor_visibility()` and `uninhibit_cursor_visibility()`.
 
+### Clutter
+
+#### `Clutter.ClickAction()` and `Clutter.TapAction()`
+
+`Clutter.ClickAction()` and `Clutter.TapAction()` have been removed. You should
+now use `Clutter.ClickGesture()` and `Clutter.LongPressGesture()` instead.
+
 ## Extension Tools
 
 `gnome-extensions` added the `upload` command to ease the upload process to EGO:

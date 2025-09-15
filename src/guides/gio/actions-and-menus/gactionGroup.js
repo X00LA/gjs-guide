@@ -23,14 +23,14 @@ actionGroup.add_action_entries([
     },
     {
         name: 'paramAction',
-        parameter_type: new GLib.VariantType('s'),
+        parameter_type: 's',
         activate: (action, parameter) => {
             console.log(`${action.name} activated: ${parameter.unpack()}`);
         },
     },
     {
         name: 'stateAction',
-        state: GLib.Variant.new_boolean(true),
+        state: 'true',
         change_state: (action, value) => {
             console.log(`${action.name} change requested: ${value.print(true)}`);
         },

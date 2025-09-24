@@ -16,7 +16,7 @@ application.connect('startup', () => {
 
 application.connect('shutdown', () => {
     console.log('The application is shutting down');
-    application.hold();
+    application.release();
 });
 
 

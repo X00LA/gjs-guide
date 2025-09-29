@@ -154,6 +154,12 @@ tested without disrupting the current session.
     $ dbus-run-session -- gnome-shell --devkit
     ```
 
+    ::: details GNOME 48 and earlier
+        ```sh:no-line-numbers
+        $ dbus-run-session -- gnome-shell --nested --wayland
+        ```
+    :::
+
 2. **Open a terminal *inside* the new session and enable the extension**
 
     ```sh:no-line-numbers

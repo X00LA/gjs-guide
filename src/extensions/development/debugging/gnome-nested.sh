@@ -4,4 +4,10 @@ export G_MESSAGES_DEBUG=all
 export MUTTER_DEBUG_DUMMY_MODE_SPECS=1366x768
 export SHELL_DEBUG=all
 
-dbus-run-session -- gnome-shell --devkit
+# Check if we need `mutter-devkit` (GNOME 49)
+if [ "$(gnome-shell --version | awk '{print int($3)}')" -ge 49 ]; then
+    command -V mutter-devkit || exit 1
+    dbus-run-session -- gnome-shell --devkit
+else
+    dbus-run-session -- gnome-shell --nested --wayland
+fi

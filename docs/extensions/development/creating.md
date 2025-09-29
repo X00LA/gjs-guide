@@ -135,6 +135,16 @@ Note that GNOME Shell will log many messages unrelated to your extension, and
 
 ### Wayland Sessions
 
+::: tip
+You may need to install `mutter-devkit` on GNOME 49 and later.
+
+::: details `mutter-devkit` Packages
+| Distribution | Package Name    |
+|--------------|-----------------|
+| Arch         | `mutter-devkit` |
+| Fedora       | `mutter-devel`  |
+:::
+
 Wayland sessions support running GNOME Shell in window, so an extension can be
 tested without disrupting the current session.
 

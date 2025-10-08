@@ -145,6 +145,14 @@ class ExampleIndicator extends QuickSettings.SystemIndicator {
         this._settings.bind('feature-enabled',
             this._indicator, 'visible',
             Gio.SettingsBindFlags.DEFAULT);
+
+        // Add a toggle to the quick settings items
+        this.quickSettingsItems.push(new ExampleToggle(extensionObject));
+    }
+
+    destroy() {
+        this.quickSettingsItems.forEach(item => item.destroy());
+        super.destroy();
     }
 });
 // #endregion example-indicator
@@ -153,13 +161,11 @@ class ExampleIndicator extends QuickSettings.SystemIndicator {
 export default class ExampleExtension extends Extension {
     enable() {
         this._indicator = new ExampleIndicator(this);
-        this._indicator.quickSettingsItems.push(new ExampleToggle(this));
 
         Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicator);
     }
 
     disable() {
-        this._indicator.quickSettingsItems.forEach(item => item.destroy());
         this._indicator.destroy();
         this._indicator = null;
     }

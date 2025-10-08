@@ -39,14 +39,14 @@ if they choose not to add an icon.
 :::
 
 The `QuickSettings.SystemIndicator` class is used to manage quick settings
-items, and may also be used to display an icon:
+items, and may also be used to display an icon. You can also add
+any quick settings items to the `quickSettingsItems` array:
 
 <<< @/../src/extensions/topics/quick-settings/extension.js#example-indicator{js}
 
 
-Add any quick settings items to the `quickSettingsItems` array, then call
-`Panel.addExternalIndicator()` to have your indicator and items added to
-an appropriate place:
+Then call `Panel.addExternalIndicator()` to have your indicator and
+items added to an appropriate place:
 
 <<< @/../src/extensions/topics/quick-settings/extension.js#example-extension{js}
 

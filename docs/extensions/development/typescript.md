@@ -59,10 +59,7 @@ Now that you have this file in place, you can run the following to install the
 dependencies:
 
 ```sh:no-line-numbers
-npm install --save-dev \
-    eslint \
-    eslint-plugin-jsdoc \
-    typescript
+npm install --save-dev typescript
 npm install @girs/gjs @girs/gnome-shell
 ```
 

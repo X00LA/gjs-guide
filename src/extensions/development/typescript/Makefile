@@ -22,9 +22,7 @@ $(NAME).zip: dist/extension.js dist/prefs.js schemas/gschemas.compiled
 pack: $(NAME).zip
 
 install: $(NAME).zip
-	@touch ~/.local/share/gnome-shell/extensions/$(NAME)@$(DOMAIN)
-	@rm -rf ~/.local/share/gnome-shell/extensions/$(NAME)@$(DOMAIN)
-	@mv dist ~/.local/share/gnome-shell/extensions/$(NAME)@$(DOMAIN)
+	gnome-extensions install --force $(NAME).zip
 
 clean:
 	@rm -rf dist node_modules $(NAME).zip

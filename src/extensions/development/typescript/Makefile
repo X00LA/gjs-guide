@@ -5,11 +5,11 @@ DOMAIN=example.com
 
 all: dist/extension.js
 
-node_modules: package.json
+node_modules/.package-lock.json: package.json
 	npm install
 
-dist/extension.js dist/prefs.js: node_modules
-	tsc
+dist/extension.js dist/prefs.js: node_modules/.package-lock.json *.ts
+	npm run build
 
 schemas/gschemas.compiled: schemas/org.gnome.shell.extensions.$(NAME).gschema.xml
 	glib-compile-schemas schemas

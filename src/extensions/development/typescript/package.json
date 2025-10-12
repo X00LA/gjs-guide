@@ -14,5 +14,8 @@
     "url": "https://github.com/example/my-extension/issues"
   },
   "homepage": "https://github.com/example/my-extension#readme",
-  "sideEffects": false
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc"
+  }
 }

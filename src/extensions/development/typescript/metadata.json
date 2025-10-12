@@ -5,6 +5,10 @@
     "url": "https://github.com/example/my-extension",
     "settings-schema": "org.gnome.shell.extensions.my-extension",
     "shell-version": [
-        "45"
+        "45",
+        "46",
+        "47",
+        "48",
+        "49"
     ]
 }

@@ -41,6 +41,25 @@ cspell:
   rules:
     - when: always
 
+typescript-guide:
+  stage: review
+  script:
+    - cd src/extensions/development/typescript
+    # Install commands from docs/extensions/development/typescript.md
+    - npm install --save-dev typescript
+    - npm install @girs/gjs @girs/gnome-shell
+    # npm run build performs the TypeScript build and typecheck
+    - npm run build
+  cache:
+    # Daily cache rotation to ensure fresh dependencies
+    key: typescript-guide-$(date +%Y-%m-%d)
+    paths:
+      - src/extensions/development/typescript/node_modules/
+  rules:
+    - changes:
+        - src/extensions/development/typescript/**/*
+      when: always
+
 
 build:
   stage: build

@@ -54,6 +54,11 @@ how to use properties in GJS.
 
 ### Declaring Properties
 
+::: tip
+For read-write properties, GJS provides default `get` and `set` accessors. You
+can use them or write your own.
+:::
+
 When defining properties of a GObject subclass, the properties must be declared
 in the `Properties` dictionary of the class definition. Each entry contains a
 [`GObject.ParamSpec`] defining the attributes and behavior of the property,

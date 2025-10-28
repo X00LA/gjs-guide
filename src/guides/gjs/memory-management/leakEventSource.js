@@ -29,7 +29,7 @@ class MyIndicator extends PanelMenu.Button {
     _onDestroy() {
         // We don't have a reference to `sourceId` so we can't remove the
         // source from the loop. We should have assigned the source ID to an
-        // object property in `_init()` like `this._timeoutId`
+        // object property in the constructor like `this._timeoutId`
 
         super._onDestroy();
     }

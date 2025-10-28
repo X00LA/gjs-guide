@@ -13,8 +13,8 @@ import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js'
 // #region example-toggle
 const ExampleToggle = GObject.registerClass(
 class ExampleToggle extends QuickSettings.QuickToggle {
-    _init(extensionObject) {
-        super._init({
+    constructor(extensionObject) {
+        super({
             title: _('Example Title'),
             subtitle: _('Example Subtitle'),
             iconName: 'selection-mode-symbolic',
@@ -33,8 +33,8 @@ class ExampleToggle extends QuickSettings.QuickToggle {
 // #region example-menu-toggle
 const ExampleMenuToggle = GObject.registerClass(
 class ExampleMenuToggle extends QuickSettings.QuickMenuToggle {
-    _init(extensionObject) {
-        super._init({
+    constructor(extensionObject) {
+        super({
             title: _('Example Title'),
             subtitle: _('Example Subtitle'),
             iconName: 'selection-mode-symbolic',
@@ -75,8 +75,8 @@ class ExampleMenuToggle extends QuickSettings.QuickMenuToggle {
 // #region example-slider
 const ExampleSlider = GObject.registerClass(
 class ExampleSlider extends QuickSettings.QuickSlider {
-    _init(extensionObject) {
-        super._init({
+    constructor(extensionObject) {
+        super({
             iconName: 'selection-mode-symbolic',
             iconLabel: _('Icon Accessible Name'),
         });
@@ -117,8 +117,8 @@ class ExampleSlider extends QuickSettings.QuickSlider {
 // #region example-button
 const ExampleButton = GObject.registerClass(
 class ExampleButton extends QuickSettings.QuickSettingsItem {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'icon-button',
             can_focus: true,
             icon_name: 'selection-mode-symbolic',
@@ -133,8 +133,8 @@ class ExampleButton extends QuickSettings.QuickSettingsItem {
 // #region example-indicator
 const ExampleIndicator = GObject.registerClass(
 class ExampleIndicator extends QuickSettings.SystemIndicator {
-    _init(extensionObject) {
-        super._init();
+    constructor(extensionObject) {
+        super();
 
         // Create an icon for the indicator
         this._indicator = this._addIndicator();

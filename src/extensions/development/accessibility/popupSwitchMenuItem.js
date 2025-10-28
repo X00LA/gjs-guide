@@ -14,14 +14,14 @@ const Switch = GObject.registerClass({
             false),
     },
 }, class Switch extends St.Bin {
-    _init(state) {
-        this._state = false;
-
-        super._init({
+    constructor(state) {
+        super({
             style_class: 'toggle-switch',
             accessible_role: Atk.Role.CHECK_BOX,
             state,
         });
+
+        this._state = false;
     }
 
     get state() {
@@ -51,8 +51,8 @@ const Switch = GObject.registerClass({
 const PopupSwitchMenuItem = GObject.registerClass({
     Signals: {'toggled': {param_types: [GObject.TYPE_BOOLEAN]}},
 }, class PopupSwitchMenuItem extends PopupBaseMenuItem {
-    _init(text, active, params) {
-        super._init(params);
+    constructor(text, active, params) {
+        super(params);
 
         this.label = new St.Label({
             text,

@@ -6,7 +6,6 @@ export SHELL_DEBUG=all
 
 # Check if we need `mutter-devkit` (GNOME 49)
 if [ "$(gnome-shell --version | awk '{print int($3)}')" -ge 49 ]; then
-    command -V mutter-devkit || exit 1
     dbus-run-session gnome-shell --devkit --wayland
 else
     dbus-run-session gnome-shell --nested --wayland

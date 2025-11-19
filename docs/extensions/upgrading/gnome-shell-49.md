@@ -130,7 +130,7 @@ Since X11 is disabled by default, the nested mode is no longer available.
 To get a nested shell instance you can use development kit:
 
 ```bash
-dbus-run-session -- gnome-shell --devkit
+dbus-run-session gnome-shell --devkit --wayland
 ```
 
 ## GJS

@@ -71,13 +71,13 @@ the command below in a new terminal:
 
 ::: details GNOME 49 and later {open}
 ```sh
-dbus-run-session -- gnome-shell --devkit
+dbus-run-session gnome-shell --devkit --wayland
 ```
 :::
 
 ::: details GNOME 48 and earlier
 ```sh
-dbus-run-session -- gnome-shell --nested --wayland
+dbus-run-session gnome-shell --nested --wayland
 ```
 :::
 
@@ -257,7 +257,7 @@ binary is not a JavaScript document that it can run. Instead, a debugger like
 `gdb` can be used to start the process:
 
 ```sh
-$ dbus-run-session -- gdb --args gnome-shell --devkit
+$ dbus-run-session -- gdb --args gnome-shell --devkit --wayland
 ```
 
 Be sure to install any missing debug symbols, including those for mozjs, then
@@ -265,7 +265,7 @@ enter `run` at the prompt:
 
 ```sh
 (gdb) run
-Starting program: /usr/bin/gnome-shell --devkit
+Starting program: /usr/bin/gnome-shell --devkit --wayland
 ...
 Thread 1 "gnome-shell" received signal SIGTRAP, Trace/breakpoint trap.
 JS::MutableHandle<JS::Value>::set (v=..., this=<optimized out>, this=<optimized out>, v=...) at /usr/include/mozjs-102/js/RootingAPI.h:708

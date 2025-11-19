@@ -152,12 +152,12 @@ tested without disrupting the current session.
 1. **Start a nested GNOME Shell session**
 
     ```sh:no-line-numbers
-    $ dbus-run-session -- gnome-shell --devkit
+    $ dbus-run-session gnome-shell --devkit --wayland
     ```
 
     ::: details GNOME 48 and earlier
         ```sh:no-line-numbers
-        $ dbus-run-session -- gnome-shell --nested --wayland
+        $ dbus-run-session gnome-shell --nested --wayland
         ```
     :::
 

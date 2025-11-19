@@ -139,10 +139,11 @@ Note that GNOME Shell will log many messages unrelated to your extension, and
 You may need to install `mutter-devkit` on GNOME 49 and later.
 
 ::: details `mutter-devkit` Packages
-| Distribution | Package Name    |
-|--------------|-----------------|
-| Arch         | `mutter-devkit` |
-| Fedora       | `mutter-devel`  |
+| Distribution | Package Name     |
+|--------------|------------------|
+| Arch         | `mutter-devkit`  |
+| Fedora       | `mutter-devel`   |
+| Ubuntu       | `mutter-dev-bin` |
 :::
 
 Wayland sessions support running GNOME Shell in window, so an extension can be

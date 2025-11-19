@@ -84,9 +84,7 @@ dbus-run-session gnome-shell --nested --wayland
 GNOME Shell and Mutter will log many debug messages and harmless warnings to the
 terminal, and display a new desktop in a window. The process can be further
 controlled by setting environment variables used when
-[Running GLib Applications](https://docs.gtk.org/glib/running.html) and
-specifically the `MUTTER_DEBUG_DUMMY_MODE_SPECS` variable which can be used to
-set the display resolution:
+[Running GLib Applications](https://docs.gtk.org/glib/running.html):
 
 <<< @/../src/extensions/development/debugging/gnome-nested.sh{sh}
 

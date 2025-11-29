@@ -216,6 +216,20 @@ However, if an extension is tested and found to be fundamentally broken it will
 be rejected. Extensions which serve no purpose or have no functionality will
 also be rejected.
 
+### Extensions must not be AI-generated
+
+Extensions are hand-reviewed by volunteers in our community, who spend
+considerable time checking for errors, but also recommending best practices
+and helping new developers improve their skills.
+
+While it is **not** prohibited to use AI as a learning aid or a development tool
+(i.e. code completions), extension developers should be able to justify and
+explain the code they submit, within reason.
+
+Submissions with large amounts of unnecessary code, inconsistent code style,
+imaginary API usage, comments serving as LLM prompts, or other indications
+of AI-generated output will be rejected.
+
 ### metadata.json must be well-formed
 
 The `metadata.json` file that ships with every extension should be well-formed

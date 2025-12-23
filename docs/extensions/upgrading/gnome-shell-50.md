@@ -1,0 +1,50 @@
+---
+title: Port Extensions to GNOME Shell 50
+---
+# Port Extensions to GNOME Shell 50
+
+## Metadata
+
+::: tip
+There were no relevant changes to `metadata.json` in GNOME 50.
+:::
+
+## Extension
+
+::: tip
+There were no relevant changes to `extension.js` in GNOME 50.
+:::
+
+## Preferences
+
+::: tip
+There were no relevant changes to `prefs.js` in GNOME 50.
+:::
+
+## GNOME Shell
+
+### `easeAsync()`
+
+GNOME Shell 50 adds a new `easeAsync()` function which is the async variant of
+`ease()`. When the transition is completed, the promise is resolved:
+
+```js
+await actor.easeAsync({
+    translation_y: 0,
+    duration: 300,
+    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+});
+```
+
+For transition interruption, the promise is rejected, and you can catch
+the CANCELLED error.
+
+If you want to ignore CANCELLED errors but otherwise log them via `logError()`,
+there is a new `logErrorUnlessCancelled()` helper function in
+`misc/errorUtils.js`.
+
+## GJS
+
+::: tip
+There were no relevant changes to GJS in GNOME 50.
+:::

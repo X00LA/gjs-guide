@@ -119,6 +119,7 @@ Using `St` widgets in an extension
 
 How to upgrade extensions across Shell versions
 
+- [GNOME Shell 50](upgrading/gnome-shell-50.md)
 - [GNOME Shell 49](upgrading/gnome-shell-49.md)
 - [GNOME Shell 48](upgrading/gnome-shell-48.md)
 - [GNOME Shell 47](upgrading/gnome-shell-47.md)

@@ -43,7 +43,7 @@ If you want to ignore CANCELLED errors but otherwise log them via `logError()`,
 there is a new `logErrorUnlessCancelled()` helper function in
 `misc/errorUtils.js`.
 
-### Time Limits Manager Parental Control
+### Time Limits Manager and Parental Control
 
 When the parental controls session limits are reached,
 GNOME Shell 50 shows a new widget instead of the unlock prompt.
@@ -86,6 +86,15 @@ when the microphone is muted.
 
 There is a new `org.gnome.desktop.calendar.week-start-day` settings and
 `ui/calendar.js` adds a new `_getWeekStartDay()` function for that.
+
+### Restart helper
+
+`show-restart-message` and `restart` signals aren't emitted in
+`global.display` anymore. You should use `org.gnome.Shell.RestartHelper`
+instead.
+
+Also, `RunDialog._restart()` method has been removed form `ui/runDialog.js`
+since restart is only available on X11 and GNOME Shell 50 removed X11 support.
 
 ### `gnome-extensions`
 

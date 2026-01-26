@@ -43,6 +43,26 @@ If you want to ignore CANCELLED errors but otherwise log them via `logError()`,
 there is a new `logErrorUnlessCancelled()` helper function in
 `misc/errorUtils.js`.
 
+### Time Limits Manager Parental Control
+
+When the parental controls session limits are reached,
+GNOME Shell 50 shows a new widget instead of the unlock prompt.
+
+`gdm/authPrompt.js` has a new `ParentalControlsShield` class for this widget.
+`AuthPrompt._parentalControlsShield` holds the instance
+after calling `AuthPrompt.setAuthBlocked()`.
+
+`misc/timeLimitsManager.js` holds the `parentalControlsManager` and calls the
+`TimeLimitsManager._onSessionLimitsChanged()` on `session-limits-changed` signal.
+
+Also, you can use these properties from `TimeLimitsManager` to check whether
+the feature is enabled:
+
+- `parentalControlsSessionLimitsEnabled`
+- `wellbeingDailyLimitEnabled`
+
+You can access the instance with `Main.timeLimitsManager`.
+
 ### `gnome-extensions`
 
 The `install` command for `gnome-extensions` has added a `print-uuid` flag.

@@ -82,6 +82,11 @@ since they don't have any input-method caller.
 method since the indicator no longer uses `privacy-indicator` style classname
 when the microphone is muted.
 
+### Calendar
+
+There is a new `org.gnome.desktop.calendar.week-start-day` settings and
+`ui/calendar.js` adds a new `_getWeekStartDay()` function for that.
+
 ### `gnome-extensions`
 
 The `install` command for `gnome-extensions` has added a `print-uuid` flag.

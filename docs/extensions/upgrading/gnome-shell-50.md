@@ -43,6 +43,11 @@ If you want to ignore CANCELLED errors but otherwise log them via `logError()`,
 there is a new `logErrorUnlessCancelled()` helper function in
 `misc/errorUtils.js`.
 
+### `gnome-extensions`
+
+The `install` command for `gnome-extensions` has added a `print-uuid` flag.
+With this flag, the extension UUID is printed on success.
+
 ## GJS
 
 ::: tip

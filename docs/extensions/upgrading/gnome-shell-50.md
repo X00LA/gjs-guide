@@ -63,6 +63,11 @@ the feature is enabled:
 
 You can access the instance with `Main.timeLimitsManager`.
 
+### Keyboard Manager
+
+`misc/keyboardManager.js` removed `releaseKeyboard()` and `holdKeyboard()`
+since they don't have any input-method caller.
+
 ### `gnome-extensions`
 
 The `install` command for `gnome-extensions` has added a `print-uuid` flag.

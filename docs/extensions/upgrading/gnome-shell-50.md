@@ -76,6 +76,12 @@ are supported and enabled for the current user.
 `misc/keyboardManager.js` removed `releaseKeyboard()` and `holdKeyboard()`
 since they don't have any input-method caller.
 
+### Input Indicator
+
+`OutputIndicator` in `ui/status/volume.js` adds a new `_updatePrivacyIndicator()`
+method since the indicator no longer uses `privacy-indicator` style classname
+when the microphone is muted.
+
 ### `gnome-extensions`
 
 The `install` command for `gnome-extensions` has added a `print-uuid` flag.

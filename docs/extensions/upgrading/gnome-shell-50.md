@@ -63,6 +63,14 @@ the feature is enabled:
 
 You can access the instance with `Main.timeLimitsManager`.
 
+In `parentalControlsManager.js`, you can get the `ParentalControlsManager`
+instance by `getDefault()` function.
+
+The `ParentalControlsManager` adds `appFilterEnabled()` and
+`sessionLimitsEnabled()` to check the status. Additionally, there is
+`anyParentalControlsEnabled` property to check whether any parental controls
+are supported and enabled for the current user.
+
 ### Keyboard Manager
 
 `misc/keyboardManager.js` removed `releaseKeyboard()` and `holdKeyboard()`

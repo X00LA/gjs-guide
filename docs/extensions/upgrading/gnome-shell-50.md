@@ -96,6 +96,10 @@ instead.
 Also, `RunDialog._restart()` method has been removed form `ui/runDialog.js`
 since restart is only available on X11 and GNOME Shell 50 removed X11 support.
 
+### Slider
+
+`Slider` in `ui/slider.js` added `addMark()` and `clearMarks()` helper methods.
+
 ### `gnome-extensions`
 
 The `install` command for `gnome-extensions` has added a `print-uuid` flag.

@@ -103,6 +103,11 @@ With this flag, the extension UUID is printed on success.
 
 ## GJS
 
-::: tip
-There were no relevant changes to GJS in GNOME 50.
-:::
+### One-shot timeout and idle functions
+
+To make the idle and timeouts introspectable, and make them clear that they are
+only called once, `GLib` added three new one-shot functions:
+
+- `GLib.idle_add_once()`
+- `GLib.timeout_add_once()`
+- `GLib.timeout_add_seconds_once()`

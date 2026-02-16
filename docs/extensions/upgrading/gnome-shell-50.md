@@ -104,6 +104,15 @@ since restart is only available on X11 and GNOME Shell 50 removed X11 support.
 The `install` command for `gnome-extensions` has added a `print-uuid` flag.
 With this flag, the extension UUID is printed on success.
 
+### `gnome-shell-test-tool`
+
+`gnome-shell-test-tool` added the `--extension` option to install and enable
+an extension zip package before starting GNOME Shell:
+
+```bash
+gnome-shell-test-tool --extension extension-package.zip tests/testMyExtension.js
+```
+
 ## GJS
 
 ### One-shot timeout and idle functions
